@@ -121,13 +121,21 @@
   <button class="btn mopt" id="mBtnHelp">❓ Ajuda</button>
 </div>
 <section id="globalPanel">
-  <div class="color-row">
-    <div class="color-group"><label>Cor Texto</label><input type="color" id="globalColor" value="#f1f3f5"></div>
-    <div class="color-group"><label>Cor Fundo</label><input type="color" id="globalBg" value="#1b1d22"></div>
-    <button class="btn" id="btnResetGlobalColors" style="margin-left:auto;padding:3px 8px;font-size:11px">Padrão</button>
+  <div class="panel-sub">Lista de Músicas</div>
+  <div class="color-row" style="align-items:flex-start">
+    <div style="display:flex;flex-direction:column;gap:8px;flex:1;min-width:0">
+      <div class="color-row">
+        <div class="color-group"><label>Cor Texto</label><input type="color" id="globalColor" value="#f1f3f5"></div>
+        <div class="color-group"><label>Cor Fundo</label><input type="color" id="globalBg" value="#1b1d22"></div>
+      </div>
+      <div class="swatches" id="globalSwatches"></div>
+      <div class="row font-line"><label>Fonte</label><div class="font-row"><select id="globalFont"></select><div class="size-wrap"><button type="button" class="sz-btn" id="globalSizeDec" title="Diminuir tamanho">−</button><input type="number" id="globalSize" min="8" max="72" value="16" title="Tamanho da fonte"><span class="size-unit">px</span><button type="button" class="sz-btn" id="globalSizeInc" title="Aumentar tamanho">+</button></div></div></div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;margin-left:auto;flex-shrink:0">
+      <button class="btn" id="btnResetGlobalColors" style="padding:3px 8px;font-size:11px">Padrão</button>
+      <button class="btn" id="btnResetStyles" style="padding:3px 8px;font-size:11px">Limpar estilos individuais</button>
+    </div>
   </div>
-  <div class="swatches" id="globalSwatches"></div>
-  <div class="row font-line"><label>Fonte</label><div class="font-row"><select id="globalFont"></select><div class="size-wrap"><button type="button" class="sz-btn" id="globalSizeDec" title="Diminuir tamanho">−</button><input type="number" id="globalSize" min="8" max="72" value="16" title="Tamanho da fonte"><span class="size-unit">px</span><button type="button" class="sz-btn" id="globalSizeInc" title="Aumentar tamanho">+</button></div></div></div>
   <div class="panel-sep">
     <div class="panel-sub">Relógio</div>
     <div class="color-row">
@@ -137,7 +145,6 @@
       <button class="btn" id="btnResetClock" style="margin-left:auto;padding:3px 8px;font-size:11px">Padrão</button>
     </div>
   </div>
-  <div class="row" style="justify-content:flex-end"><button class="btn" id="btnResetStyles">Limpar estilos individuais</button></div>
 </section>
 <main id="songList" tabindex="0"><div class="empty">Carregando músicas do Gig Performer...</div></main>
 <div id="partsMenu"></div>

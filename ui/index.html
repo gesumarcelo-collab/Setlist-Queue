@@ -179,6 +179,16 @@
     <div class="list-msg" id="listsMsg"></div>
   </div>
 </div>
+<div class="backdrop" id="confirmDeleteModal" style="z-index:1200">
+  <div class="card" style="max-width:320px">
+    <div style="font-weight:700;font-size:14px;color:#fff">Confirmar exclusão</div>
+    <div id="confirmDeleteText" style="font-size:12.5px;color:#cbd5e1;line-height:1.45"></div>
+    <div class="row" style="justify-content:flex-end;gap:6px;margin-top:4px">
+      <button class="btn" id="btnCancelDelete">Cancelar</button>
+      <button class="btn" id="btnConfirmDelete" style="background:#991b1b;border-color:#b91c1c;color:#fff">Excluir</button>
+    </div>
+  </div>
+</div>
 <div class="backdrop" id="helpModal">
   <div class="card" style="max-width:440px">
     <div class="row" style="border-bottom:1px solid #2c303a;padding-bottom:6px">
@@ -596,8 +606,11 @@ el("mBtnPalette").onclick = function(e) { e.stopPropagation(); closeMoreMenu(); 
 el("mBtnHelp").onclick = function(e) { e.stopPropagation(); closeMoreMenu(); openHelp(); };
 document.addEventListener("click", function() { el("partsMenu").classList.remove("open"); closeMoreMenu(); });
 window.addEventListener("keydown", function(e) {
-if (e.key === "Escape") { closeSearch(); closeHelp(); closeLists(); closeMoreMenu(); el("songModal").classList.remove("open"); el("partsMenu").classList.remove("open"); return; }
-if (el("searchModal").classList.contains("open") || el("songModal").classList.contains("open") || el("helpModal").classList.contains("open") || el("listsModal").classList.contains("open")) return;
+if (e.key === "Escape") {
+if (el("confirmDeleteModal").classList.contains("open")) { closeConfirmDelete(); return; }
+closeSearch(); closeHelp(); closeLists(); closeMoreMenu(); el("songModal").classList.remove("open"); el("partsMenu").classList.remove("open"); return;
+}
+if (el("searchModal").classList.contains("open") || el("songModal").classList.contains("open") || el("helpModal").classList.contains("open") || el("listsModal").classList.contains("open") || el("confirmDeleteModal").classList.contains("open")) return;
 var tag = e.target && e.target.tagName ? e.target.tagName.toUpperCase() : "";
 if (tag === "SELECT" || tag === "INPUT") return;
 if (e.key === "ArrowDown" || e.key === "PageDown") { e.preventDefault(); stepSong(1); }
@@ -764,9 +777,27 @@ renderSavedLists(name);
 render();
 setListsMsg('Lista "' + name + '" atualizada com a ordem atual.');
 };
+var pendingDeleteList = null;
+function openConfirmDelete(name) {
+pendingDeleteList = name;
+el("confirmDeleteText").textContent = 'Deseja realmente excluir a lista "' + name + '"? Essa ação não pode ser desfeita.';
+el("confirmDeleteModal").classList.add("open");
+}
+function closeConfirmDelete() {
+pendingDeleteList = null;
+el("confirmDeleteModal").classList.remove("open");
+}
 el("btnDeleteList").onclick = function() {
 var name = el("savedListSelect").value;
 if (!name || !settings.savedLists || !Object.prototype.hasOwnProperty.call(settings.savedLists, name)) { setListsMsg("Selecione uma lista para excluir."); return; }
+openConfirmDelete(name);
+};
+el("btnCancelDelete").onclick = closeConfirmDelete;
+el("confirmDeleteModal").onclick = function(e) { if (e.target === el("confirmDeleteModal")) closeConfirmDelete(); };
+el("btnConfirmDelete").onclick = function() {
+var name = pendingDeleteList;
+closeConfirmDelete();
+if (!name || !settings.savedLists || !Object.prototype.hasOwnProperty.call(settings.savedLists, name)) return;
 Reflect.deleteProperty(settings.savedLists, name);
 if (settings.activeSavedList === name) settings.activeSavedList = "";
 saveSet();

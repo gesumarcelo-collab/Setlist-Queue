@@ -65,6 +65,11 @@
   .chip{width:100%;text-align:left;background:rgba(0,0,0,.42);border:1px solid rgba(255,255,255,.3);color:#f8fafc;border-radius:6px;padding:8px 12px;font-size:15px;font-weight:600;cursor:pointer;line-height:1.25}
   .chip:hover{background:rgba(59,130,246,.52);border-color:#93c5fd}
   .chip.active{background:#3b82f6;border-color:#bfdbfe;color:#fff;box-shadow:0 1px 4px rgba(0,0,0,.45)}
+  .sselect{display:none;width:16px;height:16px;accent-color:#3b82f6;cursor:pointer;flex-shrink:0;margin:0}
+  body.edit-mode .sselect{display:inline-block}
+  body.edit-mode .song.selected{outline:2px solid #60a5fa;outline-offset:-2px}
+  #multiBar{display:none;flex-direction:row;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  #multiBar.open{display:flex}
   .sedit{display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.25);color:#e2e8f0;border-radius:5px;padding:4px 6px;font-size:11px;cursor:pointer;flex-shrink:0}
   .sedit:hover{background:rgba(59,130,246,.55);border-color:#93c5fd;color:#fff}
   body.edit-mode .sedit{display:inline-flex}
@@ -154,6 +159,13 @@
       <div class="color-group"><label>Cor Fundo</label><button type="button" class="color-btn" id="btn_clockBg" title="Escolher cor de fundo do relógio"></button><input type="color" id="clockBg" value="#7f1d1d"></div>
     </div>
     <div class="row font-line"><label>Fonte</label><div class="font-row"><select id="clockFont"></select><label style="min-width:auto;white-space:nowrap;margin-left:6px">Tam.</label><div class="size-wrap"><button type="button" class="sz-btn" id="clockSizeDec" title="Diminuir tamanho">−</button><input type="number" id="clockSize" min="8" max="72" value="18" title="Tamanho do relógio"><span class="size-unit">px</span><button type="button" class="sz-btn" id="clockSizeInc" title="Aumentar tamanho">+</button></div></div></div>
+  </div>
+  <div id="multiBar" class="panel-sep">
+    <span id="multiCount" style="font-size:13px;font-weight:600;color:#93c5fd">0 selecionadas</span>
+    <div style="display:flex;gap:6px;flex-wrap:wrap">
+      <button type="button" class="btn active" id="btnMultiApply" style="padding:4px 9px;font-size:12px">Aplicar estilo</button>
+      <button type="button" class="btn" id="btnMultiClear" style="padding:4px 9px;font-size:12px">Limpar seleção</button>
+    </div>
   </div>
 </section>
 <div id="colorPopover">
@@ -256,7 +268,7 @@ var HELP_ITEMS = [
 ];
 var gpState = {setlist:"Setlist",current:-1,currentPart:-1,songs:[]};
 var settings = {globalFont:DEF_FONT,globalSize:16,globalColor:"",globalBg:"",clockFont:"",clockColor:"",clockBg:"",clockSize:DEF_CLOCK_SIZE,alwaysOnTop:true,customOrder:{},songStyles:{},savedLists:{},activeSavedList:""};
-var lastKey = "", syncing = false, dragging = false, editName = null, dragIdx = null, lastColCount = 0;
+var lastKey = "", syncing = false, dragging = false, editName = null, editNames = [], selectedSongs = [], lastSelectIdx = -1, dragIdx = null, lastColCount = 0;
 function el(id) { return document.getElementById(id); }
 function gt(a, b) { return !(a === b) && Math.max(a, b) === a; }
 function lt(a, b) { return !(a === b) && Math.min(a, b) === a; }
@@ -618,7 +630,8 @@ var isCur = song.i === gpState.current;
 var hasParts = isCur && Array.isArray(song.parts) && gt(song.parts.length, 1);
 var st = Object.prototype.hasOwnProperty.call(settings.songStyles, song.n) ? Reflect.get(settings.songStyles, song.n) : {};
 var item = document.createElement("div");
-item.className = "song" + (isCur ? " current" : "") + (hasParts ? " has-parts" : "");
+var isSel = document.body.classList.contains("edit-mode") && selectedSongs.indexOf(song.n) !== -1;
+item.className = "song" + (isCur ? " current" : "") + (hasParts ? " has-parts" : "") + (isSel ? " selected" : "");
 item.draggable = true;
 if (isCur) curEl = item;
 var cardBg = st.bg || settings.globalBg || "";
@@ -627,6 +640,8 @@ if (cardBg && !isCur) item.style.background = cardBg;
 if (cardBg && isCur) { item.style.background = cardBg; item.style.boxShadow = "0 0 0 2px #60a5fa"; }
 if (cardColor) { item.style.color = cardColor; item.style.borderLeftColor = cardColor; }
 var grip = document.createElement("span"); grip.className = "grip"; grip.textContent = "⋮⋮";
+var cb = document.createElement("input"); cb.type = "checkbox"; cb.className = "sselect"; cb.checked = selectedSongs.indexOf(song.n) !== -1; cb.title = "Selecionar para editar estilo em lote";
+cb.onclick = function(e) { e.stopPropagation(); toggleSelectSong(song.n, idx, e.shiftKey); };
 var num = document.createElement("span"); num.className = "num"; num.textContent = String(idx + 1).padStart(2, "0");
 var main = document.createElement("div"); main.className = "smain";
 var name = document.createElement("div"); name.className = "sname"; name.textContent = song.n;
@@ -656,9 +671,14 @@ main.appendChild(row);
 }
 var eb = document.createElement("button"); eb.type = "button"; eb.className = "sedit"; eb.innerHTML = ICON_STYLE_SVG; eb.title = "Personalizar estilo";
 eb.onclick = function(e) { e.stopPropagation(); openModal(song.n); };
-item.appendChild(grip); item.appendChild(num); item.appendChild(main); item.appendChild(eb);
-item.onclick = function() {
+item.appendChild(grip); item.appendChild(cb); item.appendChild(num); item.appendChild(main); item.appendChild(eb);
+item.onclick = function(e) {
 el("partsMenu").classList.remove("open");
+if (document.body.classList.contains("edit-mode") && (e.ctrlKey || e.metaKey || e.shiftKey)) {
+e.preventDefault();
+toggleSelectSong(song.n, idx, e.shiftKey);
+return;
+}
 focusList();
 if (window.gp_selectSong) {
 window.gp_selectSong(song.i);
@@ -735,6 +755,8 @@ var o = el("globalPanel").classList.toggle("open");
 el("btnPalette").classList.toggle("active", o);
 if (el("mBtnPalette")) el("mBtnPalette").classList.toggle("active", o);
 document.body.classList.toggle("edit-mode", o);
+if (!o) clearSelection();
+else updateMultiBar();
 };
 el("globalColor").oninput = function(e) {
 settings.globalColor = !(e.target.value === "#f1f3f5") ? e.target.value : "";
@@ -964,33 +986,85 @@ el("globalBg").value = "#1b1d22";
 syncAllColorBtns();
 saveSet(); render();
 };
-function openModal(n) {
-editName = n;
-var st = Object.prototype.hasOwnProperty.call(settings.songStyles, n) ? Reflect.get(settings.songStyles, n) : {};
-el("modalTitle").textContent = n;
+function updateMultiBar() {
+var bar = el("multiBar"), cnt = el("multiCount");
+if (!bar || !cnt) return;
+var n = selectedSongs.length;
+cnt.textContent = n === 1 ? "1 música selecionada" : (n + " músicas selecionadas");
+bar.classList.toggle("open", n > 0 && document.body.classList.contains("edit-mode"));
+}
+function clearSelection() {
+selectedSongs = [];
+lastSelectIdx = -1;
+updateMultiBar();
+render();
+}
+function toggleSelectSong(name, idx, useRange) {
+if (useRange && lastSelectIdx !== -1) {
+var ord = getOrdered();
+var a = Math.min(lastSelectIdx, idx), b = Math.max(lastSelectIdx, idx);
+for (var k = a; k <= b; k++) {
+var nm = ord[k] ? ord[k].n : "";
+if (nm && selectedSongs.indexOf(nm) === -1) selectedSongs.push(nm);
+}
+} else {
+var pos = selectedSongs.indexOf(name);
+if (pos === -1) selectedSongs.push(name);
+else selectedSongs.splice(pos, 1);
+lastSelectIdx = idx;
+}
+updateMultiBar();
+render();
+}
+el("btnMultiApply").onclick = function() {
+if (selectedSongs.length) openModalMulti(selectedSongs);
+};
+el("btnMultiClear").onclick = clearSelection;
+function openModalMulti(names) {
+editNames = names.slice();
+editName = editNames.length === 1 ? editNames[0] : null;
+if (editNames.length === 1) {
+var st = Object.prototype.hasOwnProperty.call(settings.songStyles, editName) ? Reflect.get(settings.songStyles, editName) : {};
+el("modalTitle").textContent = editName;
 el("mColor").value = st.color || settings.globalColor || "#f1f3f5";
 el("mBg").value = st.bg || settings.globalBg || "#1b1d22";
 el("mFont").value = st.font || "";
 el("mSize").value = st.size || "";
+} else {
+el("modalTitle").textContent = editNames.length + " músicas selecionadas";
+el("mColor").value = settings.globalColor || "#f1f3f5";
+el("mBg").value = settings.globalBg || "#1b1d22";
+el("mFont").value = "";
+el("mSize").value = "";
+}
 syncColorBtn("mColor");
 syncColorBtn("mBg");
 el("songModal").classList.add("open");
 }
+function openModal(n) {
+openModalMulti([n]);
+}
 el("btnMCancel").onclick = function() { closeColorPopover(); el("songModal").classList.remove("open"); focusList(); };
 el("btnMClear").onclick = function() {
 closeColorPopover();
-if (editName) { Reflect.deleteProperty(settings.songStyles, editName); saveSet(); render(); }
+if (editNames.length) {
+editNames.forEach(function(n) { Reflect.deleteProperty(settings.songStyles, n); });
+saveSet(); render();
+}
 el("songModal").classList.remove("open"); focusList();
 };
 el("btnMSave").onclick = function() {
 closeColorPopover();
-if (editName) {
+if (editNames.length) {
 var msz = Number(el("mSize").value);
-Reflect.set(settings.songStyles, editName, {
+var styleObj = {
 color: !(el("mColor").value === "#f1f3f5") ? el("mColor").value : "",
 bg: !(el("mBg").value === "#1b1d22") ? el("mBg").value : "",
 font: el("mFont").value || "",
 size: msz ? Math.max(8, Math.min(72, msz)) : 0
+};
+editNames.forEach(function(n) {
+Reflect.set(settings.songStyles, n, {color: styleObj.color, bg: styleObj.bg, font: styleObj.font, size: styleObj.size});
 });
 saveSet(); render();
 }

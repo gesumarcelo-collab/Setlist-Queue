@@ -26,6 +26,13 @@
   .panel-sep{border-top:1px solid #2c303a;padding-top:8px;margin-top:2px;display:flex;flex-direction:column;gap:8px}
   .panel-sub{font-size:11px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:0.6px}
   .icon-svg{width:13px;height:13px;display:block;flex-shrink:0}
+  .font-row{display:flex;align-items:center;gap:6px;flex:1;min-width:0}
+  .font-row select{flex:1;min-width:0;background:#1b1d22;color:#f1f3f5;border:1px solid #2c303a;border-radius:5px;padding:4px 6px;font-size:12px}
+  .size-wrap{display:flex;align-items:center;gap:3px;background:#1b1d22;border:1px solid #2c303a;border-radius:5px;padding:2px 6px;flex-shrink:0}
+  .size-wrap input[type=number]{width:48px;background:transparent;border:none;color:#f1f3f5;font-size:12px;text-align:center;outline:none;user-select:text;padding:2px 0}
+  .size-wrap span{font-size:11px;color:#8b92a0}
+  .list-input{flex:1;min-width:0;background:#111317;color:#f1f3f5;border:1px solid #374151;border-radius:5px;padding:6px 8px;font-size:12.5px;outline:none;user-select:text}
+  .list-msg{font-size:11.5px;color:#60a5fa;min-height:15px}
   #songList{flex:1;overflow-y:auto;padding:10px;display:flex;align-items:flex-start;gap:8px;outline:none;position:relative}
   #songList::-webkit-scrollbar{width:7px}
   #songList::-webkit-scrollbar-thumb{background:#2f333d;border-radius:4px}
@@ -80,6 +87,7 @@
   </div>
   <div class="h-act">
     <div class="clock" id="clockDisplay">00:00</div>
+    <button class="btn" id="btnLists" title="Listas salvas"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg> Listas</button>
     <button class="btn" id="btnResetOrder">↺ Ordem</button>
     <button class="btn" id="btnPalette"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg> Estilo</button>
     <button class="btn" id="btnHelp">❓ Ajuda</button>
@@ -92,15 +100,14 @@
     <button class="btn" id="btnResetGlobalColors" style="margin-left:auto;padding:3px 8px;font-size:11px">Padrão</button>
   </div>
   <div class="swatches" id="globalSwatches"></div>
-  <div class="row"><label>Fonte</label><select id="globalFont"></select></div>
-  <div class="row"><label>Tamanho</label><input type="range" id="globalSize" min="8" max="42" value="16"><span id="globalSizeVal">16px</span></div>
+  <div class="row"><label>Fonte</label><div class="font-row"><select id="globalFont"></select><div class="size-wrap"><input type="number" id="globalSize" min="8" max="72" value="16" title="Tamanho da fonte"><span>px</span></div></div></div>
   <div class="panel-sep">
     <div class="panel-sub">Relógio</div>
     <div class="color-row">
       <div class="color-group"><label>Cor Texto</label><input type="color" id="clockColor" value="#ffffff"></div>
       <div class="color-group"><label>Cor Fundo</label><input type="color" id="clockBg" value="#7f1d1d"></div>
+      <div class="color-group"><label>Tam.</label><div class="size-wrap"><input type="number" id="clockSize" min="8" max="72" value="18" title="Tamanho do relógio"><span>px</span></div></div>
     </div>
-    <div class="row"><label>Tamanho</label><input type="range" id="clockSize" min="10" max="42" value="18"><span id="clockSizeVal">18px</span></div>
   </div>
   <div class="row" style="justify-content:flex-end"><button class="btn" id="btnResetStyles">Limpar estilos individuais</button></div>
 </section>
@@ -118,12 +125,36 @@
     <div id="modalTitle" style="font-weight:700;font-size:13px">Personalizar Música</div>
     <div class="color-row"><div class="color-group"><label>Texto</label><input type="color" id="mColor" value="#f1f3f5"></div><div class="color-group"><label>Fundo</label><input type="color" id="mBg" value="#1b1d22"></div></div>
     <div class="swatches" id="swatches"></div>
-    <div class="row"><label>Fonte</label><select id="mFont"></select></div>
-    <div class="row"><label>Tamanho</label><input type="range" id="mSize" min="8" max="42" value="16"><span id="mSizeVal">Padrão</span></div>
+    <div class="row"><label>Fonte</label><div class="font-row"><select id="mFont"></select><div class="size-wrap"><input type="number" id="mSize" min="8" max="72" placeholder="Padrão" title="Tamanho da fonte"><span>px</span></div></div></div>
     <div class="row" style="justify-content:space-between;margin-top:4px">
       <button class="btn" id="btnMClear">Padrão</button>
       <div style="display:flex;gap:6px"><button class="btn" id="btnMCancel">Cancelar</button><button class="btn active" id="btnMSave">Salvar</button></div>
     </div>
+  </div>
+</div>
+<div class="backdrop" id="listsModal">
+  <div class="card" style="max-width:380px">
+    <div class="row" style="border-bottom:1px solid #2c303a;padding-bottom:6px">
+      <span style="font-weight:700;font-size:14px;color:#fff">Listas Salvas</span>
+      <button class="btn" id="btnCloseLists">✕</button>
+    </div>
+    <div style="font-size:11.5px;color:#8b92a0">Salvas na extensão e disponíveis em qualquer projeto.</div>
+    <div class="row">
+      <select id="savedListSelect" style="flex:1"></select>
+    </div>
+    <div class="row" style="justify-content:flex-end;gap:6px">
+      <button class="btn active" id="btnApplyList">Aplicar</button>
+      <button class="btn" id="btnUpdateList">Atualizar</button>
+      <button class="btn" id="btnDeleteList">Excluir</button>
+    </div>
+    <div class="panel-sep">
+      <div class="panel-sub">Salvar ordem atual como nova lista</div>
+      <div class="row">
+        <input type="text" id="newListName" class="list-input" placeholder="Ex.: Show Sábado, Acústico...">
+        <button class="btn active" id="btnSaveNewList">Salvar</button>
+      </div>
+    </div>
+    <div class="list-msg" id="listsMsg"></div>
   </div>
 </div>
 <div class="backdrop" id="helpModal">
@@ -161,12 +192,12 @@ var VK = [["1","2","3","4","5","6","7","8","9","0"],["Q","W","E","R","T","Y","U"
 var HELP_ITEMS = [
 {t:"1. Selecionar Músicas e Song Parts",d:"• Clique ou toque em uma música para ativá-la.\n• Músicas com 2 ou mais partes expandem o card para baixo com os botões das partes.\n• Clique com o botão direito para abrir o menu rápido de partes."},
 {t:"2. Busca Rápida (🔍)",d:"• Toque na lupa no canto superior esquerdo para filtrar músicas pelo nome.\n• Use o teclado físico ou o teclado virtual na tela (ideal para touchscreen)."},
-{t:"3. Reordenar Fila e Restaurar (↺ Ordem)",d:"• Arraste pela alça ⋮⋮ para mudar a ordem visual.\n• Clique em ↺ Ordem para voltar à sequência original do Gig Performer."},
+{t:"3. Listas Salvas e Ordem (Listas / ↺ Ordem)",d:"• Arraste pela alça ⋮⋮ para mudar a ordem visual.\n• Use Listas para salvar a ordem atual com um nome e reutilizá-la em qualquer projeto.\n• Clique em ↺ Ordem para voltar à sequência original do Gig Performer."},
 {t:"4. Estilo e Relógio (Estilo)",d:"• Altera cor de texto, fundo, fonte e tamanho de todos os cards e do relógio.\n• Com o painel Estilo aberto, clique no ícone de ajustes dentro de um card para personalizá-lo individualmente."},
 {t:"5. Teclado e Pedais MIDI (Widgets)",d:"• Use as setas ↑ e ↓ para avançar ou voltar entre partes e músicas.\n• No Global Rackspace, crie botões e preencha OSC/GPScript Name com:\n  SetlistQueueNext (avançar)\n  SetlistQueuePrev (voltar)\n  SetlistQueue (abrir janela)"}
 ];
 var gpState = {setlist:"Setlist",current:-1,currentPart:-1,songs:[]};
-var settings = {globalFont:DEF_FONT,globalSize:16,globalColor:"",globalBg:"",clockColor:"",clockBg:"",clockSize:DEF_CLOCK_SIZE,customOrder:{},songStyles:{}};
+var settings = {globalFont:DEF_FONT,globalSize:16,globalColor:"",globalBg:"",clockColor:"",clockBg:"",clockSize:DEF_CLOCK_SIZE,customOrder:{},songStyles:{},savedLists:{},activeSavedList:""};
 var lastKey = "", syncing = false, dragging = false, editName = null, dragIdx = null, lastColCount = 0;
 function el(id) { return document.getElementById(id); }
 function gt(a, b) { return !(a === b) && Math.max(a, b) === a; }
@@ -528,8 +559,8 @@ m.style.top = Math.max(8, Math.min(y, window.innerHeight - 200)) + "px";
 }
 document.addEventListener("click", function() { el("partsMenu").classList.remove("open"); });
 window.addEventListener("keydown", function(e) {
-if (e.key === "Escape") { closeSearch(); closeHelp(); el("songModal").classList.remove("open"); el("partsMenu").classList.remove("open"); return; }
-if (el("searchModal").classList.contains("open") || el("songModal").classList.contains("open") || el("helpModal").classList.contains("open")) return;
+if (e.key === "Escape") { closeSearch(); closeHelp(); closeLists(); el("songModal").classList.remove("open"); el("partsMenu").classList.remove("open"); return; }
+if (el("searchModal").classList.contains("open") || el("songModal").classList.contains("open") || el("helpModal").classList.contains("open") || el("listsModal").classList.contains("open")) return;
 var tag = e.target && e.target.tagName ? e.target.tagName.toUpperCase() : "";
 if (tag === "SELECT" || tag === "INPUT") return;
 if (e.key === "ArrowDown" || e.key === "PageDown") { e.preventDefault(); stepSong(1); }
@@ -565,9 +596,16 @@ settings.clockBg = !(e.target.value === DEF_CLOCK_BG) ? e.target.value : "";
 saveSet(); applyClockStyle();
 };
 el("clockSize").oninput = function(e) {
-var v = Math.max(10, Math.min(42, Number(e.target.value) || DEF_CLOCK_SIZE));
+var raw = Number(e.target.value);
+if (!raw) return;
+var v = Math.max(8, Math.min(72, raw));
 settings.clockSize = v;
-el("clockSizeVal").textContent = v + "px";
+saveSet(); applyClockStyle();
+};
+el("clockSize").onchange = function(e) {
+var v = Math.max(8, Math.min(72, Number(e.target.value) || DEF_CLOCK_SIZE));
+e.target.value = v;
+settings.clockSize = v;
 saveSet(); applyClockStyle();
 };
 el("btnResetGlobalColors").onclick = function() {
@@ -582,23 +620,118 @@ el("globalColor").value = "#f1f3f5";
 el("globalBg").value = "#1b1d22";
 el("globalFont").value = DEF_FONT;
 el("globalSize").value = 16;
-el("globalSizeVal").textContent = "16px";
 el("clockColor").value = DEF_CLOCK_COLOR;
 el("clockBg").value = DEF_CLOCK_BG;
 el("clockSize").value = DEF_CLOCK_SIZE;
-el("clockSizeVal").textContent = DEF_CLOCK_SIZE + "px";
 saveSet(); applyClockStyle(); render();
 };
 el("globalFont").onchange = function(e) { settings.globalFont = e.target.value; saveSet(); render(); };
-el("globalSize").oninput = function(e) { var v = Math.max(8, Math.min(42, Number(e.target.value) || 16)); settings.globalSize = v; el("globalSizeVal").textContent = v + "px"; saveSet(); render(); };
+el("globalSize").oninput = function(e) {
+var raw = Number(e.target.value);
+if (!raw) return;
+var v = Math.max(8, Math.min(72, raw));
+settings.globalSize = v;
+saveSet(); render();
+};
+el("globalSize").onchange = function(e) {
+var v = Math.max(8, Math.min(72, Number(e.target.value) || 16));
+e.target.value = v;
+settings.globalSize = v;
+saveSet(); render();
+};
 el("btnResetOrder").onclick = function(e) {
 if (e) e.stopPropagation();
 settings.customOrder = {};
+settings.activeSavedList = "";
 lastKey = "";
 saveSet();
 syncGP();
 render();
 focusList();
+};
+function setListsMsg(txt) { var m = el("listsMsg"); if (m) m.textContent = txt || ""; }
+function renderSavedLists(preferName) {
+var sel = el("savedListSelect");
+if (!sel) return;
+sel.innerHTML = "";
+var saved = settings.savedLists && typeof settings.savedLists === "object" ? settings.savedLists : {};
+var names = Object.keys(saved).sort(function(a, b) { return a.localeCompare(b, "pt-BR"); });
+if (!names.length) {
+var emptyOpt = document.createElement("option");
+emptyOpt.value = "";
+emptyOpt.textContent = "Nenhuma lista salva ainda";
+sel.appendChild(emptyOpt);
+return;
+}
+names.forEach(function(n) {
+var arr = Reflect.get(saved, n);
+var cnt = Array.isArray(arr) ? arr.length : 0;
+var o = document.createElement("option");
+o.value = n;
+o.textContent = n + " (" + cnt + " músicas)";
+sel.appendChild(o);
+});
+var pick = preferName && Object.prototype.hasOwnProperty.call(saved, preferName) ? preferName : (settings.activeSavedList && Object.prototype.hasOwnProperty.call(saved, settings.activeSavedList) ? settings.activeSavedList : names[0]);
+sel.value = pick;
+}
+function openLists() {
+el("partsMenu").classList.remove("open");
+setListsMsg("");
+el("newListName").value = "";
+renderSavedLists();
+el("listsModal").classList.add("open");
+}
+function closeLists() {
+el("listsModal").classList.remove("open");
+focusList();
+}
+el("btnLists").onclick = function(e) { e.stopPropagation(); openLists(); };
+el("btnCloseLists").onclick = closeLists;
+el("listsModal").onclick = function(e) { if (e.target === el("listsModal")) closeLists(); };
+el("btnSaveNewList").onclick = function() {
+var name = (el("newListName").value || "").trim();
+if (!name) { setListsMsg("Digite um nome para a lista."); el("newListName").focus(); return; }
+var ord = getOrdered().map(function(s) { return s.n; });
+if (!ord.length) { setListsMsg("Nenhuma música carregada para salvar."); return; }
+if (!settings.savedLists || typeof settings.savedLists !== "object") settings.savedLists = {};
+Reflect.set(settings.savedLists, name, ord);
+settings.activeSavedList = name;
+Reflect.set(settings.customOrder, gpState.setlist || "default", ord.slice());
+saveSet();
+el("newListName").value = "";
+renderSavedLists(name);
+setListsMsg('Lista "' + name + '" salva na extensão.');
+};
+el("btnApplyList").onclick = function() {
+var name = el("savedListSelect").value;
+if (!name || !settings.savedLists || !Object.prototype.hasOwnProperty.call(settings.savedLists, name)) { setListsMsg("Selecione uma lista salva."); return; }
+var arr = Reflect.get(settings.savedLists, name);
+if (!Array.isArray(arr)) return;
+Reflect.set(settings.customOrder, gpState.setlist || "default", arr.slice());
+settings.activeSavedList = name;
+saveSet();
+render();
+closeLists();
+};
+el("btnUpdateList").onclick = function() {
+var name = el("savedListSelect").value;
+if (!name || !settings.savedLists || !Object.prototype.hasOwnProperty.call(settings.savedLists, name)) { setListsMsg("Selecione uma lista para atualizar."); return; }
+var ord = getOrdered().map(function(s) { return s.n; });
+if (!ord.length) { setListsMsg("Nenhuma música carregada para salvar."); return; }
+Reflect.set(settings.savedLists, name, ord);
+settings.activeSavedList = name;
+saveSet();
+renderSavedLists(name);
+setListsMsg('Lista "' + name + '" atualizada com a ordem atual.');
+};
+el("btnDeleteList").onclick = function() {
+var name = el("savedListSelect").value;
+if (!name || !settings.savedLists || !Object.prototype.hasOwnProperty.call(settings.savedLists, name)) { setListsMsg("Selecione uma lista para excluir."); return; }
+Reflect.deleteProperty(settings.savedLists, name);
+if (settings.activeSavedList === name) settings.activeSavedList = "";
+saveSet();
+renderSavedLists();
+setListsMsg('Lista "' + name + '" excluída.');
 };
 el("btnResetStyles").onclick = function() {
 settings.songStyles = {};
@@ -615,12 +748,9 @@ el("modalTitle").textContent = n;
 el("mColor").value = st.color || settings.globalColor || "#f1f3f5";
 el("mBg").value = st.bg || settings.globalBg || "#1b1d22";
 el("mFont").value = st.font || "";
-var sz = st.size || settings.globalSize;
-el("mSize").value = sz;
-el("mSizeVal").textContent = st.size ? st.size + "px" : "Padrão";
+el("mSize").value = st.size || "";
 el("songModal").classList.add("open");
 }
-el("mSize").oninput = function(e) { el("mSizeVal").textContent = e.target.value + "px"; };
 el("btnMCancel").onclick = function() { el("songModal").classList.remove("open"); focusList(); };
 el("btnMClear").onclick = function() {
 if (editName) { Reflect.deleteProperty(settings.songStyles, editName); saveSet(); render(); }
@@ -628,11 +758,12 @@ el("songModal").classList.remove("open"); focusList();
 };
 el("btnMSave").onclick = function() {
 if (editName) {
+var msz = Number(el("mSize").value);
 Reflect.set(settings.songStyles, editName, {
 color: !(el("mColor").value === "#f1f3f5") ? el("mColor").value : "",
 bg: !(el("mBg").value === "#1b1d22") ? el("mBg").value : "",
 font: el("mFont").value || "",
-size: Number(el("mSize").value) || 16
+size: msz ? Math.max(8, Math.min(72, msz)) : 0
 });
 saveSet(); render();
 }
@@ -641,13 +772,11 @@ el("songModal").classList.remove("open"); focusList();
 function startApp() {
 el("globalFont").value = settings.globalFont;
 el("globalSize").value = settings.globalSize;
-el("globalSizeVal").textContent = settings.globalSize + "px";
 el("globalColor").value = settings.globalColor || "#f1f3f5";
 el("globalBg").value = settings.globalBg || "#1b1d22";
 el("clockColor").value = settings.clockColor || DEF_CLOCK_COLOR;
 el("clockBg").value = settings.clockBg || DEF_CLOCK_BG;
 el("clockSize").value = settings.clockSize || DEF_CLOCK_SIZE;
-el("clockSizeVal").textContent = (settings.clockSize || DEF_CLOCK_SIZE) + "px";
 applyClockStyle();
 syncGP();
 render();
@@ -660,13 +789,13 @@ if (window.gp_loadSettings) {
 var res = window.gp_loadSettings();
 if (res && typeof res.then === "function") {
 res.then(function(r) {
-if (r) { try { var p = JSON.parse(r); settings = {globalFont: p.globalFont || DEF_FONT, globalSize: Number(p.globalSize) || 16, globalColor: p.globalColor || "", globalBg: p.globalBg || "", clockColor: p.clockColor || "", clockBg: p.clockBg || "", clockSize: Number(p.clockSize) || DEF_CLOCK_SIZE, customOrder: p.customOrder || {}, songStyles: p.songStyles || {}}; } catch (e) {} }
+if (r) { try { var p = JSON.parse(r); settings = {globalFont: p.globalFont || DEF_FONT, globalSize: Number(p.globalSize) || 16, globalColor: p.globalColor || "", globalBg: p.globalBg || "", clockColor: p.clockColor || "", clockBg: p.clockBg || "", clockSize: Number(p.clockSize) || DEF_CLOCK_SIZE, customOrder: p.customOrder || {}, songStyles: p.songStyles || {}, savedLists: p.savedLists || {}, activeSavedList: p.activeSavedList || ""}; } catch (e) {} }
 startApp();
 }, function() { startApp(); });
 return;
 } else if (res) {
 var p = JSON.parse(res);
-settings = {globalFont: p.globalFont || DEF_FONT, globalSize: Number(p.globalSize) || 16, globalColor: p.globalColor || "", globalBg: p.globalBg || "", clockColor: p.clockColor || "", clockBg: p.clockBg || "", clockSize: Number(p.clockSize) || DEF_CLOCK_SIZE, customOrder: p.customOrder || {}, songStyles: p.songStyles || {}};
+settings = {globalFont: p.globalFont || DEF_FONT, globalSize: Number(p.globalSize) || 16, globalColor: p.globalColor || "", globalBg: p.globalBg || "", clockColor: p.clockColor || "", clockBg: p.clockBg || "", clockSize: Number(p.clockSize) || DEF_CLOCK_SIZE, customOrder: p.customOrder || {}, songStyles: p.songStyles || {}, savedLists: p.savedLists || {}, activeSavedList: p.activeSavedList || ""};
 }
 }
 } catch (e) {}

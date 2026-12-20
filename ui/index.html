@@ -26,11 +26,16 @@
   .panel-sep{border-top:1px solid #2c303a;padding-top:8px;margin-top:2px;display:flex;flex-direction:column;gap:8px}
   .panel-sub{font-size:11px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:0.6px}
   .icon-svg{width:13px;height:13px;display:block;flex-shrink:0}
-  .font-row{display:flex;align-items:center;gap:6px;flex:1;min-width:0}
-  .font-row select{flex:1;min-width:0;background:#1b1d22;color:#f1f3f5;border:1px solid #2c303a;border-radius:5px;padding:4px 6px;font-size:12px}
-  .size-wrap{display:flex;align-items:center;gap:3px;background:#1b1d22;border:1px solid #2c303a;border-radius:5px;padding:2px 6px;flex-shrink:0}
-  .size-wrap input[type=number]{width:48px;background:transparent;border:none;color:#f1f3f5;font-size:12px;text-align:center;outline:none;user-select:text;padding:2px 0}
-  .size-wrap span{font-size:11px;color:#8b92a0}
+  .font-line{justify-content:flex-start;flex-wrap:wrap}
+  .font-row{display:flex;align-items:center;gap:6px;flex:0 0 auto;max-width:100%}
+  .font-row select{width:198px;max-width:100%;flex:0 0 198px;background:#1b1d22;color:#f1f3f5;border:1px solid #2c303a;border-radius:5px;padding:4px 6px;font-size:12px}
+  .size-wrap{display:inline-flex;align-items:center;background:#1b1d22;border:1px solid #2c303a;border-radius:6px;overflow:hidden;flex-shrink:0;height:26px}
+  .size-wrap input[type=number]{width:38px;background:transparent;border:none;color:#f1f3f5;font-size:12px;font-weight:600;text-align:center;outline:none;user-select:text;padding:0;-moz-appearance:textfield}
+  .size-wrap input[type=number]::-webkit-outer-spin-button,.size-wrap input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .size-unit{font-size:10.5px;color:#8b92a0;padding-right:4px;user-select:none}
+  .sz-btn{width:24px;height:100%;background:#252830;border:none;color:#e2e8f0;font-size:14px;font-weight:700;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;transition:background .12s,color .12s}
+  .sz-btn:hover{background:#3b82f6;color:#fff}
+  .sz-btn:active{background:#2563eb;color:#fff}
   .list-input{flex:1;min-width:0;background:#111317;color:#f1f3f5;border:1px solid #374151;border-radius:5px;padding:6px 8px;font-size:12.5px;outline:none;user-select:text}
   .list-msg{font-size:11.5px;color:#60a5fa;min-height:15px}
   #songList{flex:1;overflow-y:auto;padding:10px;display:flex;align-items:flex-start;gap:8px;outline:none;position:relative}
@@ -122,13 +127,13 @@
     <button class="btn" id="btnResetGlobalColors" style="margin-left:auto;padding:3px 8px;font-size:11px">Padrão</button>
   </div>
   <div class="swatches" id="globalSwatches"></div>
-  <div class="row"><label>Fonte</label><div class="font-row"><select id="globalFont"></select><div class="size-wrap"><input type="number" id="globalSize" min="8" max="72" value="16" title="Tamanho da fonte"><span>px</span></div></div></div>
+  <div class="row font-line"><label>Fonte</label><div class="font-row"><select id="globalFont"></select><div class="size-wrap"><button type="button" class="sz-btn" id="globalSizeDec" title="Diminuir tamanho">−</button><input type="number" id="globalSize" min="8" max="72" value="16" title="Tamanho da fonte"><span class="size-unit">px</span><button type="button" class="sz-btn" id="globalSizeInc" title="Aumentar tamanho">+</button></div></div></div>
   <div class="panel-sep">
     <div class="panel-sub">Relógio</div>
     <div class="color-row">
       <div class="color-group"><label>Cor Texto</label><input type="color" id="clockColor" value="#ffffff"></div>
       <div class="color-group"><label>Cor Fundo</label><input type="color" id="clockBg" value="#7f1d1d"></div>
-      <div class="color-group"><label>Tam.</label><div class="size-wrap"><input type="number" id="clockSize" min="8" max="72" value="18" title="Tamanho do relógio"><span>px</span></div></div>
+      <div class="color-group"><label>Tam.</label><div class="size-wrap"><button type="button" class="sz-btn" id="clockSizeDec" title="Diminuir tamanho">−</button><input type="number" id="clockSize" min="8" max="72" value="18" title="Tamanho do relógio"><span class="size-unit">px</span><button type="button" class="sz-btn" id="clockSizeInc" title="Aumentar tamanho">+</button></div></div>
     </div>
   </div>
   <div class="row" style="justify-content:flex-end"><button class="btn" id="btnResetStyles">Limpar estilos individuais</button></div>
@@ -147,7 +152,7 @@
     <div id="modalTitle" style="font-weight:700;font-size:13px">Personalizar Música</div>
     <div class="color-row"><div class="color-group"><label>Texto</label><input type="color" id="mColor" value="#f1f3f5"></div><div class="color-group"><label>Fundo</label><input type="color" id="mBg" value="#1b1d22"></div></div>
     <div class="swatches" id="swatches"></div>
-    <div class="row"><label>Fonte</label><div class="font-row"><select id="mFont"></select><div class="size-wrap"><input type="number" id="mSize" min="8" max="72" placeholder="Padrão" title="Tamanho da fonte"><span>px</span></div></div></div>
+    <div class="row font-line"><label>Fonte</label><div class="font-row"><select id="mFont"></select><div class="size-wrap"><button type="button" class="sz-btn" id="mSizeDec" title="Diminuir tamanho">−</button><input type="number" id="mSize" min="8" max="72" placeholder="Padrão" title="Tamanho da fonte"><span class="size-unit">px</span><button type="button" class="sz-btn" id="mSizeInc" title="Aumentar tamanho">+</button></div></div></div>
     <div class="row" style="justify-content:space-between;margin-top:4px">
       <button class="btn" id="btnMClear">Padrão</button>
       <div style="display:flex;gap:6px"><button class="btn" id="btnMCancel">Cancelar</button><button class="btn active" id="btnMSave">Salvar</button></div>
@@ -690,6 +695,20 @@ e.target.value = v;
 settings.globalSize = v;
 saveSet(); render();
 };
+function stepSize(inputId, delta, fallback, onUpdate) {
+var inp = el(inputId);
+if (!inp) return;
+var cur = Number(inp.value) || fallback;
+var v = Math.max(8, Math.min(72, cur + delta));
+inp.value = v;
+if (onUpdate) onUpdate(v);
+}
+el("globalSizeDec").onclick = function() { stepSize("globalSize", -1, 16, function(v) { settings.globalSize = v; saveSet(); render(); }); };
+el("globalSizeInc").onclick = function() { stepSize("globalSize", 1, 16, function(v) { settings.globalSize = v; saveSet(); render(); }); };
+el("clockSizeDec").onclick = function() { stepSize("clockSize", -1, DEF_CLOCK_SIZE, function(v) { settings.clockSize = v; saveSet(); applyClockStyle(); }); };
+el("clockSizeInc").onclick = function() { stepSize("clockSize", 1, DEF_CLOCK_SIZE, function(v) { settings.clockSize = v; saveSet(); applyClockStyle(); }); };
+el("mSizeDec").onclick = function() { stepSize("mSize", -1, Number(settings.globalSize) || 16); };
+el("mSizeInc").onclick = function() { stepSize("mSize", 1, Number(settings.globalSize) || 16); };
 el("btnResetOrder").onclick = function(e) {
 if (e) e.stopPropagation();
 settings.customOrder = {};

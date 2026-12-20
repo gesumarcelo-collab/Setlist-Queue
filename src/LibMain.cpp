@@ -547,6 +547,17 @@ if (!text.empty())
 writeTextFile(settingsFile(), text);
 return choc::value::createString("1");
 });
+webview->bind("gp_setAlwaysOnTop", [this](const choc::value::ValueView &args) -> choc::value::Value {
+if (shuttingDown || !window)
+return choc::value::createString("0");
+const std::string val = stringArg(args);
+const bool topmost = (val != "0" && val != "false");
+#ifdef _WIN32
+if (HWND hwnd = (HWND) window->getWindowHandle())
+SetWindowPos(hwnd, topmost ? HWND_TOPMOST : HWND_NOTOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE);
+#endif
+return choc::value::createString(topmost ? "1" : "0");
+});
 window = WindowPtr(new choc::ui::DesktopWindow(choc::ui::Bounds{120, 80, 460, 760}));
 window->setWindowTitle("Setlist Queue");
 window->setResizable(true);

@@ -310,25 +310,81 @@ sel.appendChild(o);
 }
 fillFonts(el("globalFont"), false);
 fillFonts(el("mFont"), true);
-COLORS.forEach(function(h) {
-var b1 = document.createElement("button");
-b1.type = "button";
-b1.className = "sw";
-b1.style.background = h;
-b1.onclick = function() {
-el("globalBg").value = h;
-settings.globalBg = !(h === "#1b1d22") ? h : "";
-saveSet();
-render();
+var TEXT_COLORS = [
+  "#ffffff","#f1f3f5","#cbd5e1","#94a3b8","#000000","#fef08a",
+  "#fde047","#fb923c","#f87171","#f472b6","#c084fc","#60a5fa",
+  "#38bdf8","#2dd4bf","#4ade80","#a3e635","#fbbf24","#ef4444"
+];
+var BG_COLORS = [
+  "#1b1d22","#121316","#27272a","#3f3f46","#1e293b","#1e3a8a",
+  "#3730a3","#581c87","#831843","#7f1d1d","#991b1b","#b91c1c",
+  "#78350f","#b45309","#065f46","#0f766e","#0369a1","#000000"
+];
+var COLOR_IDS = ["globalColor","globalBg","clockColor","clockBg","mColor","mBg"];
+var activeColorInputId = null;
+function syncColorBtn(id) {
+var inp = el(id), btn = el("btn_" + id);
+if (inp && btn) btn.style.background = inp.value;
+}
+function syncAllColorBtns() {
+COLOR_IDS.forEach(syncColorBtn);
+}
+function closeColorPopover() {
+var pop = el("colorPopover");
+if (pop) pop.classList.remove("open");
+activeColorInputId = null;
+}
+function applyPickedColor(id, hex) {
+var inp = el(id);
+if (!inp) return;
+inp.value = hex;
+syncColorBtn(id);
+if (id === "globalColor") { settings.globalColor = !(hex === "#f1f3f5") ? hex : ""; saveSet(); render(); }
+else if (id === "globalBg") { settings.globalBg = !(hex === "#1b1d22") ? hex : ""; saveSet(); render(); }
+else if (id === "clockColor") { settings.clockColor = !(hex === DEF_CLOCK_COLOR) ? hex : ""; saveSet(); applyClockStyle(); }
+else if (id === "clockBg") { settings.clockBg = !(hex === DEF_CLOCK_BG) ? hex : ""; saveSet(); applyClockStyle(); }
+}
+function openColorPopover(btn, inputId) {
+var pop = el("colorPopover"), grid = el("cpGrid");
+if (!pop || !grid) return;
+if (pop.classList.contains("open") && activeColorInputId === inputId) { closeColorPopover(); return; }
+activeColorInputId = inputId;
+var isText = inputId === "globalColor" || inputId === "clockColor" || inputId === "mColor";
+var palette = isText ? TEXT_COLORS : BG_COLORS;
+var curVal = (el(inputId) && el(inputId).value ? el(inputId).value : "").toLowerCase();
+grid.innerHTML = "";
+palette.forEach(function(h) {
+var sw = document.createElement("button");
+sw.type = "button";
+sw.className = "cp-sw";
+sw.style.background = h;
+sw.title = h;
+if (h.toLowerCase() === curVal) sw.style.borderColor = "#60a5fa";
+sw.onclick = function(e) {
+e.stopPropagation();
+applyPickedColor(inputId, h);
+closeColorPopover();
 };
-el("globalSwatches").appendChild(b1);
-var b2 = document.createElement("button");
-b2.type = "button";
-b2.className = "sw";
-b2.style.background = h;
-b2.onclick = function() { el("mBg").value = h; };
-el("swatches").appendChild(b2);
+grid.appendChild(sw);
 });
+var r = btn.getBoundingClientRect();
+pop.classList.add("open");
+var popW = 210, popH = pop.offsetHeight || 145;
+var left = Math.max(8, Math.min(r.left, window.innerWidth - popW - 8));
+var top = r.bottom + 6 + popH > window.innerHeight ? Math.max(8, r.top - popH - 6) : r.bottom + 6;
+pop.style.left = left + "px";
+pop.style.top = top + "px";
+}
+COLOR_IDS.forEach(function(id) {
+var b = el("btn_" + id);
+if (b) b.onclick = function(e) { e.stopPropagation(); openColorPopover(b, id); };
+});
+el("btnCustomColor").onclick = function(e) {
+e.stopPropagation();
+var id = activeColorInputId;
+closeColorPopover();
+if (id && el(id)) el(id).click();
+};
 (function buildVK() {
 var bd = el("vkBoard"), inp = el("searchInput");
 VK.forEach(function(r) {
@@ -470,22 +526,43 @@ if (!(k === lastKey)) { lastKey = k; gpState = p; render(); }
 if (!(stp === 0)) stepSong(stp);
 }
 window.gpPush = applyState;
+var syncStartedAt = 0, lastSyncErr = "";
+function parseStatePayload(r) {
+if (!r) return null;
+return typeof r === "string" ? JSON.parse(r) : r;
+}
 function syncGP() {
-if (syncing || dragging || !window.gp_getState) return;
+var now = Date.now();
+if (syncing && (now - syncStartedAt) < 2000) return;
+if (dragging || !window.gp_getState) return;
 syncing = true;
+syncStartedAt = now;
 try {
 var res = window.gp_getState();
 if (res && typeof res.then === "function") {
 res.then(function(r) {
-if (r) { try { applyState(JSON.parse(r)); } catch (e) {} }
+try {
+var parsed = parseStatePayload(r);
+if (parsed) { lastSyncErr = ""; applyState(parsed); }
+} catch (e) {
+lastSyncErr = "Erro ao ler dados do Gig Performer: " + (e && e.message ? e.message : String(e));
+render();
+}
 syncing = false;
-}, function() { syncing = false; });
+}, function(err) {
+lastSyncErr = "Falha na comunicação com o Gig Performer: " + (err && err.message ? err.message : String(err || "erro desconhecido"));
+syncing = false;
+render();
+});
 } else {
-if (res) applyState(JSON.parse(res));
+var parsed = parseStatePayload(res);
+if (parsed) { lastSyncErr = ""; applyState(parsed); }
 syncing = false;
 }
 } catch (e) {
+lastSyncErr = "Erro ao consultar Gig Performer: " + (e && e.message ? e.message : String(e));
 syncing = false;
+render();
 }
 }
 function ensureScrollLookahead(list, curEl) {
@@ -519,7 +596,10 @@ var prevScroll = list.scrollTop;
 list.innerHTML = "";
 var ord = getOrdered();
 if (!ord.length) {
-list.innerHTML = 'Nenhuma música encontrada no setlist atual do Gig Performer.';
+var emptyEl = document.createElement("div");
+emptyEl.className = "empty";
+emptyEl.textContent = lastSyncErr || "Nenhuma música encontrada no setlist atual do Gig Performer.";
+list.appendChild(emptyEl);
 return;
 }
 var numCols = getColCount();
@@ -630,9 +710,15 @@ el("mBtnSearch").onclick = function(e) { e.stopPropagation(); closeMoreMenu(); o
 el("mBtnResetOrder").onclick = function(e) { e.stopPropagation(); closeMoreMenu(); el("btnResetOrder").click(); };
 el("mBtnPalette").onclick = function(e) { e.stopPropagation(); closeMoreMenu(); el("btnPalette").click(); };
 el("mBtnHelp").onclick = function(e) { e.stopPropagation(); closeMoreMenu(); openHelp(); };
-document.addEventListener("click", function() { el("partsMenu").classList.remove("open"); closeMoreMenu(); });
+document.addEventListener("click", function(e) {
+el("partsMenu").classList.remove("open");
+closeMoreMenu();
+var pop = el("colorPopover");
+if (pop && pop.classList.contains("open") && !pop.contains(e.target) && !(e.target.classList && e.target.classList.contains("color-btn"))) closeColorPopover();
+});
 window.addEventListener("keydown", function(e) {
 if (e.key === "Escape") {
+if (el("colorPopover").classList.contains("open")) { closeColorPopover(); return; }
 if (el("confirmDeleteModal").classList.contains("open")) { closeConfirmDelete(); return; }
 closeSearch(); closeHelp(); closeLists(); closeMoreMenu(); el("songModal").classList.remove("open"); el("partsMenu").classList.remove("open"); return;
 }
@@ -643,6 +729,7 @@ if (e.key === "ArrowDown" || e.key === "PageDown") { e.preventDefault(); stepSon
 else if (e.key === "ArrowUp" || e.key === "PageUp") { e.preventDefault(); stepSong(-1); }
 }, true);
 el("btnPalette").onclick = function() {
+closeColorPopover();
 var o = el("globalPanel").classList.toggle("open");
 el("btnPalette").classList.toggle("active", o);
 if (el("mBtnPalette")) el("mBtnPalette").classList.toggle("active", o);
@@ -650,10 +737,12 @@ document.body.classList.toggle("edit-mode", o);
 };
 el("globalColor").oninput = function(e) {
 settings.globalColor = !(e.target.value === "#f1f3f5") ? e.target.value : "";
+syncColorBtn("globalColor");
 saveSet(); render();
 };
 el("globalBg").oninput = function(e) {
 settings.globalBg = !(e.target.value === "#1b1d22") ? e.target.value : "";
+syncColorBtn("globalBg");
 saveSet(); render();
 };
 function applyClockStyle() {
@@ -666,12 +755,16 @@ c.style.fontSize = (Number(settings.clockSize) || DEF_CLOCK_SIZE) + "px";
 }
 el("clockColor").oninput = function(e) {
 settings.clockColor = !(e.target.value === DEF_CLOCK_COLOR) ? e.target.value : "";
+syncColorBtn("clockColor");
 saveSet(); applyClockStyle();
 };
 el("clockBg").oninput = function(e) {
 settings.clockBg = !(e.target.value === DEF_CLOCK_BG) ? e.target.value : "";
+syncColorBtn("clockBg");
 saveSet(); applyClockStyle();
 };
+el("mColor").oninput = function() { syncColorBtn("mColor"); };
+el("mBg").oninput = function() { syncColorBtn("mBg"); };
 el("clockSize").oninput = function(e) {
 var raw = Number(e.target.value);
 if (!raw) return;
@@ -686,6 +779,7 @@ settings.clockSize = v;
 saveSet(); applyClockStyle();
 };
 el("btnResetGlobalColors").onclick = function() {
+closeColorPopover();
 settings.globalColor = "";
 settings.globalBg = "";
 settings.globalFont = DEF_FONT;
@@ -694,15 +788,20 @@ el("globalColor").value = "#f1f3f5";
 el("globalBg").value = "#1b1d22";
 el("globalFont").value = DEF_FONT;
 el("globalSize").value = 16;
+syncColorBtn("globalColor");
+syncColorBtn("globalBg");
 saveSet(); render();
 };
 el("btnResetClock").onclick = function() {
+closeColorPopover();
 settings.clockColor = "";
 settings.clockBg = "";
 settings.clockSize = DEF_CLOCK_SIZE;
 el("clockColor").value = DEF_CLOCK_COLOR;
 el("clockBg").value = DEF_CLOCK_BG;
 el("clockSize").value = DEF_CLOCK_SIZE;
+syncColorBtn("clockColor");
+syncColorBtn("clockBg");
 saveSet(); applyClockStyle();
 };
 el("globalFont").onchange = function(e) { settings.globalFont = e.target.value; saveSet(); render(); };
@@ -854,6 +953,7 @@ settings.globalColor = "";
 settings.globalBg = "";
 el("globalColor").value = "#f1f3f5";
 el("globalBg").value = "#1b1d22";
+syncAllColorBtns();
 saveSet(); render();
 };
 function openModal(n) {
@@ -864,14 +964,18 @@ el("mColor").value = st.color || settings.globalColor || "#f1f3f5";
 el("mBg").value = st.bg || settings.globalBg || "#1b1d22";
 el("mFont").value = st.font || "";
 el("mSize").value = st.size || "";
+syncColorBtn("mColor");
+syncColorBtn("mBg");
 el("songModal").classList.add("open");
 }
-el("btnMCancel").onclick = function() { el("songModal").classList.remove("open"); focusList(); };
+el("btnMCancel").onclick = function() { closeColorPopover(); el("songModal").classList.remove("open"); focusList(); };
 el("btnMClear").onclick = function() {
+closeColorPopover();
 if (editName) { Reflect.deleteProperty(settings.songStyles, editName); saveSet(); render(); }
 el("songModal").classList.remove("open"); focusList();
 };
 el("btnMSave").onclick = function() {
+closeColorPopover();
 if (editName) {
 var msz = Number(el("mSize").value);
 Reflect.set(settings.songStyles, editName, {
@@ -908,6 +1012,7 @@ el("globalBg").value = settings.globalBg || "#1b1d22";
 el("clockColor").value = settings.clockColor || DEF_CLOCK_COLOR;
 el("clockBg").value = settings.clockBg || DEF_CLOCK_BG;
 el("clockSize").value = settings.clockSize || DEF_CLOCK_SIZE;
+syncAllColorBtns();
 applyClockStyle();
 applyPinState();
 syncGP();

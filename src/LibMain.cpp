@@ -62,27 +62,67 @@ std::string jsonEscape(const std::string &s)
 {
     std::string out;
     out.reserve(s.size() + 8);
-    for (unsigned char c : s)
+    const std::size_t n = s.size();
+    std::size_t i = 0;
+    while (i < n)
     {
+        const unsigned char c = static_cast<unsigned char>(s[i]);
         switch (c)
         {
-        case '"':  out.push_back(kSlash); out.push_back(kQuote); break;
-        case '\\': out.push_back(kSlash); out.push_back(kSlash); break;
-        case '\n': out.push_back(kSlash); out.push_back('n');    break;
-        case '\r': out.push_back(kSlash); out.push_back('r');    break;
-        case '\t': out.push_back(kSlash); out.push_back('t');    break;
-        case '\b': out.push_back(kSlash); out.push_back('b');    break;
-        case '\f': out.push_back(kSlash); out.push_back('f');    break;
+        case '"':  out.push_back(kSlash); out.push_back(kQuote); ++i; break;
+        case '\\': out.push_back(kSlash); out.push_back(kSlash); ++i; break;
+        case '\n': out.push_back(kSlash); out.push_back('n');    ++i; break;
+        case '\r': out.push_back(kSlash); out.push_back('r');    ++i; break;
+        case '\t': out.push_back(kSlash); out.push_back('t');    ++i; break;
+        case '\b': out.push_back(kSlash); out.push_back('b');    ++i; break;
+        case '\f': out.push_back(kSlash); out.push_back('f');    ++i; break;
         default:
             if (c < 0x20)
             {
                 CharBuf8 buf{};
                 std::snprintf(buf.data(), buf.size(), "%cu%04x", kSlash, c);
                 out += buf.data();
+                ++i;
+            }
+            else if (c < 0x80)
+            {
+                out.push_back(static_cast<char>(c));
+                ++i;
+            }
+            else if ((c & 0xE0) == 0xC0 && i + 1 < n &&
+                     (static_cast<unsigned char>(s[i + 1]) & 0xC0) == 0x80)
+            {
+                out.push_back(s[i]);
+                out.push_back(s[i + 1]);
+                i += 2;
+            }
+            else if ((c & 0xF0) == 0xE0 && i + 2 < n &&
+                     (static_cast<unsigned char>(s[i + 1]) & 0xC0) == 0x80 &&
+                     (static_cast<unsigned char>(s[i + 2]) & 0xC0) == 0x80)
+            {
+                out.push_back(s[i]);
+                out.push_back(s[i + 1]);
+                out.push_back(s[i + 2]);
+                i += 3;
+            }
+            else if ((c & 0xF8) == 0xF0 && i + 3 < n &&
+                     (static_cast<unsigned char>(s[i + 1]) & 0xC0) == 0x80 &&
+                     (static_cast<unsigned char>(s[i + 2]) & 0xC0) == 0x80 &&
+                     (static_cast<unsigned char>(s[i + 3]) & 0xC0) == 0x80)
+            {
+                out.push_back(s[i]);
+                out.push_back(s[i + 1]);
+                out.push_back(s[i + 2]);
+                out.push_back(s[i + 3]);
+                i += 4;
             }
             else
             {
-                out += static_cast<char>(c);
+                // Byte inválido em UTF-8 (ex.: acento Windows-1252 isolado): escapa como \u00XX
+                CharBuf8 buf{};
+                std::snprintf(buf.data(), buf.size(), "%cu%04x", kSlash, c);
+                out += buf.data();
+                ++i;
             }
         }
     }

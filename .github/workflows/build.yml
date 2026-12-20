@@ -1,0 +1,55 @@
+name: Build Gig Performer Extension (Windows x64)
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build-windows:
+    name: Windows x64 (MSVC)
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Baixar gp-sdk oficial e atualizar GPSDK_VERSION para 60
+        shell: pwsh
+        run: |
+          $repo = "https://github.com" + "/gigperformer/gp-sdk.git"
+          git clone --depth 1 $repo gp-sdk
+          
+          $importsFile = "gp-sdk/c/src/gigperformer/sdk/imports.c"
+          $txt = Get-Content $importsFile -Raw
+          $txt = $txt -replace '#define\s+GPSDK_VERSION\s+\d+', '#define GPSDK_VERSION 60'
+          Set-Content $importsFile $txt -NoNewline
+
+      - name: Ambiente MSVC x64
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+
+      - name: Configurar CMake
+        run: cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+
+      - name: Compilar DLL
+        run: cmake --build build --config Release --parallel
+
+      - name: Publicar Artifact (DLL)
+        uses: actions/upload-artifact@v4
+        with:
+          name: SetlistQueue-Windows-x64
+          path: build/out/SetlistQueue.dll
+          if-no-files-found: error

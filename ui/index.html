@@ -134,6 +134,7 @@
       <div class="color-group"><label>Cor Texto</label><input type="color" id="clockColor" value="#ffffff"></div>
       <div class="color-group"><label>Cor Fundo</label><input type="color" id="clockBg" value="#7f1d1d"></div>
       <div class="color-group"><label>Tam.</label><div class="size-wrap"><button type="button" class="sz-btn" id="clockSizeDec" title="Diminuir tamanho">−</button><input type="number" id="clockSize" min="8" max="72" value="18" title="Tamanho do relógio"><span class="size-unit">px</span><button type="button" class="sz-btn" id="clockSizeInc" title="Aumentar tamanho">+</button></div></div>
+      <button class="btn" id="btnResetClock" style="margin-left:auto;padding:3px 8px;font-size:11px">Padrão</button>
     </div>
   </div>
   <div class="row" style="justify-content:flex-end"><button class="btn" id="btnResetStyles">Limpar estilos individuais</button></div>
@@ -669,17 +670,20 @@ settings.globalColor = "";
 settings.globalBg = "";
 settings.globalFont = DEF_FONT;
 settings.globalSize = 16;
-settings.clockColor = "";
-settings.clockBg = "";
-settings.clockSize = DEF_CLOCK_SIZE;
 el("globalColor").value = "#f1f3f5";
 el("globalBg").value = "#1b1d22";
 el("globalFont").value = DEF_FONT;
 el("globalSize").value = 16;
+saveSet(); render();
+};
+el("btnResetClock").onclick = function() {
+settings.clockColor = "";
+settings.clockBg = "";
+settings.clockSize = DEF_CLOCK_SIZE;
 el("clockColor").value = DEF_CLOCK_COLOR;
 el("clockBg").value = DEF_CLOCK_BG;
 el("clockSize").value = DEF_CLOCK_SIZE;
-saveSet(); applyClockStyle(); render();
+saveSet(); applyClockStyle();
 };
 el("globalFont").onchange = function(e) { settings.globalFont = e.target.value; saveSet(); render(); };
 el("globalSize").oninput = function(e) {

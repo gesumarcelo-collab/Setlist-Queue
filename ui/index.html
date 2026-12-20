@@ -669,8 +669,9 @@ row.appendChild(ch);
 });
 main.appendChild(row);
 }
-var eb = document.createElement("button"); eb.type = "button"; eb.className = "sedit"; eb.innerHTML = ICON_STYLE_SVG; eb.title = "Personalizar estilo";
-eb.onclick = function(e) { e.stopPropagation(); openModal(song.n); };
+var editGroup = selectedSongs.length > 1 && selectedSongs.indexOf(song.n) !== -1;
+var eb = document.createElement("button"); eb.type = "button"; eb.className = "sedit"; eb.innerHTML = ICON_STYLE_SVG; eb.title = editGroup ? ("Personalizar estilo (" + selectedSongs.length + " músicas selecionadas)") : "Personalizar estilo";
+eb.onclick = function(e) { e.stopPropagation(); if (selectedSongs.length > 1 && selectedSongs.indexOf(song.n) !== -1) openModalMulti(selectedSongs); else openModal(song.n); };
 item.appendChild(grip); item.appendChild(cb); item.appendChild(num); item.appendChild(main); item.appendChild(eb);
 item.onclick = function(e) {
 el("partsMenu").classList.remove("open");

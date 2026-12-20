@@ -23,7 +23,14 @@
   .color-row{display:flex;align-items:center;justify-content:flex-start;gap:14px;flex-wrap:wrap;font-size:13.5px;color:#ffffff}
   .color-group{display:flex;align-items:center;gap:6px}
   .color-group label{color:#ffffff;min-width:auto;white-space:nowrap;font-weight:500}
-  .color-group input[type=color]{width:30px;height:24px;padding:0;border:1px solid #374151;border-radius:4px;background:#1b1d22;cursor:pointer}
+  .color-group input[type=color]{position:fixed;opacity:0;width:0;height:0;pointer-events:none}
+  .color-btn{width:34px;height:24px;padding:0;border:1px solid #4b5563;border-radius:4px;background:#1b1d22;cursor:pointer;flex-shrink:0}
+  .color-btn:hover{border-color:#93c5fd}
+  #colorPopover{position:fixed;display:none;background:#1f2229;border:1px solid #3f4654;border-radius:8px;box-shadow:0 12px 28px rgba(0,0,0,.72);padding:10px;z-index:1300;flex-direction:column;gap:8px;width:210px}
+  #colorPopover.open{display:flex}
+  .cp-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+  .cp-sw{width:100%;height:24px;border-radius:4px;border:2px solid rgba(255,255,255,.22);cursor:pointer;padding:0}
+  .cp-sw:hover{border-color:#ffffff;transform:scale(1.06)}
   .panel-sep{border-top:1px solid #2c303a;padding-top:8px;margin-top:2px;display:flex;flex-direction:column;gap:8px}
   .panel-sub{font-size:13px;font-weight:700;color:#ffffff;text-transform:uppercase;letter-spacing:0.6px}
   .icon-svg{width:13px;height:13px;display:block;flex-shrink:0}
@@ -123,18 +130,19 @@
   <button class="btn mopt" id="mBtnHelp"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> Ajuda</button>
 </div>
 <section id="globalPanel">
-  <div class="row" style="align-items:center;justify-content:space-between">
-    <div class="panel-sub">Lista de Músicas</div>
-    <button class="btn" id="btnResetGlobalColors" style="padding:4px 9px;font-size:12px">Padrão</button>
-  </div>
-  <div class="color-row">
-    <div class="color-group"><label>Cor Texto</label><input type="color" id="globalColor" value="#f1f3f5"></div>
-    <div class="color-group"><label>Cor Fundo</label><input type="color" id="globalBg" value="#1b1d22"></div>
-  </div>
-  <div class="swatches" id="globalSwatches"></div>
-  <div class="row font-line"><label>Fonte</label><div class="font-row"><select id="globalFont"></select><div class="size-wrap"><button type="button" class="sz-btn" id="globalSizeDec" title="Diminuir tamanho">−</button><input type="number" id="globalSize" min="8" max="72" value="16" title="Tamanho da fonte"><span class="size-unit">px</span><button type="button" class="sz-btn" id="globalSizeInc" title="Aumentar tamanho">+</button></div></div></div>
-  <div class="row" style="justify-content:flex-end">
-    <button class="btn" id="btnResetStyles" style="padding:4px 9px;font-size:12px">Limpar estilos individuais</button>
+  <div class="row" style="align-items:flex-start;justify-content:space-between;gap:10px">
+    <div style="display:flex;flex-direction:column;gap:8px;flex:1;min-width:0">
+      <div class="panel-sub">Lista de Músicas</div>
+      <div class="color-row">
+        <div class="color-group"><label>Cor Texto</label><button type="button" class="color-btn" id="btn_globalColor" title="Escolher cor do texto"></button><input type="color" id="globalColor" value="#f1f3f5"></div>
+        <div class="color-group"><label>Cor Fundo</label><button type="button" class="color-btn" id="btn_globalBg" title="Escolher cor de fundo"></button><input type="color" id="globalBg" value="#1b1d22"></div>
+      </div>
+      <div class="row font-line"><label>Fonte</label><div class="font-row"><select id="globalFont"></select><div class="size-wrap"><button type="button" class="sz-btn" id="globalSizeDec" title="Diminuir tamanho">−</button><input type="number" id="globalSize" min="8" max="72" value="16" title="Tamanho da fonte"><span class="size-unit">px</span><button type="button" class="sz-btn" id="globalSizeInc" title="Aumentar tamanho">+</button></div></div></div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0">
+      <button class="btn" id="btnResetGlobalColors" style="padding:4px 9px;font-size:12px">Padrão</button>
+      <button class="btn" id="btnResetStyles" style="padding:4px 9px;font-size:12px">Limpar estilos individuais</button>
+    </div>
   </div>
   <div class="panel-sep">
     <div class="row" style="align-items:center;justify-content:space-between">
@@ -142,12 +150,16 @@
       <button class="btn" id="btnResetClock" style="padding:4px 9px;font-size:12px">Padrão</button>
     </div>
     <div class="color-row">
-      <div class="color-group"><label>Cor Texto</label><input type="color" id="clockColor" value="#ffffff"></div>
-      <div class="color-group"><label>Cor Fundo</label><input type="color" id="clockBg" value="#7f1d1d"></div>
+      <div class="color-group"><label>Cor Texto</label><button type="button" class="color-btn" id="btn_clockColor" title="Escolher cor do texto do relógio"></button><input type="color" id="clockColor" value="#ffffff"></div>
+      <div class="color-group"><label>Cor Fundo</label><button type="button" class="color-btn" id="btn_clockBg" title="Escolher cor de fundo do relógio"></button><input type="color" id="clockBg" value="#7f1d1d"></div>
       <div class="color-group"><label>Tam.</label><div class="size-wrap"><button type="button" class="sz-btn" id="clockSizeDec" title="Diminuir tamanho">−</button><input type="number" id="clockSize" min="8" max="72" value="18" title="Tamanho do relógio"><span class="size-unit">px</span><button type="button" class="sz-btn" id="clockSizeInc" title="Aumentar tamanho">+</button></div></div>
     </div>
   </div>
 </section>
+<div id="colorPopover">
+  <div class="cp-grid" id="cpGrid"></div>
+  <button type="button" class="btn" id="btnCustomColor" style="width:100%;font-size:12px;padding:5px 8px">Mais cores...</button>
+</div>
 <main id="songList" tabindex="0"><div class="empty">Carregando músicas do Gig Performer...</div></main>
 <div id="partsMenu"></div>
 <div class="backdrop" id="searchModal">
@@ -160,8 +172,7 @@
 <div class="backdrop" id="songModal">
   <div class="card" style="max-width:330px">
     <div id="modalTitle" style="font-weight:700;font-size:16px;color:#ffffff">Personalizar Música</div>
-    <div class="color-row"><div class="color-group"><label>Texto</label><input type="color" id="mColor" value="#f1f3f5"></div><div class="color-group"><label>Fundo</label><input type="color" id="mBg" value="#1b1d22"></div></div>
-    <div class="swatches" id="swatches"></div>
+    <div class="color-row"><div class="color-group"><label>Texto</label><button type="button" class="color-btn" id="btn_mColor" title="Escolher cor do texto"></button><input type="color" id="mColor" value="#f1f3f5"></div><div class="color-group"><label>Fundo</label><button type="button" class="color-btn" id="btn_mBg" title="Escolher cor de fundo"></button><input type="color" id="mBg" value="#1b1d22"></div></div>
     <div class="row font-line"><label>Fonte</label><div class="font-row"><select id="mFont"></select><div class="size-wrap"><button type="button" class="sz-btn" id="mSizeDec" title="Diminuir tamanho">−</button><input type="number" id="mSize" min="8" max="72" placeholder="Padrão" title="Tamanho da fonte"><span class="size-unit">px</span><button type="button" class="sz-btn" id="mSizeInc" title="Aumentar tamanho">+</button></div></div></div>
     <div class="row" style="justify-content:space-between;margin-top:4px">
       <button class="btn" id="btnMClear">Padrão</button>

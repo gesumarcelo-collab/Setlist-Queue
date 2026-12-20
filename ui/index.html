@@ -17,8 +17,15 @@
   #globalPanel{display:none;background:#17191e;border-bottom:1px solid #2c303a;padding:10px 12px;flex-direction:column;gap:8px;flex-shrink:0}
   #globalPanel.open{display:flex}
   .row{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px}
-  .row label{color:#8b92a0;min-width:68px}
+  .row label{color:#8b92a0;min-width:62px}
   .row select,.row input[type=range]{flex:1;background:#1b1d22;color:#f1f3f5;border:1px solid #2c303a;border-radius:5px;padding:4px;font-size:12px}
+  .color-row{display:flex;align-items:center;justify-content:flex-start;gap:14px;flex-wrap:wrap;font-size:12px}
+  .color-group{display:flex;align-items:center;gap:6px}
+  .color-group label{color:#8b92a0;min-width:auto;white-space:nowrap}
+  .color-group input[type=color]{width:30px;height:24px;padding:0;border:1px solid #374151;border-radius:4px;background:#1b1d22;cursor:pointer}
+  .panel-sep{border-top:1px solid #2c303a;padding-top:8px;margin-top:2px;display:flex;flex-direction:column;gap:8px}
+  .panel-sub{font-size:11px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:0.6px}
+  .icon-svg{width:13px;height:13px;display:block;flex-shrink:0}
   #songList{flex:1;overflow-y:auto;padding:10px;display:flex;align-items:flex-start;gap:8px;outline:none;position:relative}
   #songList::-webkit-scrollbar{width:7px}
   #songList::-webkit-scrollbar-thumb{background:#2f333d;border-radius:4px}
@@ -38,8 +45,9 @@
   .chip{width:100%;text-align:left;background:rgba(0,0,0,.42);border:1px solid rgba(255,255,255,.3);color:#f8fafc;border-radius:6px;padding:8px 12px;font-size:15px;font-weight:600;cursor:pointer;line-height:1.25}
   .chip:hover{background:rgba(59,130,246,.52);border-color:#93c5fd}
   .chip.active{background:#3b82f6;border-color:#bfdbfe;color:#fff;box-shadow:0 1px 4px rgba(0,0,0,.45)}
-  .sedit{display:none;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:5px;padding:3px 7px;font-size:11px;cursor:pointer;flex-shrink:0}
-  body.edit-mode .sedit{display:inline-block}
+  .sedit{display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.25);color:#e2e8f0;border-radius:5px;padding:4px 6px;font-size:11px;cursor:pointer;flex-shrink:0}
+  .sedit:hover{background:rgba(59,130,246,.55);border-color:#93c5fd;color:#fff}
+  body.edit-mode .sedit{display:inline-flex}
   #partsMenu{position:fixed;display:none;background:#1f2229;border:1px solid #3f4654;border-radius:8px;box-shadow:0 10px 28px rgba(0,0,0,.65);min-width:200px;z-index:1000;padding:6px;flex-direction:column;gap:3px}
   #partsMenu.open{display:flex}
   .phead{font-size:11px;font-weight:700;color:#8b92a0;padding:4px 8px;border-bottom:1px solid #2c303a}
@@ -73,19 +81,27 @@
   <div class="h-act">
     <div class="clock" id="clockDisplay">00:00</div>
     <button class="btn" id="btnResetOrder">↺ Ordem</button>
-    <button class="btn" id="btnPalette">🎨 Estilo</button>
+    <button class="btn" id="btnPalette"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg> Estilo</button>
     <button class="btn" id="btnHelp">❓ Ajuda</button>
   </div>
 </header>
 <section id="globalPanel">
-  <div class="row">
-    <label>Cor Texto</label><input type="color" id="globalColor" value="#f1f3f5">
-    <label style="min-width:auto">Cor Fundo</label><input type="color" id="globalBg" value="#1b1d22">
-    <button class="btn" id="btnResetGlobalColors" style="padding:3px 7px;font-size:11px">Padrão</button>
+  <div class="color-row">
+    <div class="color-group"><label>Cor Texto</label><input type="color" id="globalColor" value="#f1f3f5"></div>
+    <div class="color-group"><label>Cor Fundo</label><input type="color" id="globalBg" value="#1b1d22"></div>
+    <button class="btn" id="btnResetGlobalColors" style="margin-left:auto;padding:3px 8px;font-size:11px">Padrão</button>
   </div>
   <div class="swatches" id="globalSwatches"></div>
   <div class="row"><label>Fonte</label><select id="globalFont"></select></div>
   <div class="row"><label>Tamanho</label><input type="range" id="globalSize" min="8" max="42" value="16"><span id="globalSizeVal">16px</span></div>
+  <div class="panel-sep">
+    <div class="panel-sub">Relógio</div>
+    <div class="color-row">
+      <div class="color-group"><label>Cor Texto</label><input type="color" id="clockColor" value="#ffffff"></div>
+      <div class="color-group"><label>Cor Fundo</label><input type="color" id="clockBg" value="#7f1d1d"></div>
+    </div>
+    <div class="row"><label>Tamanho</label><input type="range" id="clockSize" min="10" max="42" value="18"><span id="clockSizeVal">18px</span></div>
+  </div>
   <div class="row" style="justify-content:flex-end"><button class="btn" id="btnResetStyles">Limpar estilos individuais</button></div>
 </section>
 <main id="songList" tabindex="0"><div class="empty">Carregando músicas do Gig Performer...</div></main>
@@ -100,7 +116,7 @@
 <div class="backdrop" id="songModal">
   <div class="card" style="max-width:330px">
     <div id="modalTitle" style="font-weight:700;font-size:13px">Personalizar Música</div>
-    <div class="row"><label>Texto</label><input type="color" id="mColor" value="#f1f3f5"><label style="min-width:auto">Fundo</label><input type="color" id="mBg" value="#1b1d22"></div>
+    <div class="color-row"><div class="color-group"><label>Texto</label><input type="color" id="mColor" value="#f1f3f5"></div><div class="color-group"><label>Fundo</label><input type="color" id="mBg" value="#1b1d22"></div></div>
     <div class="swatches" id="swatches"></div>
     <div class="row"><label>Fonte</label><select id="mFont"></select></div>
     <div class="row"><label>Tamanho</label><input type="range" id="mSize" min="8" max="42" value="16"><span id="mSizeVal">Padrão</span></div>
@@ -124,12 +140,21 @@
 </div>
 <script>
 var DEF_FONT = "'Segoe UI',system-ui,sans-serif";
+var DEF_CLOCK_COLOR = "#ffffff";
+var DEF_CLOCK_BG = "#7f1d1d";
+var DEF_CLOCK_SIZE = 18;
+var ICON_STYLE_SVG = '<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>';
 var FONTS = [
-  {l:"Segoe UI",v:DEF_FONT},{l:"Arial",v:"Arial,sans-serif"},{l:"Arial Black",v:"'Arial Black',sans-serif"},
-  {l:"Impact",v:"Impact,sans-serif"},{l:"Trebuchet MS",v:"'Trebuchet MS',sans-serif"},{l:"Verdana",v:"Verdana,sans-serif"},
-  {l:"Tahoma",v:"Tahoma,sans-serif"},{l:"Calibri",v:"Calibri,sans-serif"},{l:"Century Gothic",v:"'Century Gothic',sans-serif"},
-  {l:"Georgia",v:"Georgia,serif"},{l:"Times New Roman",v:"'Times New Roman',serif"},{l:"Consolas",v:"Consolas,monospace"},
-  {l:"Courier New",v:"'Courier New',monospace"},{l:"Lucida Console",v:"'Lucida Console',monospace"}
+  {l:"Segoe UI",v:DEF_FONT},{l:"Bahnschrift",v:"Bahnschrift,sans-serif"},{l:"Franklin Gothic Medium",v:"'Franklin Gothic Medium',sans-serif"},
+  {l:"Arial",v:"Arial,sans-serif"},{l:"Arial Black",v:"'Arial Black',sans-serif"},{l:"Impact",v:"Impact,sans-serif"},
+  {l:"Trebuchet MS",v:"'Trebuchet MS',sans-serif"},{l:"Verdana",v:"Verdana,sans-serif"},{l:"Tahoma",v:"Tahoma,sans-serif"},
+  {l:"Calibri",v:"Calibri,sans-serif"},{l:"Candara",v:"Candara,sans-serif"},{l:"Corbel",v:"Corbel,sans-serif"},
+  {l:"Century Gothic",v:"'Century Gothic',sans-serif"},{l:"Roboto",v:"Roboto,'Segoe UI',sans-serif"},{l:"Montserrat",v:"Montserrat,'Segoe UI',sans-serif"},
+  {l:"Open Sans",v:"'Open Sans','Segoe UI',sans-serif"},{l:"Oswald",v:"Oswald,Bahnschrift,sans-serif"},
+  {l:"Georgia",v:"Georgia,serif"},{l:"Cambria",v:"Cambria,serif"},{l:"Constantia",v:"Constantia,serif"},
+  {l:"Palatino Linotype",v:"'Palatino Linotype',serif"},{l:"Garamond",v:"Garamond,serif"},{l:"Rockwell",v:"Rockwell,serif"},
+  {l:"Times New Roman",v:"'Times New Roman',serif"},{l:"Consolas",v:"Consolas,monospace"},{l:"Cascadia Code",v:"'Cascadia Code',Consolas,monospace"},
+  {l:"Cascadia Mono",v:"'Cascadia Mono',Consolas,monospace"},{l:"Courier New",v:"'Courier New',monospace"},{l:"Lucida Console",v:"'Lucida Console',monospace"}
 ];
 var COLORS = ["#1b1d22","#1e3a8a","#065f46","#7f1d1d","#78350f","#581c87","#831843","#1e293b","#0f766e","#b45309","#3730a3","#3f3f46"];
 var VK = [["1","2","3","4","5","6","7","8","9","0"],["Q","W","E","R","T","Y","U","I","O","P"],["A","S","D","F","G","H","J","K","L"],["Z","X","C","V","B","N","M","-","⌫"]];
@@ -137,11 +162,11 @@ var HELP_ITEMS = [
 {t:"1. Selecionar Músicas e Song Parts",d:"• Clique ou toque em uma música para ativá-la.\n• Músicas com 2 ou mais partes expandem o card para baixo com os botões das partes.\n• Clique com o botão direito para abrir o menu rápido de partes."},
 {t:"2. Busca Rápida (🔍)",d:"• Toque na lupa no canto superior esquerdo para filtrar músicas pelo nome.\n• Use o teclado físico ou o teclado virtual na tela (ideal para touchscreen)."},
 {t:"3. Reordenar Fila e Restaurar (↺ Ordem)",d:"• Arraste pela alça ⋮⋮ para mudar a ordem visual.\n• Clique em ↺ Ordem para voltar à sequência original do Gig Performer."},
-{t:"4. Cores, Fontes e Tamanhos (🎨 Estilo)",d:"• Altera cor de texto, fundo, fonte e tamanho de todos os cards.\n• Com o painel Estilo aberto, clique no 🎨 dentro de um card para personalizá-lo individualmente."},
+{t:"4. Estilo e Relógio (Estilo)",d:"• Altera cor de texto, fundo, fonte e tamanho de todos os cards e do relógio.\n• Com o painel Estilo aberto, clique no ícone de ajustes dentro de um card para personalizá-lo individualmente."},
 {t:"5. Teclado e Pedais MIDI (Widgets)",d:"• Use as setas ↑ e ↓ para avançar ou voltar entre partes e músicas.\n• No Global Rackspace, crie botões e preencha OSC/GPScript Name com:\n  SetlistQueueNext (avançar)\n  SetlistQueuePrev (voltar)\n  SetlistQueue (abrir janela)"}
 ];
 var gpState = {setlist:"Setlist",current:-1,currentPart:-1,songs:[]};
-var settings = {globalFont:DEF_FONT,globalSize:16,globalColor:"",globalBg:"",customOrder:{},songStyles:{}};
+var settings = {globalFont:DEF_FONT,globalSize:16,globalColor:"",globalBg:"",clockColor:"",clockBg:"",clockSize:DEF_CLOCK_SIZE,customOrder:{},songStyles:{}};
 var lastKey = "", syncing = false, dragging = false, editName = null, dragIdx = null, lastColCount = 0;
 function el(id) { return document.getElementById(id); }
 function gt(a, b) { return !(a === b) && Math.max(a, b) === a; }
@@ -456,7 +481,7 @@ row.appendChild(ch);
 });
 main.appendChild(row);
 }
-var eb = document.createElement("button"); eb.type = "button"; eb.className = "sedit"; eb.textContent = "🎨";
+var eb = document.createElement("button"); eb.type = "button"; eb.className = "sedit"; eb.innerHTML = ICON_STYLE_SVG; eb.title = "Personalizar estilo";
 eb.onclick = function(e) { e.stopPropagation(); openModal(song.n); };
 item.appendChild(grip); item.appendChild(num); item.appendChild(main); item.appendChild(eb);
 item.onclick = function() {
@@ -523,17 +548,46 @@ el("globalBg").oninput = function(e) {
 settings.globalBg = !(e.target.value === "#1b1d22") ? e.target.value : "";
 saveSet(); render();
 };
+function applyClockStyle() {
+var c = el("clockDisplay");
+if (!c) return;
+c.style.color = settings.clockColor || DEF_CLOCK_COLOR;
+c.style.background = settings.clockBg || DEF_CLOCK_BG;
+c.style.borderColor = settings.clockBg ? "rgba(255,255,255,0.22)" : "#b91c1c";
+c.style.fontSize = (Number(settings.clockSize) || DEF_CLOCK_SIZE) + "px";
+}
+el("clockColor").oninput = function(e) {
+settings.clockColor = !(e.target.value === DEF_CLOCK_COLOR) ? e.target.value : "";
+saveSet(); applyClockStyle();
+};
+el("clockBg").oninput = function(e) {
+settings.clockBg = !(e.target.value === DEF_CLOCK_BG) ? e.target.value : "";
+saveSet(); applyClockStyle();
+};
+el("clockSize").oninput = function(e) {
+var v = Math.max(10, Math.min(42, Number(e.target.value) || DEF_CLOCK_SIZE));
+settings.clockSize = v;
+el("clockSizeVal").textContent = v + "px";
+saveSet(); applyClockStyle();
+};
 el("btnResetGlobalColors").onclick = function() {
 settings.globalColor = "";
 settings.globalBg = "";
 settings.globalFont = DEF_FONT;
 settings.globalSize = 16;
+settings.clockColor = "";
+settings.clockBg = "";
+settings.clockSize = DEF_CLOCK_SIZE;
 el("globalColor").value = "#f1f3f5";
 el("globalBg").value = "#1b1d22";
 el("globalFont").value = DEF_FONT;
 el("globalSize").value = 16;
 el("globalSizeVal").textContent = "16px";
-saveSet(); render();
+el("clockColor").value = DEF_CLOCK_COLOR;
+el("clockBg").value = DEF_CLOCK_BG;
+el("clockSize").value = DEF_CLOCK_SIZE;
+el("clockSizeVal").textContent = DEF_CLOCK_SIZE + "px";
+saveSet(); applyClockStyle(); render();
 };
 el("globalFont").onchange = function(e) { settings.globalFont = e.target.value; saveSet(); render(); };
 el("globalSize").oninput = function(e) { var v = Math.max(8, Math.min(42, Number(e.target.value) || 16)); settings.globalSize = v; el("globalSizeVal").textContent = v + "px"; saveSet(); render(); };
@@ -590,6 +644,11 @@ el("globalSize").value = settings.globalSize;
 el("globalSizeVal").textContent = settings.globalSize + "px";
 el("globalColor").value = settings.globalColor || "#f1f3f5";
 el("globalBg").value = settings.globalBg || "#1b1d22";
+el("clockColor").value = settings.clockColor || DEF_CLOCK_COLOR;
+el("clockBg").value = settings.clockBg || DEF_CLOCK_BG;
+el("clockSize").value = settings.clockSize || DEF_CLOCK_SIZE;
+el("clockSizeVal").textContent = (settings.clockSize || DEF_CLOCK_SIZE) + "px";
+applyClockStyle();
 syncGP();
 render();
 focusList();
@@ -601,13 +660,13 @@ if (window.gp_loadSettings) {
 var res = window.gp_loadSettings();
 if (res && typeof res.then === "function") {
 res.then(function(r) {
-if (r) { try { var p = JSON.parse(r); settings = {globalFont: p.globalFont || DEF_FONT, globalSize: Number(p.globalSize) || 16, globalColor: p.globalColor || "", globalBg: p.globalBg || "", customOrder: p.customOrder || {}, songStyles: p.songStyles || {}}; } catch (e) {} }
+if (r) { try { var p = JSON.parse(r); settings = {globalFont: p.globalFont || DEF_FONT, globalSize: Number(p.globalSize) || 16, globalColor: p.globalColor || "", globalBg: p.globalBg || "", clockColor: p.clockColor || "", clockBg: p.clockBg || "", clockSize: Number(p.clockSize) || DEF_CLOCK_SIZE, customOrder: p.customOrder || {}, songStyles: p.songStyles || {}}; } catch (e) {} }
 startApp();
 }, function() { startApp(); });
 return;
 } else if (res) {
 var p = JSON.parse(res);
-settings = {globalFont: p.globalFont || DEF_FONT, globalSize: Number(p.globalSize) || 16, globalColor: p.globalColor || "", globalBg: p.globalBg || "", customOrder: p.customOrder || {}, songStyles: p.songStyles || {}};
+settings = {globalFont: p.globalFont || DEF_FONT, globalSize: Number(p.globalSize) || 16, globalColor: p.globalColor || "", globalBg: p.globalBg || "", clockColor: p.clockColor || "", clockBg: p.clockBg || "", clockSize: Number(p.clockSize) || DEF_CLOCK_SIZE, customOrder: p.customOrder || {}, songStyles: p.songStyles || {}};
 }
 }
 } catch (e) {}

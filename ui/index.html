@@ -77,22 +77,44 @@
   .help-body{max-height:65vh;overflow-y:auto;display:flex;flex-direction:column;gap:8px;font-size:12.5px;line-height:1.45;color:#cbd5e1}
   .help-box{background:#121316;border:1px solid #2c303a;border-radius:7px;padding:8px 10px}
   .help-box b{color:#60a5fa;display:block;margin-bottom:3px;font-size:13px}
+  .title{text-align:center;flex:1;min-width:0}
+  .h-left{flex:0 0 auto}
+  .more-wrap{position:relative;display:none}
+  #moreMenu{position:fixed;top:48px;right:10px;display:none;background:#1f2229;border:1px solid #3f4654;border-radius:8px;box-shadow:0 10px 28px rgba(0,0,0,.65);min-width:170px;z-index:1050;padding:6px;flex-direction:column;gap:4px}
+  #moreMenu.open{display:flex}
+  .mopt{width:100%;justify-content:flex-start;padding:8px 10px;font-size:13px}
+  @media (max-width:620px){
+    .hide-sm{display:none!important}
+    .more-wrap{display:flex}
+    header{gap:6px;padding:8px 10px}
+    .clock{font-size:15px;padding:3px 8px}
+    .title{font-size:12px}
+  }
 </style>
 </head>
 <body>
 <header>
   <div class="h-left">
-    <button class="btn" id="btnSearch" title="Buscar música" style="font-size:14px;padding:5px 8px">🔍</button>
-    <div class="title" id="setlistTitle">Setlist</div>
-  </div>
-  <div class="h-act">
+    <button class="btn hide-sm" id="btnSearch" title="Buscar música" style="font-size:14px;padding:5px 8px">🔍</button>
     <div class="clock" id="clockDisplay">00:00</div>
+  </div>
+  <div class="title" id="setlistTitle">Setlist</div>
+  <div class="h-act">
     <button class="btn" id="btnLists" title="Listas salvas"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg> Listas</button>
-    <button class="btn" id="btnResetOrder">↺ Ordem</button>
-    <button class="btn" id="btnPalette"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg> Estilo</button>
-    <button class="btn" id="btnHelp">❓ Ajuda</button>
+    <button class="btn hide-sm" id="btnResetOrder">↺ Ordem</button>
+    <button class="btn hide-sm" id="btnPalette"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg> Estilo</button>
+    <button class="btn hide-sm" id="btnHelp">❓ Ajuda</button>
+    <div class="more-wrap">
+      <button class="btn" id="btnMore" title="Mais opções" style="padding:5px 8px;font-size:15px;line-height:1">⋮</button>
+    </div>
   </div>
 </header>
+<div id="moreMenu">
+  <button class="btn mopt" id="mBtnSearch">🔍 Buscar</button>
+  <button class="btn mopt" id="mBtnResetOrder">↺ Ordem</button>
+  <button class="btn mopt" id="mBtnPalette"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg> Estilo</button>
+  <button class="btn mopt" id="mBtnHelp">❓ Ajuda</button>
+</div>
 <section id="globalPanel">
   <div class="color-row">
     <div class="color-group"><label>Cor Texto</label><input type="color" id="globalColor" value="#f1f3f5"></div>
@@ -452,7 +474,10 @@ list.scrollTop = targetScrollUp;
 }
 }
 function render() {
-el("setlistTitle").textContent = gpState.setlist || "Setlist";
+var activeTitle = (settings.activeSavedList && settings.savedLists && Object.prototype.hasOwnProperty.call(settings.savedLists, settings.activeSavedList)) ? settings.activeSavedList : "";
+var headerTitle = activeTitle || gpState.setlist || "Setlist";
+el("setlistTitle").textContent = headerTitle;
+el("setlistTitle").title = headerTitle;
 var list = el("songList");
 var prevScroll = list.scrollTop;
 list.innerHTML = "";
@@ -536,7 +561,9 @@ curL.splice(idx, 0, mv);
 Reflect.set(settings.customOrder, gpState.setlist || "default", curL.map(function(s) { return s.n; }));
 saveSet(); render();
 };
-var targetCol = at(cols, idx % numCols);
+var perCol = Math.ceil(ord.length / numCols);
+var colIdx = Math.floor(idx / perCol);
+var targetCol = at(cols, Math.min(numCols - 1, colIdx));
 if (targetCol) targetCol.appendChild(item);
 });
 list.scrollTop = prevScroll;
@@ -557,9 +584,19 @@ m.classList.add("open");
 m.style.left = Math.max(8, Math.min(x, window.innerWidth - 210)) + "px";
 m.style.top = Math.max(8, Math.min(y, window.innerHeight - 200)) + "px";
 }
-document.addEventListener("click", function() { el("partsMenu").classList.remove("open"); });
+function closeMoreMenu() { var mm = el("moreMenu"); if (mm) mm.classList.remove("open"); }
+el("btnMore").onclick = function(e) {
+e.stopPropagation();
+el("partsMenu").classList.remove("open");
+el("moreMenu").classList.toggle("open");
+};
+el("mBtnSearch").onclick = function(e) { e.stopPropagation(); closeMoreMenu(); openSearch(); };
+el("mBtnResetOrder").onclick = function(e) { e.stopPropagation(); closeMoreMenu(); el("btnResetOrder").click(); };
+el("mBtnPalette").onclick = function(e) { e.stopPropagation(); closeMoreMenu(); el("btnPalette").click(); };
+el("mBtnHelp").onclick = function(e) { e.stopPropagation(); closeMoreMenu(); openHelp(); };
+document.addEventListener("click", function() { el("partsMenu").classList.remove("open"); closeMoreMenu(); });
 window.addEventListener("keydown", function(e) {
-if (e.key === "Escape") { closeSearch(); closeHelp(); closeLists(); el("songModal").classList.remove("open"); el("partsMenu").classList.remove("open"); return; }
+if (e.key === "Escape") { closeSearch(); closeHelp(); closeLists(); closeMoreMenu(); el("songModal").classList.remove("open"); el("partsMenu").classList.remove("open"); return; }
 if (el("searchModal").classList.contains("open") || el("songModal").classList.contains("open") || el("helpModal").classList.contains("open") || el("listsModal").classList.contains("open")) return;
 var tag = e.target && e.target.tagName ? e.target.tagName.toUpperCase() : "";
 if (tag === "SELECT" || tag === "INPUT") return;
@@ -569,6 +606,7 @@ else if (e.key === "ArrowUp" || e.key === "PageUp") { e.preventDefault(); stepSo
 el("btnPalette").onclick = function() {
 var o = el("globalPanel").classList.toggle("open");
 el("btnPalette").classList.toggle("active", o);
+if (el("mBtnPalette")) el("mBtnPalette").classList.toggle("active", o);
 document.body.classList.toggle("edit-mode", o);
 };
 el("globalColor").oninput = function(e) {
@@ -700,6 +738,7 @@ Reflect.set(settings.customOrder, gpState.setlist || "default", ord.slice());
 saveSet();
 el("newListName").value = "";
 renderSavedLists(name);
+render();
 setListsMsg('Lista "' + name + '" salva na extensão.');
 };
 el("btnApplyList").onclick = function() {
@@ -722,6 +761,7 @@ Reflect.set(settings.savedLists, name, ord);
 settings.activeSavedList = name;
 saveSet();
 renderSavedLists(name);
+render();
 setListsMsg('Lista "' + name + '" atualizada com a ordem atual.');
 };
 el("btnDeleteList").onclick = function() {
@@ -731,6 +771,7 @@ Reflect.deleteProperty(settings.savedLists, name);
 if (settings.activeSavedList === name) settings.activeSavedList = "";
 saveSet();
 renderSavedLists();
+render();
 setListsMsg('Lista "' + name + '" excluída.');
 };
 el("btnResetStyles").onclick = function() {

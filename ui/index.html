@@ -123,28 +123,28 @@
   <button class="btn mopt" id="mBtnHelp"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> Ajuda</button>
 </div>
 <section id="globalPanel">
-  <div class="panel-sub">Lista de Músicas</div>
-  <div class="color-row" style="align-items:flex-start">
-    <div style="display:flex;flex-direction:column;gap:8px;flex:1;min-width:0">
-      <div class="color-row">
-        <div class="color-group"><label>Cor Texto</label><input type="color" id="globalColor" value="#f1f3f5"></div>
-        <div class="color-group"><label>Cor Fundo</label><input type="color" id="globalBg" value="#1b1d22"></div>
-      </div>
-      <div class="swatches" id="globalSwatches"></div>
-      <div class="row font-line"><label>Fonte</label><div class="font-row"><select id="globalFont"></select><div class="size-wrap"><button type="button" class="sz-btn" id="globalSizeDec" title="Diminuir tamanho">−</button><input type="number" id="globalSize" min="8" max="72" value="16" title="Tamanho da fonte"><span class="size-unit">px</span><button type="button" class="sz-btn" id="globalSizeInc" title="Aumentar tamanho">+</button></div></div></div>
-    </div>
-    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;margin-left:auto;flex-shrink:0">
-      <button class="btn" id="btnResetGlobalColors" style="padding:4px 9px;font-size:12px">Padrão</button>
-      <button class="btn" id="btnResetStyles" style="padding:4px 9px;font-size:12px">Limpar estilos individuais</button>
-    </div>
+  <div class="row" style="align-items:center;justify-content:space-between">
+    <div class="panel-sub">Lista de Músicas</div>
+    <button class="btn" id="btnResetGlobalColors" style="padding:4px 9px;font-size:12px">Padrão</button>
+  </div>
+  <div class="color-row">
+    <div class="color-group"><label>Cor Texto</label><input type="color" id="globalColor" value="#f1f3f5"></div>
+    <div class="color-group"><label>Cor Fundo</label><input type="color" id="globalBg" value="#1b1d22"></div>
+  </div>
+  <div class="swatches" id="globalSwatches"></div>
+  <div class="row font-line"><label>Fonte</label><div class="font-row"><select id="globalFont"></select><div class="size-wrap"><button type="button" class="sz-btn" id="globalSizeDec" title="Diminuir tamanho">−</button><input type="number" id="globalSize" min="8" max="72" value="16" title="Tamanho da fonte"><span class="size-unit">px</span><button type="button" class="sz-btn" id="globalSizeInc" title="Aumentar tamanho">+</button></div></div></div>
+  <div class="row" style="justify-content:flex-end">
+    <button class="btn" id="btnResetStyles" style="padding:4px 9px;font-size:12px">Limpar estilos individuais</button>
   </div>
   <div class="panel-sep">
-    <div class="panel-sub">Relógio</div>
+    <div class="row" style="align-items:center;justify-content:space-between">
+      <div class="panel-sub">Relógio</div>
+      <button class="btn" id="btnResetClock" style="padding:4px 9px;font-size:12px">Padrão</button>
+    </div>
     <div class="color-row">
       <div class="color-group"><label>Cor Texto</label><input type="color" id="clockColor" value="#ffffff"></div>
       <div class="color-group"><label>Cor Fundo</label><input type="color" id="clockBg" value="#7f1d1d"></div>
       <div class="color-group"><label>Tam.</label><div class="size-wrap"><button type="button" class="sz-btn" id="clockSizeDec" title="Diminuir tamanho">−</button><input type="number" id="clockSize" min="8" max="72" value="18" title="Tamanho do relógio"><span class="size-unit">px</span><button type="button" class="sz-btn" id="clockSizeInc" title="Aumentar tamanho">+</button></div></div>
-      <button class="btn" id="btnResetClock" style="margin-left:auto;padding:4px 9px;font-size:12px">Padrão</button>
     </div>
   </div>
 </section>

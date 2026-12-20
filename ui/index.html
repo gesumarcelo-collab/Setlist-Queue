@@ -68,7 +68,7 @@
   .sselect{display:none;width:16px;height:16px;accent-color:#3b82f6;cursor:pointer;flex-shrink:0;margin:0}
   body.edit-mode .sselect{display:inline-block}
   body.edit-mode .song.selected{outline:2px solid #60a5fa;outline-offset:-2px}
-  #multiBar{display:none;flex-direction:row;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  #multiBar{display:none;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;flex-wrap:wrap}
   #multiBar.open{display:flex}
   .sedit{display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.25);color:#e2e8f0;border-radius:5px;padding:4px 6px;font-size:11px;cursor:pointer;flex-shrink:0}
   .sedit:hover{background:rgba(59,130,246,.55);border-color:#93c5fd;color:#fff}
@@ -163,7 +163,7 @@
   <div id="multiBar" class="panel-sep">
     <span id="multiCount" style="font-size:13px;font-weight:600;color:#93c5fd">0 selecionadas</span>
     <div style="display:flex;gap:6px;flex-wrap:wrap">
-      <button type="button" class="btn active" id="btnMultiApply" style="padding:4px 9px;font-size:12px">Aplicar estilo</button>
+      <button type="button" class="btn active" id="btnMultiApply" style="padding:4px 9px;font-size:12px">Configurar estilo</button>
       <button type="button" class="btn" id="btnMultiClear" style="padding:4px 9px;font-size:12px">Limpar seleção</button>
     </div>
   </div>

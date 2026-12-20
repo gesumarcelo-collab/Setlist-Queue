@@ -526,8 +526,13 @@ saveSet(); render();
 el("btnResetGlobalColors").onclick = function() {
 settings.globalColor = "";
 settings.globalBg = "";
+settings.globalFont = DEF_FONT;
+settings.globalSize = 16;
 el("globalColor").value = "#f1f3f5";
 el("globalBg").value = "#1b1d22";
+el("globalFont").value = DEF_FONT;
+el("globalSize").value = 16;
+el("globalSizeVal").textContent = "16px";
 saveSet(); render();
 };
 el("globalFont").onchange = function(e) { settings.globalFont = e.target.value; saveSet(); render(); };

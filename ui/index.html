@@ -14,6 +14,7 @@
   button.btn{background:#252830;color:#f1f3f5;border:1px solid #2c303a;border-radius:6px;padding:5px 9px;font-size:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:4px}
   button.btn:hover{background:#2f333d}
   button.btn.active{background:#3b82f6;border-color:#3b82f6;color:#fff}
+  #btnPin.active{background:#2563eb;border-color:#60a5fa;color:#ffffff;box-shadow:0 0 0 1px rgba(96,165,250,.45)}
   #globalPanel{display:none;background:#17191e;border-bottom:1px solid #2c303a;padding:10px 12px;flex-direction:column;gap:8px;flex-shrink:0}
   #globalPanel.open{display:flex}
   .row{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13.5px;color:#ffffff}
@@ -109,7 +110,7 @@
     <button class="btn" id="btnLists" title="Listas salvas"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg> Listas</button>
     <button class="btn hide-sm" id="btnResetOrder">↺ Ordem</button>
     <button class="btn hide-sm" id="btnPalette"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg> Estilo</button>
-    <button class="btn hide-sm" id="btnHelp">❓ Ajuda</button>
+    <button class="btn hide-sm" id="btnHelp"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> Ajuda</button>
     <div class="more-wrap">
       <button class="btn" id="btnMore" title="Mais opções" style="padding:5px 8px;font-size:15px;line-height:1">⋮</button>
     </div>
@@ -119,7 +120,7 @@
   <button class="btn mopt" id="mBtnSearch">🔍 Buscar</button>
   <button class="btn mopt" id="mBtnResetOrder">↺ Ordem</button>
   <button class="btn mopt" id="mBtnPalette"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg> Estilo</button>
-  <button class="btn mopt" id="mBtnHelp">❓ Ajuda</button>
+  <button class="btn mopt" id="mBtnHelp"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> Ajuda</button>
 </div>
 <section id="globalPanel">
   <div class="panel-sub">Lista de Músicas</div>
@@ -909,13 +910,13 @@ if (window.gp_loadSettings) {
 var res = window.gp_loadSettings();
 if (res && typeof res.then === "function") {
 res.then(function(r) {
-if (r) { try { var p = JSON.parse(r); settings = {globalFont: p.globalFont || DEF_FONT, globalSize: Number(p.globalSize) || 16, globalColor: p.globalColor || "", globalBg: p.globalBg || "", clockColor: p.clockColor || "", clockBg: p.clockBg || "", clockSize: Number(p.clockSize) || DEF_CLOCK_SIZE, alwaysOnTop: p.alwaysOnTop !== false, customOrder: p.customOrder || {}, songStyles: p.songStyles || {}, savedLists: p.savedLists || {}, activeSavedList: p.activeSavedList || ""}; } catch (e) {} }
+if (r) { try { var p = JSON.parse(r); settings = {globalFont: p.globalFont || DEF_FONT, globalSize: Number(p.globalSize) || 16, globalColor: p.globalColor || "", globalBg: p.globalBg || "", clockColor: p.clockColor || "", clockBg: p.clockBg || "", clockSize: Number(p.clockSize) || DEF_CLOCK_SIZE, alwaysOnTop: true, customOrder: p.customOrder || {}, songStyles: p.songStyles || {}, savedLists: p.savedLists || {}, activeSavedList: p.activeSavedList || ""}; } catch (e) {} }
 startApp();
 }, function() { startApp(); });
 return;
 } else if (res) {
 var p = JSON.parse(res);
-settings = {globalFont: p.globalFont || DEF_FONT, globalSize: Number(p.globalSize) || 16, globalColor: p.globalColor || "", globalBg: p.globalBg || "", clockColor: p.clockColor || "", clockBg: p.clockBg || "", clockSize: Number(p.clockSize) || DEF_CLOCK_SIZE, alwaysOnTop: p.alwaysOnTop !== false, customOrder: p.customOrder || {}, songStyles: p.songStyles || {}, savedLists: p.savedLists || {}, activeSavedList: p.activeSavedList || ""};
+settings = {globalFont: p.globalFont || DEF_FONT, globalSize: Number(p.globalSize) || 16, globalColor: p.globalColor || "", globalBg: p.globalBg || "", clockColor: p.clockColor || "", clockBg: p.clockBg || "", clockSize: Number(p.clockSize) || DEF_CLOCK_SIZE, alwaysOnTop: true, customOrder: p.customOrder || {}, songStyles: p.songStyles || {}, savedLists: p.savedLists || {}, activeSavedList: p.activeSavedList || ""};
 }
 }
 } catch (e) {}

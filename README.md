@@ -1,7 +1,10 @@
 <div align="center">
 
-  <!-- Quando salvar sua logo em images/logo.png, descomente a linha abaixo: -->
-  <!-- <img src="images/logo.png" alt="Setlist Queue" width="420" /> -->
+  <img src="Banner%20Setlist%20Queue%20(v3)%20claude%20v2.png" alt="Setlist Queue Banner" width="760" />
+
+  <br /><br />
+
+  <img src="Logo_Setlist_Queue%20(v11)%20claude%20v13.png" alt="Setlist Queue Logo" width="140" />
 
   <h1>Setlist Queue</h1>
 
@@ -14,9 +17,6 @@
   </p>
 
 </div>
-
-<!-- Quando salvar um print atual em images/screenshot.png, descomente a linha abaixo: -->
-<!-- <p align="center"><img src="images/screenshot.png" alt="Interface do Setlist Queue" width="760" /></p> -->
 
 ## Sobre o Projeto
 
@@ -73,11 +73,12 @@ O build para Windows x64 é automatizado via **GitHub Actions** (`.github/workfl
 
 O **Setlist Queue** é gratuito. Se ele te ajuda nos ensaios ou shows, você pode apoiar o desenvolvimento:
 
-<!-- Quando gerar os links, descomente e preencha abaixo: -->
-<!-- - **PayPal:** [Apoiar via PayPal](SEU_LINK_PAYPAL) -->
-<!-- - **PIX:** `SUA_CHAVE_PIX` -->
+- **Ko-fi (internacional / cartão):** [Apoiar no Ko-fi](https://ko-fi.com/canalmetamusica)
+- **PIX (Brasil):** aponte a câmera do app do seu banco para o QR Code abaixo:
 
-*Em breve: links para apoio via PayPal e PIX.*
+<p align="center">
+  <img src="QR%20Code%20para%20receber%20PIX.jpeg" alt="QR Code PIX" width="220" />
+</p>
 
 ## Licença
 

@@ -1,6 +1,6 @@
 <div align="center">
 
-  <img src="Banner%20Setlist%20Queue%20(v3)%20claude%20v6.png" alt="Setlist Queue Banner" width="760" />
+  <img src="Banner_Setlist_Queue_v6.png" alt="Setlist Queue Banner" width="760" />
 
   <br /><br />
 
@@ -82,6 +82,8 @@ The Windows x64 build is automated via **GitHub Actions** (`.github/workflows/bu
 
 **Setlist Queue** is free. If this extension makes your life better on stage and in the studio, please consider supporting the development of this project:
 
+Click here to open the support page. It's safe and quick!
+
 - **Ko-fi (international / card):** [Support on Ko-fi](https://ko-fi.com/canalmetamusica)
 - **PIX (Brazil):** scan the QR Code below with your banking app:
 
@@ -161,6 +163,8 @@ O build para Windows x64 é automatizado via **GitHub Actions** (`.github/workfl
 ## Apoie o Projeto
 
 O **Setlist Queue** é gratuito. Se essa extensão melhora sua vida nos palcos e no estúdio, considere apoiar o desenvolvimento desse projeto:
+
+Clique aqui para abrir a página de apoio. É seguro e rápido!
 
 - **Ko-fi (internacional / cartão):** [Apoiar no Ko-fi](https://ko-fi.com/canalmetamusica)
 - **PIX (Brasil):** aponte a câmera do app do seu banco para o QR Code abaixo:

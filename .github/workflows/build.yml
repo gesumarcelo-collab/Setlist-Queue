@@ -108,7 +108,7 @@ jobs:
           $htmlPath = "ui/index.html"
           $html = [System.IO.File]::ReadAllText((Resolve-Path -LiteralPath $htmlPath).Path, [System.Text.Encoding]::UTF8)
           $logoUri   = Convert-ToResizedDataUri -Path "Mini_Logo_SQ_v4 claude.png" -MaxWidth 96 -MaxHeight 96 -Format "png"
-          $bannerUri = Convert-ToResizedDataUri -Path "Banner_Setlist_Queue_v6.png" -MaxWidth 640 -MaxHeight 360 -Format "jpeg" -Quality 82
+          $bannerUri = Convert-ToResizedDataUri -Path "Banner_Setlist_Queue_v6.png" -MaxWidth 640 -MaxHeight 360 -Format "png"
           $pixUri    = Convert-ToResizedDataUri -Path "QR Code para receber PIX.jpeg" -MaxWidth 220 -MaxHeight 220 -Format "jpeg" -Quality 85
           $html = $html.Replace("__ASSET_LOGO__", $logoUri)
           $html = $html.Replace("__ASSET_BANNER__", $bannerUri)

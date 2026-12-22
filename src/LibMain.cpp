@@ -15,6 +15,7 @@
 
 #ifdef _WIN32
 #include <windows.h>
+#include <shellapi.h>
 #endif
 
 namespace
@@ -341,7 +342,7 @@ void LibMain::OnClose()
 std::string LibMain::GetProductDescription()
 {
     return std::string("<Library><Product Name=") + qStr("SetlistQueue") +
-           " Version=" + qStr("1.3.1") +
+           " Version=" + qStr("1.4.0") +
            " BuildDate=" + qStr(__DATE__) +
            "></Product><Description>Setlist Queue com busca e widgets</Description></Library>";
 }
@@ -597,6 +598,17 @@ if (HWND hwnd = (HWND) window->getWindowHandle())
 SetWindowPos(hwnd, topmost ? HWND_TOPMOST : HWND_NOTOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE);
 #endif
 return choc::value::createString(topmost ? "1" : "0");
+});
+webview->bind("gp_openUrl", [this](const choc::value::ValueView &args) -> choc::value::Value {
+if (shuttingDown)
+return choc::value::createString("0");
+const std::string url = stringArg(args);
+if (url.rfind("https://", 0) != 0 && url.rfind("http://", 0) != 0)
+return choc::value::createString("0");
+#ifdef _WIN32
+ShellExecuteA(nullptr, "open", url.c_str(), nullptr, nullptr, SW_SHOWNORMAL);
+#endif
+return choc::value::createString("1");
 });
 window = WindowPtr(new choc::ui::DesktopWindow(choc::ui::Bounds{120, 80, 460, 760}));
 window->setWindowTitle("Setlist Queue");

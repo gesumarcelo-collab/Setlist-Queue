@@ -101,6 +101,18 @@
   #moreMenu{position:fixed;top:48px;right:10px;display:none;background:#1f2229;border:1px solid #3f4654;border-radius:8px;box-shadow:0 10px 28px rgba(0,0,0,.65);min-width:170px;z-index:1050;padding:6px;flex-direction:column;gap:4px}
   #moreMenu.open{display:flex}
   .mopt{width:100%;justify-content:flex-start;padding:8px 10px;font-size:13px}
+  .logo-btn{background:transparent;border:1px solid transparent;border-radius:6px;padding:1px;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;transition:background .15s,border-color .15s}
+  .logo-btn:hover{background:#252830;border-color:#4b5563}
+  .logo-btn img{width:26px;height:26px;object-fit:contain;border-radius:4px;display:block}
+  .about-body{max-height:72vh;overflow-y:auto;display:flex;flex-direction:column;gap:10px;font-size:13px;line-height:1.45;color:#f1f3f5}
+  .about-banner{width:100%;max-height:190px;object-fit:cover;border-radius:8px;border:1px solid #2c303a;display:block}
+  .about-meta{background:#121316;border:1px solid #2c303a;border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:5px}
+  .about-title-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .about-ver{font-size:12px;font-weight:700;color:#93c5fd;background:#1e3a8a;border:1px solid #3b82f6;border-radius:999px;padding:2px 9px}
+  .about-link{color:#60a5fa;text-decoration:none;font-weight:600;cursor:pointer;background:none;border:none;padding:0;font:inherit;text-align:left}
+  .about-link:hover{text-decoration:underline;color:#93c5fd}
+  .about-support{background:#121316;border:1px solid #2c303a;border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+  .about-qr{width:168px;height:168px;object-fit:contain;background:#ffffff;border-radius:8px;padding:5px;border:1px solid #4b5563;display:block}
   @media (max-width:620px){
     .hide-sm{display:none!important}
     .more-wrap{display:flex}
@@ -113,6 +125,7 @@
 <body>
 <header>
   <div class="h-left">
+    <button type="button" class="logo-btn" id="btnAbout" title="Sobre o Setlist Queue"><img id="headerLogoImg" src="__ASSET_LOGO__" alt="SQ" onerror="this.style.display='none';this.parentNode.textContent='SQ';this.parentNode.style.color='#93c5fd';this.parentNode.style.fontWeight='800';this.parentNode.style.fontSize='11px';"></button>
     <button class="btn hide-sm" id="btnSearch" title="Buscar música" style="font-size:14px;padding:5px 8px">🔍</button>
     <div class="clock" id="clockDisplay">00:00</div>
   </div>
@@ -133,6 +146,7 @@
   <button class="btn mopt" id="mBtnResetOrder">↺ Ordem</button>
   <button class="btn mopt" id="mBtnPalette"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg> Estilo</button>
   <button class="btn mopt" id="mBtnHelp"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> Ajuda</button>
+  <button class="btn mopt" id="mBtnAbout"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg> Sobre</button>
 </div>
 <section id="globalPanel">
   <div class="row" style="align-items:flex-start;justify-content:space-between;gap:10px">
@@ -236,6 +250,37 @@
     <div class="help-body" id="helpContent"></div>
     <div class="row" style="justify-content:flex-end;margin-top:2px">
       <button class="btn active" id="btnOkHelp">Entendi</button>
+    </div>
+  </div>
+</div>
+<div class="backdrop" id="aboutModal">
+  <div class="card" style="max-width:440px">
+    <div class="row" style="border-bottom:1px solid #2c303a;padding-bottom:6px">
+      <span style="font-weight:700;font-size:16px;color:#fff">Sobre — Setlist Queue</span>
+      <button class="btn" id="btnCloseAbout">✕</button>
+    </div>
+    <div class="about-body">
+      <img class="about-banner" src="__ASSET_BANNER__" alt="Banner Setlist Queue" onerror="this.style.display='none'">
+      <div class="about-meta">
+        <div class="about-title-row">
+          <span style="font-weight:800;font-size:17px;color:#fff">Setlist Queue</span>
+          <span class="about-ver">v1.4.0</span>
+        </div>
+        <div><strong>Criador:</strong> Marcelo Gesualdi</div>
+        <div><strong>Ano de criação:</strong> 2026</div>
+        <div><strong>YouTube:</strong> <button type="button" class="about-link" id="aboutYoutubeLink">Metamúsica (@canalmetamusica)</button></div>
+      </div>
+      <div class="about-support">
+        <div class="panel-sub" style="color:#93c5fd">Apoie o Projeto</div>
+        <div style="font-size:12.5px;color:#e2e8f0">Se essa extensão melhora sua vida nos palcos e no estúdio, considere apoiar o desenvolvimento desse projeto:</div>
+        <button type="button" class="btn active" id="aboutKofiBtn" style="padding:6px 14px;font-size:13px">Apoiar no Ko-fi</button>
+        <div style="font-size:12px;color:#cbd5e1;margin-top:2px">Ou via PIX (Brasil):</div>
+        <img class="about-qr" src="__ASSET_PIX_QR__" alt="QR Code PIX" onerror="this.style.display='none'">
+        <div style="font-size:12.5px;font-weight:600;color:#ffffff">Seu apoio é muito valioso para esse projeto! Obrigado!</div>
+      </div>
+    </div>
+    <div class="row" style="justify-content:flex-end;margin-top:2px">
+      <button class="btn active" id="btnOkAbout">Fechar</button>
     </div>
   </div>
 </div>
@@ -490,6 +535,24 @@ el("btnHelp").onclick = function(e) { e.stopPropagation(); openHelp(); };
 el("btnCloseHelp").onclick = closeHelp;
 el("btnOkHelp").onclick = closeHelp;
 el("helpModal").onclick = function(e) { if (e.target === el("helpModal")) closeHelp(); };
+function openExternalUrl(url) {
+if (window.gp_openUrl) { window.gp_openUrl(url); }
+else { window.open(url, "_blank", "noopener"); }
+}
+function openAbout() {
+el("partsMenu").classList.remove("open");
+el("aboutModal").classList.add("open");
+}
+function closeAbout() {
+el("aboutModal").classList.remove("open");
+focusList();
+}
+el("btnAbout").onclick = function(e) { e.stopPropagation(); openAbout(); };
+el("btnCloseAbout").onclick = closeAbout;
+el("btnOkAbout").onclick = closeAbout;
+el("aboutModal").onclick = function(e) { if (e.target === el("aboutModal")) closeAbout(); };
+el("aboutYoutubeLink").onclick = function() { openExternalUrl("https://www.youtube.com/@canalmetamusica"); };
+el("aboutKofiBtn").onclick = function() { openExternalUrl("https://ko-fi.com/canalmetamusica"); };
 function saveSet() {
 if (window.gp_saveSettings) window.gp_saveSettings(JSON.stringify(settings));
 }
@@ -734,6 +797,7 @@ el("mBtnSearch").onclick = function(e) { e.stopPropagation(); closeMoreMenu(); o
 el("mBtnResetOrder").onclick = function(e) { e.stopPropagation(); closeMoreMenu(); el("btnResetOrder").click(); };
 el("mBtnPalette").onclick = function(e) { e.stopPropagation(); closeMoreMenu(); el("btnPalette").click(); };
 el("mBtnHelp").onclick = function(e) { e.stopPropagation(); closeMoreMenu(); openHelp(); };
+el("mBtnAbout").onclick = function(e) { e.stopPropagation(); closeMoreMenu(); openAbout(); };
 document.addEventListener("click", function(e) {
 el("partsMenu").classList.remove("open");
 closeMoreMenu();
@@ -744,9 +808,9 @@ window.addEventListener("keydown", function(e) {
 if (e.key === "Escape") {
 if (el("colorPopover").classList.contains("open")) { closeColorPopover(); return; }
 if (el("confirmDeleteModal").classList.contains("open")) { closeConfirmDelete(); return; }
-closeSearch(); closeHelp(); closeLists(); closeMoreMenu(); el("songModal").classList.remove("open"); el("partsMenu").classList.remove("open"); return;
+closeSearch(); closeHelp(); closeAbout(); closeLists(); closeMoreMenu(); el("songModal").classList.remove("open"); el("partsMenu").classList.remove("open"); return;
 }
-if (el("searchModal").classList.contains("open") || el("songModal").classList.contains("open") || el("helpModal").classList.contains("open") || el("listsModal").classList.contains("open") || el("confirmDeleteModal").classList.contains("open")) return;
+if (el("searchModal").classList.contains("open") || el("songModal").classList.contains("open") || el("helpModal").classList.contains("open") || el("aboutModal").classList.contains("open") || el("listsModal").classList.contains("open") || el("confirmDeleteModal").classList.contains("open")) return;
 var tag = e.target && e.target.tagName ? e.target.tagName.toUpperCase() : "";
 if (tag === "SELECT" || tag === "INPUT") return;
 if (e.key === "ArrowDown" || e.key === "PageDown") { e.preventDefault(); stepSong(1); }

@@ -41,6 +41,80 @@ jobs:
         with:
           arch: x64
 
+      - name: Otimizar e embutir imagens (logo, banner e QR PIX) no ui/index.html
+        shell: pwsh
+        run: |
+          Add-Type -AssemblyName System.Drawing
+          function Convert-ToResizedDataUri {
+            param(
+              [string]$Path,
+              [int]$MaxWidth,
+              [int]$MaxHeight,
+              [string]$Format,
+              [long]$Quality = 82
+            )
+            if (-not (Test-Path -LiteralPath $Path)) {
+              Write-Warning "Arquivo nao encontrado: $Path"
+              return ""
+            }
+            $src = [System.Drawing.Image]::FromFile((Resolve-Path -LiteralPath $Path).Path)
+            try {
+              $scale = [Math]::Min(1.0, [Math]::Min($MaxWidth / $src.Width, $MaxHeight / $src.Height))
+              $w = [Math]::Max(1, [int][Math]::Round($src.Width * $scale))
+              $h = [Math]::Max(1, [int][Math]::Round($src.Height * $scale))
+              $bmp = New-Object System.Drawing.Bitmap($w, $h, [System.Drawing.Imaging.PixelFormat]::Format32bppArgb)
+              try {
+                $g = [System.Drawing.Graphics]::FromImage($bmp)
+                try {
+                  $g.InterpolationMode = [System.Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
+                  $g.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::HighQuality
+                  $g.PixelOffsetMode = [System.Drawing.Drawing2D.PixelOffsetMode]::HighQuality
+                  $g.CompositingQuality = [System.Drawing.Drawing2D.CompositingQuality]::HighQuality
+                  if ($Format -eq "jpeg") {
+                    $g.Clear([System.Drawing.Color]::White)
+                  } else {
+                    $g.Clear([System.Drawing.Color]::Transparent)
+                  }
+                  $g.DrawImage($src, 0, 0, $w, $h)
+                } finally {
+                  $g.Dispose()
+                }
+                $ms = New-Object System.IO.MemoryStream
+                try {
+                  if ($Format -eq "jpeg") {
+                    $codec = [System.Drawing.Imaging.ImageCodecInfo]::GetImageEncoders() | Where-Object { $_.MimeType -eq "image/jpeg" }
+                    $ep = New-Object System.Drawing.Imaging.EncoderParameters(1)
+                    $ep.Param[0] = New-Object System.Drawing.Imaging.EncoderParameter([System.Drawing.Imaging.Encoder]::Quality, $Quality)
+                    $bmp.Save($ms, $codec, $ep)
+                    $mime = "image/jpeg"
+                  } else {
+                    $bmp.Save($ms, [System.Drawing.Imaging.ImageFormat]::Png)
+                    $mime = "image/png"
+                  }
+                  $bytes = $ms.ToArray()
+                  Write-Host "$Path -> ${w}x${h} $mime ($([Math]::Round($bytes.Length / 1KB, 1)) KB)"
+                  return "data:$mime;base64," + [Convert]::ToBase64String($bytes)
+                } finally {
+                  $ms.Dispose()
+                }
+              } finally {
+                $bmp.Dispose()
+              }
+            } finally {
+              $src.Dispose()
+            }
+          }
+
+          $htmlPath = "ui/index.html"
+          $html = [System.IO.File]::ReadAllText((Resolve-Path -LiteralPath $htmlPath).Path, [System.Text.Encoding]::UTF8)
+          $logoUri   = Convert-ToResizedDataUri -Path "Logo_Setlist_Queue (v11) claude v13.png" -MaxWidth 96 -MaxHeight 96 -Format "png"
+          $bannerUri = Convert-ToResizedDataUri -Path "Banner Setlist Queue (v3) claude v2.png" -MaxWidth 640 -MaxHeight 360 -Format "jpeg" -Quality 82
+          $pixUri    = Convert-ToResizedDataUri -Path "QR Code para receber PIX.jpeg" -MaxWidth 220 -MaxHeight 220 -Format "jpeg" -Quality 85
+          $html = $html.Replace("__ASSET_LOGO__", $logoUri)
+          $html = $html.Replace("__ASSET_BANNER__", $bannerUri)
+          $html = $html.Replace("__ASSET_PIX_QR__", $pixUri)
+          [System.IO.File]::WriteAllText((Resolve-Path -LiteralPath $htmlPath).Path, $html, (New-Object System.Text.UTF8Encoding($false)))
+
       - name: Configurar CMake
         run: cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
 

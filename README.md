@@ -1,6 +1,6 @@
 <div align="center">
 
-  <img src="Banner%20Setlist%20Queue%20(v3)%20claude%20v2.png" alt="Setlist Queue Banner" width="760" />
+  <img src="Banner%20Setlist%20Queue%20(v3)%20claude%20v6.png" alt="Setlist Queue Banner" width="760" />
 
   <br /><br />
 

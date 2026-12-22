@@ -9,14 +9,103 @@
   <h1>Setlist Queue</h1>
 
   <p>
+    Free <strong>Gig Performer</strong> extension (Windows x64) with a modern, touch-friendly web UI built for live performance.<br />
     Extensão gratuita para <strong>Gig Performer</strong> (Windows x64) com interface web moderna, sensível ao toque e focada em uso ao vivo.
   </p>
 
   <p>
-    <strong>Windows x64</strong> · <strong>Gig Performer v4.7+</strong> · <strong>Licença GPL-3.0</strong>
+    <strong>Windows x64</strong> · <strong>Gig Performer v4.7+</strong> · <strong>License GPL-3.0</strong>
+  </p>
+
+  <p>
+    <a href="#english">English</a> · <a href="#portugues">Português</a>
   </p>
 
 </div>
+
+---
+
+<a name="english"></a>
+
+## About the Project
+
+**Setlist Queue** displays your current Gig Performer setlist in a lightweight, customizable window designed for fast song and *Song Part* switching on stage — using mouse, keyboard, touchscreen, or MIDI pedals.
+
+## Features
+
+- **Song & Song Part Selection:** click or tap to activate. Songs with 2 or more parts expand downward with part buttons, and right-clicking opens a quick parts menu.
+- **Responsive Layout:** on wider windows, songs are arranged in vertically filled columns; on narrow windows, **Search**, **↺ Order**, **Style**, and **Help** collapse into the **⋮** menu.
+- **Always on Top (Pin):** starts enabled (blue) to keep the window floating above others — toggle it on or off anytime.
+- **Quick Search (🔍):** filter songs by name using a physical keyboard or the built-in on-screen virtual keyboard.
+- **Saved Lists & Reordering:** drag songs using the `⋮⋮` handle, and save, apply, update, or delete (with confirmation) named lists available across any project. The active list name is displayed centered at the top. Use **↺ Order** to return to the original Gig Performer order.
+- **Visual Customization (Song List & Clock):**
+  - Text and background colors with an **18-color preset palette** + **More colors...** button for the full system color picker.
+  - **Font** and **size (`Tam.`)** controls with **−** / **+** buttons or direct numeric input.
+  - Independent **Default** buttons for **Song List** and **Clock**, plus **Clear individual styles**.
+- **Single or Batch Editing:** with the **Style** panel open, check the card checkboxes (or use **Ctrl + Click** / **Shift + Click** for range selection). Click **Configure style** or the settings icon on any selected song to apply changes — or reset to **Default** — across all selected songs at once.
+- **Keyboard & MIDI Control (Widgets):** use `↑` / `↓` (`PageUp` / `PageDown`) or map Global Rackspace widgets.
+
+## Widgets (Global Rackspace)
+
+To control the extension from a MIDI pedal or a Gig Performer panel button, create a widget in your **Global Rackspace** and set its **OSC/GPScript Name** to one of the following:
+
+| Widget (`OSC/GPScript Name`) | Action |
+| --- | --- |
+| `SetlistQueue` | Opens the Setlist Queue window |
+| `SetlistQueueNext` | Advances to the next part or song |
+| `SetlistQueuePrev` | Goes back to the previous part or song |
+
+## Installation (Windows x64)
+
+1. Download `SetlistQueue.dll` from the **Releases** tab (or the latest **Actions** artifact).
+2. Copy `SetlistQueue.dll` into the Gig Performer extensions folder:
+   ```text
+   C:\Users\Public\Documents\Gig Performer\Extensions
+   ```
+3. Make sure **Microsoft Edge WebView2 Runtime** is installed (included by default on updated Windows 10/11).
+4. Restart Gig Performer and open it from **Extensions → Setlist Queue**.
+
+## Building
+
+The Windows x64 build is automated via **GitHub Actions** (`.github/workflows/build.yml`):
+- Clones the official `gp-sdk` and updates `GPSDK_VERSION` to `60`.
+- Configures and builds using CMake, Ninja, and MSVC x64 (`Release`).
+- Outputs `build/out/SetlistQueue.dll`.
+
+### Technologies Used
+- **C++17** + **Win32 API**
+- **[gp-sdk](https://github.com/gigperformer/gp-sdk)** (official Gig Performer SDK)
+- **[Tracktion/CHOC](https://github.com/Tracktion/choc/)** (header-only WebView and DesktopWindow utilities)
+- Pure **HTML, CSS, and JavaScript** embedded into the binary
+
+## Support the Project
+
+**Setlist Queue** is free. If this extension makes your life better on stage and in the studio, please consider supporting the development of this project:
+
+- **Ko-fi (international / card):** [Support on Ko-fi](https://ko-fi.com/canalmetamusica)
+- **PIX (Brazil):** scan the QR Code below with your banking app:
+
+<p align="center">
+  <img src="QR%20Code%20para%20receber%20PIX.jpeg" alt="PIX QR Code" width="220" />
+</p>
+
+<p align="center">
+  <strong>Your support is very valuable to this project! Thank you!</strong>
+</p>
+
+## License
+
+Distributed under the **GPL-3.0** license. See [`LICENSE.md`](LICENSE.md) for more details.
+
+## Credits
+
+- Built on top of the [`gp-basic-songchooser`](https://github.com/daveboulden/gp-basic-songchooser) example project (Dave Boulden / Boulden Digital), under the GPL-3.0 license.
+- [`gp-sdk`](https://github.com/gigperformer/gp-sdk) — Gig Performer Official SDK.
+- [`Tracktion/choc`](https://github.com/Tracktion/choc/) — header-only library for WebView2 and utilities.
+
+---
+
+<a name="portugues"></a>
 
 ## Sobre o Projeto
 

@@ -71,13 +71,17 @@ O build para Windows x64 é automatizado via **GitHub Actions** (`.github/workfl
 
 ## Apoie o Projeto
 
-O **Setlist Queue** é gratuito. Se ele te ajuda nos ensaios ou shows, você pode apoiar o desenvolvimento:
+O **Setlist Queue** é gratuito. Se essa extensão melhora sua vida nos palcos e no estúdio, considere apoiar o desenvolvimento desse projeto:
 
 - **Ko-fi (internacional / cartão):** [Apoiar no Ko-fi](https://ko-fi.com/canalmetamusica)
 - **PIX (Brasil):** aponte a câmera do app do seu banco para o QR Code abaixo:
 
 <p align="center">
   <img src="QR%20Code%20para%20receber%20PIX.jpeg" alt="QR Code PIX" width="220" />
+</p>
+
+<p align="center">
+  <strong>Seu apoio é muito valioso para esse projeto! Obrigado!</strong>
 </p>
 
 ## Licença

@@ -479,6 +479,92 @@ pt: {
   errComm: "Falha na comunicação com o Gig Performer: ",
   errUnknown: "erro desconhecido",
   errQuery: "Erro ao consultar Gig Performer: "
+},
+es: {
+  btnAboutTitle: "Acerca de Setlist Queue",
+  btnSearchTitle: "Buscar canción",
+  pinOn: "Siempre encima (activado) — clic para desanclar",
+  pinOff: "Siempre encima (desactivado) — clic para fijar",
+  btnListsTitle: "Listas guardadas",
+  lists: "Listas",
+  resetOrder: "↺ Orden",
+  orderLabel: "Orden",
+  search: "Buscar",
+  style: "Estilo",
+  help: "Ayuda",
+  about: "Acerca de",
+  moreTitle: "Más opciones",
+  langBtnText: "ES",
+  langBtnTitle: "Cambiar idioma a inglés (ES / EN / PT)",
+  langMenuText: "Idioma: ES",
+  songList: "Lista de Canciones",
+  textColor: "Color Texto",
+  bgColor: "Color Fondo",
+  font: "Fuente",
+  size: "Tam.",
+  decSize: "Reducir tamaño",
+  incSize: "Aumentar tamaño",
+  fontSizeTitle: "Tamaño de fuente",
+  clockSizeTitle: "Tamaño del reloj",
+  chooseTextColor: "Elegir color del texto",
+  chooseBgColor: "Elegir color de fondo",
+  chooseClockTextColor: "Elegir color del texto del reloj",
+  chooseClockBgColor: "Elegir color de fondo del reloj",
+  defaultBtn: "Por defecto",
+  clearStyles: "Borrar estilos individuales",
+  clock: "Reloj",
+  selectedOne: "1 canción seleccionada",
+  selectedMany: "canciones seleccionadas",
+  configureStyle: "Configurar estilo",
+  clearSelection: "Limpiar selección",
+  moreColors: "Más colores...",
+  emptySongs: "No se encontraron canciones en el setlist actual de Gig Performer.",
+  searchPlaceholder: "Buscar canción...",
+  vkClear: "Limpiar",
+  vkSpace: "Espacio",
+  vkClose: "Cerrar",
+  textShort: "Texto",
+  bgShort: "Fondo",
+  cancel: "Cancelar",
+  save: "Guardar",
+  listsTitle: "Listas Guardadas",
+  listsSub: "Guardadas en la extensión y disponibles en cualquier proyecto.",
+  apply: "Aplicar",
+  update: "Actualizar",
+  del: "Eliminar",
+  newListHead: "Guardar orden actual como nueva lista",
+  newListPlaceholder: "Ej.: Show Sábado, Acústico...",
+  confirmDelTitle: "Confirmar eliminación",
+  confirmDelMsg: '¿Seguro que deseas eliminar la lista "{name}"? Esta acción no se puede deshacer.',
+  helpTitle: "Guía Rápida — Setlist Queue",
+  gotIt: "Entendido",
+  aboutTitle: "Acerca de — Setlist Queue",
+  aboutCreator: "Creador:",
+  aboutYear: "Año de creación:",
+  aboutSupportTitle: "Apoya el Proyecto",
+  aboutSupportIntro: "Si esta extensión mejora tu vida en el escenario y en el estudio, considera apoyar el desarrollo de este proyecto:",
+  aboutSupportClick: "Haz clic aquí para abrir la página de apoyo. ¡Es seguro y rápido!",
+  aboutKofiBtn: "Apoyar en Ko-fi",
+  aboutPix: "O vía PIX (Brasil):",
+  aboutThanks: "¡Tu apoyo es muy valioso para este proyecto! ¡Gracias!",
+  close: "Cerrar",
+  useDefaultFont: "Usar fuente por defecto",
+  noSavedLists: "Aún no hay listas guardadas",
+  songsUnit: "canciones",
+  msgEnterListName: "Escribe un nombre para la lista.",
+  msgNoSongsToSave: "No hay canciones cargadas para guardar.",
+  msgListSaved: 'Lista "{name}" guardada en la extensión.',
+  msgSelectSavedList: "Selecciona una lista guardada.",
+  msgSelectListUpdate: "Selecciona una lista para actualizar.",
+  msgListUpdated: 'Lista "{name}" actualizada con el orden actual.',
+  msgSelectListDelete: "Selecciona una lista para eliminar.",
+  msgListDeleted: 'Lista "{name}" eliminada.',
+  selectBatchTitle: "Seleccionar para editar estilo en lote",
+  editStyleTitle: "Personalizar estilo",
+  errParse: "Error al leer los datos de Gig Performer: ",
+  errComm: "Fallo de comunicación con Gig Performer: ",
+  errUnknown: "error desconocido",
+  errQuery: "Error al consultar Gig Performer: "
 }
 };
 var HELP_ITEMS_BY_LANG = {
@@ -499,20 +585,29 @@ pt: [
 {t:"5. Estilo da Lista de Músicas e Relógio",d:"• Lista de Músicas: altera cor de texto, fundo, fonte e tamanho (Tam., usando − / + ou digitando). O botão Padrão restaura apenas a lista (não afeta o relógio) e Limpar estilos individuais remove as personalizações dos cards.\n• Relógio: altera cor de texto, fundo, fonte e tamanho (Tam.), com botão Padrão independente.\n• Paleta de cores: clicar nos campos de cor abre 18 cores predefinidas e o botão Mais cores... para o seletor completo."},
 {t:"6. Estilo Individual e Seleção Múltipla",d:"• Com o painel Estilo aberto, clique no ícone de ajustes de um card para personalizar aquela música.\n• Para editar várias músicas de uma vez, marque os checkboxes dos cards (ou use Ctrl + Clique para marcar/desmarcar e Shift + Clique para selecionar um intervalo).\n• Com várias músicas marcadas, clique em Configurar estilo na barra de seleção ou no ícone de ajustes de qualquer música marcada para aplicar as mudanças — ou restaurar o Padrão — em todas elas. Use Limpar seleção para desmarcar."},
 {t:"7. Teclado e Pedais MIDI (Widgets)",d:"• Use as setas ↑ e ↓ (ou PageUp / PageDown) para avançar ou voltar entre partes e músicas.\n• No Global Rackspace, crie botões e preencha OSC/GPScript Name com:\n  SetlistQueueNext (avançar)\n  SetlistQueuePrev (voltar)\n  SetlistQueue (abrir janela)"}
+],
+es: [
+{t:"1. Seleccionar Canciones y Song Parts",d:"• Haz clic o toca una canción para activarla.\n• Las canciones con 2 o más partes se expanden hacia abajo mostrando los botones de cada parte.\n• Haz clic derecho en cualquier canción para abrir el menú rápido de partes.\n• En ventanas más anchas, la lista se organiza en columnas que se llenan verticalmente."},
+{t:"2. Siempre Encima (Pin) y Menú (⋮)",d:"• El botón Pin inicia activado (azul), manteniendo la ventana siempre por encima de las demás. Haz clic para desanclar o volver a fijar cuando quieras.\n• En ventanas estrechas, Buscar, ↺ Orden, Estilo, Ayuda e Idioma se agrupan dentro del menú ⋮."},
+{t:"3. Búsqueda Rápida (🔍)",d:"• Toca la lupa en la esquina superior izquierda (o en el menú ⋮) para filtrar canciones por nombre.\n• Usa tu teclado físico o el teclado virtual en pantalla (ideal para pantallas táctiles)."},
+{t:"4. Listas Guardadas y Orden (Listas / ↺ Orden)",d:"• Arrastra desde el ícono ⋮⋮ para cambiar el orden visual.\n• Usa Listas para guardar, aplicar, actualizar o eliminar (con confirmación) órdenes con nombre, disponibles en cualquier proyecto. El nombre de la lista activa aparece centrado en la parte superior.\n• Haz clic en ↺ Orden para volver a la secuencia original de Gig Performer."},
+{t:"5. Estilo de la Lista y del Reloj",d:"• Lista de Canciones: cambia color de texto, fondo, fuente y tamaño (usando − / + o escribiendo directamente). Por defecto restaura solo la lista (no afecta al reloj) y Borrar estilos individuales elimina los ajustes de cada tarjeta.\n• Reloj: cambia color de texto, fondo, fuente y tamaño, con su propio botón Por defecto.\n• Paleta de colores: al hacer clic en los cuadros de color se abren 18 colores predefinidos y el botón Más colores... para el selector completo."},
+{t:"6. Estilo Individual y Selección Múltiple",d:"• Con el panel Estilo abierto, haz clic en el ícono de ajustes de una tarjeta para personalizar esa canción.\n• Para editar varias canciones a la vez, marca las casillas de las tarjetas (o usa Ctrl + Clic para marcar/desmarcar y Shift + Clic para seleccionar un rango).\n• Con varias canciones seleccionadas, haz clic en Configurar estilo en la barra de selección o en el ícono de ajustes de cualquier canción marcada para aplicar los cambios — o restaurar Por defecto — en todas a la vez. Usa Limpiar selección para desmarcar."},
+{t:"7. Teclado y Pedales MIDI (Widgets)",d:"• Usa las flechas ↑ y ↓ (o PageUp / PageDown) para avanzar o retroceder entre partes y canciones.\n• En Global Rackspace, crea botones y completa OSC/GPScript Name con:\n  SetlistQueueNext (siguiente)\n  SetlistQueuePrev (anterior)\n  SetlistQueue (abrir ventana)"}
 ]
 };
 var gpState = {setlist:"Setlist",current:-1,currentPart:-1,songs:[]};
 var settings = {lang:"en",globalFont:DEF_FONT,globalSize:16,globalColor:"",globalBg:"",clockFont:"",clockColor:"",clockBg:"",clockSize:DEF_CLOCK_SIZE,alwaysOnTop:true,customOrder:{},songStyles:{},savedLists:{},activeSavedList:""};
 function tr(key) {
-  var lang = settings.lang === "pt" ? "pt" : "en";
-  var pack = lang === "pt" ? I18N.pt : I18N.en;
+  var lang = settings.lang === "pt" ? "pt" : (settings.lang === "es" ? "es" : "en");
+  var pack = lang === "pt" ? I18N.pt : (lang === "es" ? I18N.es : I18N.en);
   return Object.prototype.hasOwnProperty.call(pack, key) ? Reflect.get(pack, key) : (Object.prototype.hasOwnProperty.call(I18N.en, key) ? Reflect.get(I18N.en, key) : key);
 }
 function renderHelp() {
   var hc = el("helpContent");
   if (!hc) return;
   hc.innerHTML = "";
-  var items = settings.lang === "pt" ? HELP_ITEMS_BY_LANG.pt : HELP_ITEMS_BY_LANG.en;
+  var items = settings.lang === "pt" ? HELP_ITEMS_BY_LANG.pt : (settings.lang === "es" ? HELP_ITEMS_BY_LANG.es : HELP_ITEMS_BY_LANG.en);
   items.forEach(function(item) {
     var box = document.createElement("div");
     box.className = "help-box";
@@ -527,7 +622,7 @@ function renderHelp() {
   });
 }
 function applyLanguage() {
-  document.documentElement.lang = settings.lang === "pt" ? "pt-BR" : "en";
+  document.documentElement.lang = settings.lang === "pt" ? "pt-BR" : (settings.lang === "es" ? "es" : "en");
   el("btnAbout").title = tr("btnAboutTitle");
   el("btnSearch").title = tr("btnSearchTitle");
   el("btnLists").title = tr("btnListsTitle");
@@ -618,7 +713,7 @@ function applyLanguage() {
   render();
 }
 function toggleLang() {
-  settings.lang = settings.lang === "pt" ? "en" : "pt";
+  settings.lang = settings.lang === "en" ? "pt" : (settings.lang === "pt" ? "es" : "en");
   saveSet();
   applyLanguage();
 }
@@ -1237,7 +1332,7 @@ var sel = el("savedListSelect");
 if (!sel) return;
 sel.innerHTML = "";
 var saved = settings.savedLists && typeof settings.savedLists === "object" ? settings.savedLists : {};
-var loc = settings.lang === "pt" ? "pt-BR" : "en-US";
+var loc = settings.lang === "pt" ? "pt-BR" : (settings.lang === "es" ? "es-ES" : "en-US");
 var names = Object.keys(saved).sort(function(a, b) { return a.localeCompare(b, loc); });
 if (!names.length) {
 var emptyOpt = document.createElement("option");
@@ -1449,7 +1544,7 @@ focusList();
 el("btnLang").onclick = function(e) { e.stopPropagation(); toggleLang(); };
 el("mBtnLang").onclick = function(e) { e.stopPropagation(); closeMoreMenu(); toggleLang(); };
 function startApp() {
-if (settings.lang !== "pt" && settings.lang !== "en") settings.lang = "en";
+if (settings.lang !== "pt" && settings.lang !== "en" && settings.lang !== "es") settings.lang = "en";
 el("globalFont").value = settings.globalFont;
 el("globalSize").value = settings.globalSize;
 el("globalColor").value = settings.globalColor || "#f1f3f5";
@@ -1473,13 +1568,13 @@ if (window.gp_loadSettings) {
 var res = window.gp_loadSettings();
 if (res && typeof res.then === "function") {
 res.then(function(r) {
-if (r) { try { var p = JSON.parse(r); settings = {lang: (p.lang === "pt" || p.lang === "en") ? p.lang : "en", globalFont: p.globalFont || DEF_FONT, globalSize: Number(p.globalSize) || 16, globalColor: p.globalColor || "", globalBg: p.globalBg || "", clockFont: p.clockFont || "", clockColor: p.clockColor || "", clockBg: p.clockBg || "", clockSize: Number(p.clockSize) || DEF_CLOCK_SIZE, alwaysOnTop: true, customOrder: p.customOrder || {}, songStyles: p.songStyles || {}, savedLists: p.savedLists || {}, activeSavedList: p.activeSavedList || ""}; } catch (e) {} }
+if (r) { try { var p = JSON.parse(r); settings = {lang: (p.lang === "pt" || p.lang === "en" || p.lang === "es") ? p.lang : "en", globalFont: p.globalFont || DEF_FONT, globalSize: Number(p.globalSize) || 16, globalColor: p.globalColor || "", globalBg: p.globalBg || "", clockFont: p.clockFont || "", clockColor: p.clockColor || "", clockBg: p.clockBg || "", clockSize: Number(p.clockSize) || DEF_CLOCK_SIZE, alwaysOnTop: true, customOrder: p.customOrder || {}, songStyles: p.songStyles || {}, savedLists: p.savedLists || {}, activeSavedList: p.activeSavedList || ""}; } catch (e) {} }
 startApp();
 }, function() { startApp(); });
 return;
 } else if (res) {
 var p = JSON.parse(res);
-settings = {lang: (p.lang === "pt" || p.lang === "en") ? p.lang : "en", globalFont: p.globalFont || DEF_FONT, globalSize: Number(p.globalSize) || 16, globalColor: p.globalColor || "", globalBg: p.globalBg || "", clockFont: p.clockFont || "", clockColor: p.clockColor || "", clockBg: p.clockBg || "", clockSize: Number(p.clockSize) || DEF_CLOCK_SIZE, alwaysOnTop: true, customOrder: p.customOrder || {}, songStyles: p.songStyles || {}, savedLists: p.savedLists || {}, activeSavedList: p.activeSavedList || ""};
+settings = {lang: (p.lang === "pt" || p.lang === "en" || p.lang === "es") ? p.lang : "en", globalFont: p.globalFont || DEF_FONT, globalSize: Number(p.globalSize) || 16, globalColor: p.globalColor || "", globalBg: p.globalBg || "", clockFont: p.clockFont || "", clockColor: p.clockColor || "", clockBg: p.clockBg || "", clockSize: Number(p.clockSize) || DEF_CLOCK_SIZE, alwaysOnTop: true, customOrder: p.customOrder || {}, songStyles: p.songStyles || {}, savedLists: p.savedLists || {}, activeSavedList: p.activeSavedList || ""};
 }
 }
 } catch (e) {}

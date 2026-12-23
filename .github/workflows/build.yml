@@ -127,3 +127,19 @@ jobs:
           name: SetlistQueue-Windows-x64
           path: build/out/SetlistQueue.dll
           if-no-files-found: error
+
+      - name: Gerar Instalador Windows (Inno Setup)
+        shell: pwsh
+        run: |
+          $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) {
+            choco install innosetup -y --no-progress
+          }
+          & $iscc "installer\SetlistQueue.iss"
+
+      - name: Publicar Artifact (Instalador .exe)
+        uses: actions/upload-artifact@v4
+        with:
+          name: SetlistQueue-Installer-Windows-x64
+          path: build/out/SetlistQueue-Setup-*.exe
+          if-no-files-found: error

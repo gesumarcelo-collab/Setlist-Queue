@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.20)
 
-set(PROJECT_VERSION "1.4.0")
+set(PROJECT_VERSION "1.5.0")
 set(PROJECT_NAME "SetlistQueue")
 
 project(${PROJECT_NAME} VERSION ${PROJECT_VERSION} LANGUAGES CXX C)

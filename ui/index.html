@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <title>Setlist Queue</title>
@@ -125,107 +125,109 @@
 <body>
 <header>
   <div class="h-left">
-    <button type="button" class="logo-btn" id="btnAbout" title="Sobre o Setlist Queue"><img id="headerLogoImg" src="__ASSET_LOGO__" alt="SQ" onerror="this.style.display='none';this.parentNode.textContent='SQ';this.parentNode.style.color='#93c5fd';this.parentNode.style.fontWeight='800';this.parentNode.style.fontSize='11px';"></button>
-    <button class="btn hide-sm" id="btnSearch" title="Buscar música" style="font-size:14px;padding:5px 8px">🔍</button>
+    <button type="button" class="logo-btn" id="btnAbout" title="About Setlist Queue"><img id="headerLogoImg" src="__ASSET_LOGO__" alt="SQ" onerror="this.style.display='none';this.parentNode.textContent='SQ';this.parentNode.style.color='#93c5fd';this.parentNode.style.fontWeight='800';this.parentNode.style.fontSize='11px';"></button>
+    <button class="btn hide-sm" id="btnSearch" title="Search song" style="font-size:14px;padding:5px 8px">🔍</button>
     <div class="clock" id="clockDisplay">00:00</div>
   </div>
   <div class="title" id="setlistTitle">Setlist</div>
   <div class="h-act">
-    <button class="btn active" id="btnPin" title="Sempre no topo (ativado) — clique para desafixar" style="padding:5px 7px"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 1 1 0 0 0 1-1V4a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v1a1 1 0 0 0 1 1 1 1 0 0 1 1 1z"/></svg></button>
-    <button class="btn" id="btnLists" title="Listas salvas"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg> Listas</button>
-    <button class="btn hide-sm" id="btnResetOrder">↺ Ordem</button>
-    <button class="btn hide-sm" id="btnPalette"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg> Estilo</button>
-    <button class="btn hide-sm" id="btnHelp"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> Ajuda</button>
+    <button class="btn active" id="btnPin" title="Always on top (on) — click to unpin" style="padding:5px 7px"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 1 1 0 0 0 1-1V4a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v1a1 1 0 0 0 1 1 1 1 0 0 1 1 1z"/></svg></button>
+    <button class="btn" id="btnLists" title="Saved lists"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg> <span id="lblBtnLists">Lists</span></button>
+    <button class="btn hide-sm" id="btnResetOrder">↺ Order</button>
+    <button class="btn hide-sm" id="btnPalette"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg> <span id="lblBtnPalette">Style</span></button>
+    <button class="btn hide-sm" id="btnHelp"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> <span id="lblBtnHelp">Help</span></button>
+    <button type="button" class="btn hide-sm" id="btnLang" title="Switch language (EN / PT)" style="padding:5px 7px;font-weight:700;letter-spacing:0.4px">EN</button>
     <div class="more-wrap">
-      <button class="btn" id="btnMore" title="Mais opções" style="padding:5px 8px;font-size:15px;line-height:1">⋮</button>
+      <button class="btn" id="btnMore" title="More options" style="padding:5px 8px;font-size:15px;line-height:1">⋮</button>
     </div>
   </div>
 </header>
 <div id="moreMenu">
-  <button class="btn mopt" id="mBtnSearch">🔍 Buscar</button>
-  <button class="btn mopt" id="mBtnResetOrder">↺ Ordem</button>
-  <button class="btn mopt" id="mBtnPalette"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg> Estilo</button>
-  <button class="btn mopt" id="mBtnHelp"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> Ajuda</button>
-  <button class="btn mopt" id="mBtnAbout"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg> Sobre</button>
+  <button class="btn mopt" id="mBtnSearch">🔍 <span id="lblMBtnSearch">Search</span></button>
+  <button class="btn mopt" id="mBtnResetOrder">↺ <span id="lblMBtnResetOrder">Order</span></button>
+  <button class="btn mopt" id="mBtnPalette"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg> <span id="lblMBtnPalette">Style</span></button>
+  <button class="btn mopt" id="mBtnHelp"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> <span id="lblMBtnHelp">Help</span></button>
+  <button class="btn mopt" id="mBtnAbout"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg> <span id="lblMBtnAbout">About</span></button>
+  <button type="button" class="btn mopt" id="mBtnLang">🌐 <span id="lblMBtnLang">Language: EN</span></button>
 </div>
 <section id="globalPanel">
   <div class="row" style="align-items:flex-start;justify-content:space-between;gap:10px">
     <div style="display:flex;flex-direction:column;gap:8px;flex:1;min-width:0">
-      <div class="panel-sub">Lista de Músicas</div>
+      <div class="panel-sub" id="lblSongList">Song List</div>
       <div class="color-row">
-        <div class="color-group"><label>Cor Texto</label><button type="button" class="color-btn" id="btn_globalColor" title="Escolher cor do texto"></button><input type="color" id="globalColor" value="#f1f3f5"></div>
-        <div class="color-group"><label>Cor Fundo</label><button type="button" class="color-btn" id="btn_globalBg" title="Escolher cor de fundo"></button><input type="color" id="globalBg" value="#1b1d22"></div>
+        <div class="color-group"><label id="lblGlobalColor">Text Color</label><button type="button" class="color-btn" id="btn_globalColor" title="Choose text color"></button><input type="color" id="globalColor" value="#f1f3f5"></div>
+        <div class="color-group"><label id="lblGlobalBg">Bg Color</label><button type="button" class="color-btn" id="btn_globalBg" title="Choose background color"></button><input type="color" id="globalBg" value="#1b1d22"></div>
       </div>
-      <div class="row font-line"><label>Fonte</label><div class="font-row"><select id="globalFont"></select><label style="min-width:auto;white-space:nowrap;margin-left:6px">Tam.</label><div class="size-wrap"><button type="button" class="sz-btn" id="globalSizeDec" title="Diminuir tamanho">−</button><input type="number" id="globalSize" min="8" max="72" value="16" title="Tamanho da fonte"><span class="size-unit">px</span><button type="button" class="sz-btn" id="globalSizeInc" title="Aumentar tamanho">+</button></div></div></div>
+      <div class="row font-line"><label id="lblGlobalFont">Font</label><div class="font-row"><select id="globalFont"></select><label id="lblGlobalSize" style="min-width:auto;white-space:nowrap;margin-left:6px">Size</label><div class="size-wrap"><button type="button" class="sz-btn" id="globalSizeDec" title="Decrease size">−</button><input type="number" id="globalSize" min="8" max="72" value="16" title="Font size"><span class="size-unit">px</span><button type="button" class="sz-btn" id="globalSizeInc" title="Increase size">+</button></div></div></div>
     </div>
     <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0">
-      <button class="btn" id="btnResetGlobalColors" style="padding:4px 9px;font-size:12px">Padrão</button>
-      <button class="btn" id="btnResetStyles" style="padding:4px 9px;font-size:12px">Limpar estilos individuais</button>
+      <button class="btn" id="btnResetGlobalColors" style="padding:4px 9px;font-size:12px">Default</button>
+      <button class="btn" id="btnResetStyles" style="padding:4px 9px;font-size:12px">Clear individual styles</button>
     </div>
   </div>
   <div class="panel-sep">
     <div class="row" style="align-items:center;justify-content:space-between">
-      <div class="panel-sub">Relógio</div>
-      <button class="btn" id="btnResetClock" style="padding:4px 9px;font-size:12px">Padrão</button>
+      <div class="panel-sub" id="lblClock">Clock</div>
+      <button class="btn" id="btnResetClock" style="padding:4px 9px;font-size:12px">Default</button>
     </div>
     <div class="color-row">
-      <div class="color-group"><label>Cor Texto</label><button type="button" class="color-btn" id="btn_clockColor" title="Escolher cor do texto do relógio"></button><input type="color" id="clockColor" value="#ffffff"></div>
-      <div class="color-group"><label>Cor Fundo</label><button type="button" class="color-btn" id="btn_clockBg" title="Escolher cor de fundo do relógio"></button><input type="color" id="clockBg" value="#7f1d1d"></div>
+      <div class="color-group"><label id="lblClockColor">Text Color</label><button type="button" class="color-btn" id="btn_clockColor" title="Choose clock text color"></button><input type="color" id="clockColor" value="#ffffff"></div>
+      <div class="color-group"><label id="lblClockBg">Bg Color</label><button type="button" class="color-btn" id="btn_clockBg" title="Choose clock background color"></button><input type="color" id="clockBg" value="#7f1d1d"></div>
     </div>
-    <div class="row font-line"><label>Fonte</label><div class="font-row"><select id="clockFont"></select><label style="min-width:auto;white-space:nowrap;margin-left:6px">Tam.</label><div class="size-wrap"><button type="button" class="sz-btn" id="clockSizeDec" title="Diminuir tamanho">−</button><input type="number" id="clockSize" min="8" max="72" value="18" title="Tamanho do relógio"><span class="size-unit">px</span><button type="button" class="sz-btn" id="clockSizeInc" title="Aumentar tamanho">+</button></div></div></div>
+    <div class="row font-line"><label id="lblClockFont">Font</label><div class="font-row"><select id="clockFont"></select><label id="lblClockSize" style="min-width:auto;white-space:nowrap;margin-left:6px">Size</label><div class="size-wrap"><button type="button" class="sz-btn" id="clockSizeDec" title="Decrease size">−</button><input type="number" id="clockSize" min="8" max="72" value="18" title="Clock size"><span class="size-unit">px</span><button type="button" class="sz-btn" id="clockSizeInc" title="Increase size">+</button></div></div></div>
   </div>
   <div id="multiBar" class="panel-sep">
-    <span id="multiCount" style="font-size:13px;font-weight:600;color:#93c5fd">0 selecionadas</span>
+    <span id="multiCount" style="font-size:13px;font-weight:600;color:#93c5fd">0 selected</span>
     <div style="display:flex;gap:6px;flex-wrap:wrap">
-      <button type="button" class="btn active" id="btnMultiApply" style="padding:4px 9px;font-size:12px">Configurar estilo</button>
-      <button type="button" class="btn" id="btnMultiClear" style="padding:4px 9px;font-size:12px">Limpar seleção</button>
+      <button type="button" class="btn active" id="btnMultiApply" style="padding:4px 9px;font-size:12px">Configure style</button>
+      <button type="button" class="btn" id="btnMultiClear" style="padding:4px 9px;font-size:12px">Clear selection</button>
     </div>
   </div>
 </section>
 <div id="colorPopover">
   <div class="cp-grid" id="cpGrid"></div>
-  <button type="button" class="btn" id="btnCustomColor" style="width:100%;font-size:12px;padding:5px 8px">Mais cores...</button>
+  <button type="button" class="btn" id="btnCustomColor" style="width:100%;font-size:12px;padding:5px 8px">More colors...</button>
 </div>
-<main id="songList" tabindex="0"><div class="empty">Carregando músicas do Gig Performer...</div></main>
+<main id="songList" tabindex="0"><div class="empty">Loading songs from Gig Performer...</div></main>
 <div id="partsMenu"></div>
 <div class="backdrop" id="searchModal">
   <div class="card">
-    <div class="row"><input type="text" id="searchInput" placeholder="Buscar música..."><button class="btn" id="btnCloseSearch">✕</button></div>
+    <div class="row"><input type="text" id="searchInput" placeholder="Search song..."><button class="btn" id="btnCloseSearch">✕</button></div>
     <div id="searchResults"></div>
     <div class="vk" id="vkBoard"></div>
   </div>
 </div>
 <div class="backdrop" id="songModal">
   <div class="card" style="max-width:330px">
-    <div id="modalTitle" style="font-weight:700;font-size:16px;color:#ffffff">Personalizar Música</div>
-    <div class="color-row"><div class="color-group"><label>Texto</label><button type="button" class="color-btn" id="btn_mColor" title="Escolher cor do texto"></button><input type="color" id="mColor" value="#f1f3f5"></div><div class="color-group"><label>Fundo</label><button type="button" class="color-btn" id="btn_mBg" title="Escolher cor de fundo"></button><input type="color" id="mBg" value="#1b1d22"></div></div>
-    <div class="row font-line"><label>Fonte</label><div class="font-row"><select id="mFont"></select><div class="size-wrap"><button type="button" class="sz-btn" id="mSizeDec" title="Diminuir tamanho">−</button><input type="number" id="mSize" min="8" max="72" placeholder="Padrão" title="Tamanho da fonte"><span class="size-unit">px</span><button type="button" class="sz-btn" id="mSizeInc" title="Aumentar tamanho">+</button></div></div></div>
+    <div id="modalTitle" style="font-weight:700;font-size:16px;color:#ffffff">Customize Song</div>
+    <div class="color-row"><div class="color-group"><label id="lblMColor">Text</label><button type="button" class="color-btn" id="btn_mColor" title="Choose text color"></button><input type="color" id="mColor" value="#f1f3f5"></div><div class="color-group"><label id="lblMBg">Bg</label><button type="button" class="color-btn" id="btn_mBg" title="Choose background color"></button><input type="color" id="mBg" value="#1b1d22"></div></div>
+    <div class="row font-line"><label id="lblMFont">Font</label><div class="font-row"><select id="mFont"></select><div class="size-wrap"><button type="button" class="sz-btn" id="mSizeDec" title="Decrease size">−</button><input type="number" id="mSize" min="8" max="72" placeholder="Default" title="Font size"><span class="size-unit">px</span><button type="button" class="sz-btn" id="mSizeInc" title="Increase size">+</button></div></div></div>
     <div class="row" style="justify-content:space-between;margin-top:4px">
-      <button class="btn" id="btnMClear">Padrão</button>
-      <div style="display:flex;gap:6px"><button class="btn" id="btnMCancel">Cancelar</button><button class="btn active" id="btnMSave">Salvar</button></div>
+      <button class="btn" id="btnMClear">Default</button>
+      <div style="display:flex;gap:6px"><button class="btn" id="btnMCancel">Cancel</button><button class="btn active" id="btnMSave">Save</button></div>
     </div>
   </div>
 </div>
 <div class="backdrop" id="listsModal">
   <div class="card" style="max-width:380px">
     <div class="row" style="border-bottom:1px solid #2c303a;padding-bottom:6px">
-      <span style="font-weight:700;font-size:17px;color:#ffffff">Listas Salvas</span>
+      <span id="lblListsTitle" style="font-weight:700;font-size:17px;color:#ffffff">Saved Lists</span>
       <button class="btn" id="btnCloseLists">✕</button>
     </div>
-    <div style="font-size:13px;color:#f1f3f5">Salvas na extensão e disponíveis em qualquer projeto.</div>
+    <div id="lblListsSub" style="font-size:13px;color:#f1f3f5">Saved in the extension and available in any project.</div>
     <div class="row">
       <select id="savedListSelect" style="flex:1"></select>
     </div>
     <div class="row" style="justify-content:flex-end;gap:6px">
-      <button class="btn active" id="btnApplyList">Aplicar</button>
-      <button class="btn" id="btnUpdateList">Atualizar</button>
-      <button class="btn" id="btnDeleteList">Excluir</button>
+      <button class="btn active" id="btnApplyList">Apply</button>
+      <button class="btn" id="btnUpdateList">Update</button>
+      <button class="btn" id="btnDeleteList">Delete</button>
     </div>
     <div class="panel-sep">
-      <div class="panel-sub">Salvar ordem atual como nova lista</div>
+      <div class="panel-sub" id="lblNewListHead">Save current order as a new list</div>
       <div class="row">
-        <input type="text" id="newListName" class="list-input" placeholder="Ex.: Show Sábado, Acústico...">
-        <button class="btn active" id="btnSaveNewList">Salvar</button>
+        <input type="text" id="newListName" class="list-input" placeholder="E.g.: Saturday Gig, Acoustic...">
+        <button class="btn active" id="btnSaveNewList">Save</button>
       </div>
     </div>
     <div class="list-msg" id="listsMsg"></div>
@@ -233,55 +235,55 @@
 </div>
 <div class="backdrop" id="confirmDeleteModal" style="z-index:1200">
   <div class="card" style="max-width:320px">
-    <div style="font-weight:700;font-size:14px;color:#fff">Confirmar exclusão</div>
+    <div id="lblConfirmDelTitle" style="font-weight:700;font-size:14px;color:#fff">Confirm deletion</div>
     <div id="confirmDeleteText" style="font-size:12.5px;color:#cbd5e1;line-height:1.45"></div>
     <div class="row" style="justify-content:flex-end;gap:6px;margin-top:4px">
-      <button class="btn" id="btnCancelDelete">Cancelar</button>
-      <button class="btn" id="btnConfirmDelete" style="background:#991b1b;border-color:#b91c1c;color:#fff">Excluir</button>
+      <button class="btn" id="btnCancelDelete">Cancel</button>
+      <button class="btn" id="btnConfirmDelete" style="background:#991b1b;border-color:#b91c1c;color:#fff">Delete</button>
     </div>
   </div>
 </div>
 <div class="backdrop" id="helpModal">
   <div class="card" style="max-width:440px">
     <div class="row" style="border-bottom:1px solid #2c303a;padding-bottom:6px">
-      <span style="font-weight:700;font-size:14px;color:#fff">Guia Rápido — Setlist Queue</span>
+      <span id="lblHelpTitle" style="font-weight:700;font-size:14px;color:#fff">Quick Guide — Setlist Queue</span>
       <button class="btn" id="btnCloseHelp">✕</button>
     </div>
     <div class="help-body" id="helpContent"></div>
     <div class="row" style="justify-content:flex-end;margin-top:2px">
-      <button class="btn active" id="btnOkHelp">Entendi</button>
+      <button class="btn active" id="btnOkHelp">Got it</button>
     </div>
   </div>
 </div>
 <div class="backdrop" id="aboutModal">
   <div class="card" style="max-width:440px">
     <div class="row" style="border-bottom:1px solid #2c303a;padding-bottom:6px">
-      <span style="font-weight:700;font-size:16px;color:#fff">Sobre — Setlist Queue</span>
+      <span id="lblAboutTitle" style="font-weight:700;font-size:16px;color:#fff">About — Setlist Queue</span>
       <button class="btn" id="btnCloseAbout">✕</button>
     </div>
     <div class="about-body">
-      <img class="about-banner" src="__ASSET_BANNER__" alt="Banner Setlist Queue" onerror="this.style.display='none'">
+      <img class="about-banner" src="__ASSET_BANNER__" alt="Setlist Queue Banner" onerror="this.style.display='none'">
       <div class="about-meta">
         <div class="about-title-row">
           <span style="font-weight:800;font-size:17px;color:#fff">Setlist Queue</span>
-          <span class="about-ver">v1.4.0</span>
+          <span class="about-ver">v1.5.0</span>
         </div>
-        <div><strong>Criador:</strong> Marcelo Gesualdi</div>
-        <div><strong>Ano de criação:</strong> 2026</div>
+        <div><strong id="lblAboutCreator">Creator:</strong> Marcelo Gesualdi</div>
+        <div><strong id="lblAboutYear">Year created:</strong> 2026</div>
         <div><strong>YouTube:</strong> <button type="button" class="about-link" id="aboutYoutubeLink">Metamúsica (@canalmetamusica)</button></div>
       </div>
       <div class="about-support">
-        <div class="panel-sub" style="color:#93c5fd">Apoie o Projeto</div>
-        <div style="font-size:12.5px;color:#e2e8f0">Se essa extensão melhora sua vida nos palcos e no estúdio, considere apoiar o desenvolvimento desse projeto:</div>
-        <div style="font-size:12px;color:#cbd5e1;margin-top:2px">Clique aqui para abrir a página de apoio. É seguro e rápido!</div>
-        <button type="button" class="btn active" id="aboutKofiBtn" style="padding:6px 14px;font-size:13px">Apoiar no Ko-fi</button>
-        <div style="font-size:12px;color:#cbd5e1;margin-top:2px">Ou via PIX (Brasil):</div>
-        <img class="about-qr" src="__ASSET_PIX_QR__" alt="QR Code PIX" onerror="this.style.display='none'">
-        <div style="font-size:12.5px;font-weight:600;color:#ffffff">Seu apoio é muito valioso para esse projeto! Obrigado!</div>
+        <div class="panel-sub" id="lblAboutSupportTitle" style="color:#93c5fd">Support the Project</div>
+        <div id="lblAboutSupportIntro" style="font-size:12.5px;color:#e2e8f0">If this extension makes your life better on stage and in the studio, please consider supporting the development of this project:</div>
+        <div id="lblAboutSupportClick" style="font-size:12px;color:#cbd5e1;margin-top:2px">Click here to open the support page. It's safe and quick!</div>
+        <button type="button" class="btn active" id="aboutKofiBtn" style="padding:6px 14px;font-size:13px">Support on Ko-fi</button>
+        <div id="lblAboutPix" style="font-size:12px;color:#cbd5e1;margin-top:2px">Or via PIX (Brazil):</div>
+        <img class="about-qr" src="__ASSET_PIX_QR__" alt="PIX QR Code" onerror="this.style.display='none'">
+        <div id="lblAboutThanks" style="font-size:12.5px;font-weight:600;color:#ffffff">Your support is very valuable to this project! Thank you!</div>
       </div>
     </div>
     <div class="row" style="justify-content:flex-end;margin-top:2px">
-      <button class="btn active" id="btnOkAbout">Fechar</button>
+      <button class="btn active" id="btnOkAbout">Close</button>
     </div>
   </div>
 </div>
@@ -305,17 +307,321 @@ var FONTS = [
 ];
 var COLORS = ["#1b1d22","#1e3a8a","#065f46","#7f1d1d","#78350f","#581c87","#831843","#1e293b","#0f766e","#b45309","#3730a3","#3f3f46"];
 var VK = [["1","2","3","4","5","6","7","8","9","0"],["Q","W","E","R","T","Y","U","I","O","P"],["A","S","D","F","G","H","J","K","L"],["Z","X","C","V","B","N","M","-","⌫"]];
-var HELP_ITEMS = [
+var I18N = {
+en: {
+  btnAboutTitle: "About Setlist Queue",
+  btnSearchTitle: "Search song",
+  pinOn: "Always on top (on) — click to unpin",
+  pinOff: "Always on top (off) — click to pin",
+  btnListsTitle: "Saved lists",
+  lists: "Lists",
+  resetOrder: "↺ Order",
+  orderLabel: "Order",
+  search: "Search",
+  style: "Style",
+  help: "Help",
+  about: "About",
+  moreTitle: "More options",
+  langBtnText: "EN",
+  langBtnTitle: "Switch language to Portuguese (EN / PT)",
+  langMenuText: "Language: EN",
+  songList: "Song List",
+  textColor: "Text Color",
+  bgColor: "Bg Color",
+  font: "Font",
+  size: "Size",
+  decSize: "Decrease size",
+  incSize: "Increase size",
+  fontSizeTitle: "Font size",
+  clockSizeTitle: "Clock size",
+  chooseTextColor: "Choose text color",
+  chooseBgColor: "Choose background color",
+  chooseClockTextColor: "Choose clock text color",
+  chooseClockBgColor: "Choose clock background color",
+  defaultBtn: "Default",
+  clearStyles: "Clear individual styles",
+  clock: "Clock",
+  selectedOne: "1 song selected",
+  selectedMany: "songs selected",
+  configureStyle: "Configure style",
+  clearSelection: "Clear selection",
+  moreColors: "More colors...",
+  emptySongs: "No songs found in the current Gig Performer setlist.",
+  searchPlaceholder: "Search song...",
+  vkClear: "Clear",
+  vkSpace: "Space",
+  vkClose: "Close",
+  textShort: "Text",
+  bgShort: "Bg",
+  cancel: "Cancel",
+  save: "Save",
+  listsTitle: "Saved Lists",
+  listsSub: "Saved in the extension and available in any project.",
+  apply: "Apply",
+  update: "Update",
+  del: "Delete",
+  newListHead: "Save current order as a new list",
+  newListPlaceholder: "E.g.: Saturday Gig, Acoustic...",
+  confirmDelTitle: "Confirm deletion",
+  confirmDelMsg: 'Do you really want to delete the list "{name}"? This action cannot be undone.',
+  helpTitle: "Quick Guide — Setlist Queue",
+  gotIt: "Got it",
+  aboutTitle: "About — Setlist Queue",
+  aboutCreator: "Creator:",
+  aboutYear: "Year created:",
+  aboutSupportTitle: "Support the Project",
+  aboutSupportIntro: "If this extension makes your life better on stage and in the studio, please consider supporting the development of this project:",
+  aboutSupportClick: "Click here to open the support page. It's safe and quick!",
+  aboutKofiBtn: "Support on Ko-fi",
+  aboutPix: "Or via PIX (Brazil):",
+  aboutThanks: "Your support is very valuable to this project! Thank you!",
+  close: "Close",
+  useDefaultFont: "Use default font",
+  noSavedLists: "No saved lists yet",
+  songsUnit: "songs",
+  msgEnterListName: "Enter a name for the list.",
+  msgNoSongsToSave: "No songs loaded to save.",
+  msgListSaved: 'List "{name}" saved in the extension.',
+  msgSelectSavedList: "Select a saved list.",
+  msgSelectListUpdate: "Select a list to update.",
+  msgListUpdated: 'List "{name}" updated with current order.',
+  msgSelectListDelete: "Select a list to delete.",
+  msgListDeleted: 'List "{name}" deleted.',
+  selectBatchTitle: "Select for batch style editing",
+  editStyleTitle: "Customize style",
+  errParse: "Error reading Gig Performer data: ",
+  errComm: "Communication failure with Gig Performer: ",
+  errUnknown: "unknown error",
+  errQuery: "Error querying Gig Performer: "
+},
+pt: {
+  btnAboutTitle: "Sobre o Setlist Queue",
+  btnSearchTitle: "Buscar música",
+  pinOn: "Sempre no topo (ativado) — clique para desafixar",
+  pinOff: "Sempre no topo (desativado) — clique para fixar",
+  btnListsTitle: "Listas salvas",
+  lists: "Listas",
+  resetOrder: "↺ Ordem",
+  orderLabel: "Ordem",
+  search: "Buscar",
+  style: "Estilo",
+  help: "Ajuda",
+  about: "Sobre",
+  moreTitle: "Mais opções",
+  langBtnText: "PT",
+  langBtnTitle: "Trocar idioma para inglês (PT / EN)",
+  langMenuText: "Idioma: PT",
+  songList: "Lista de Músicas",
+  textColor: "Cor Texto",
+  bgColor: "Cor Fundo",
+  font: "Fonte",
+  size: "Tam.",
+  decSize: "Diminuir tamanho",
+  incSize: "Aumentar tamanho",
+  fontSizeTitle: "Tamanho da fonte",
+  clockSizeTitle: "Tamanho do relógio",
+  chooseTextColor: "Escolher cor do texto",
+  chooseBgColor: "Escolher cor de fundo",
+  chooseClockTextColor: "Escolher cor do texto do relógio",
+  chooseClockBgColor: "Escolher cor de fundo do relógio",
+  defaultBtn: "Padrão",
+  clearStyles: "Limpar estilos individuais",
+  clock: "Relógio",
+  selectedOne: "1 música selecionada",
+  selectedMany: "músicas selecionadas",
+  configureStyle: "Configurar estilo",
+  clearSelection: "Limpar seleção",
+  moreColors: "Mais cores...",
+  emptySongs: "Nenhuma música encontrada no setlist atual do Gig Performer.",
+  searchPlaceholder: "Buscar música...",
+  vkClear: "Limpar",
+  vkSpace: "Espaço",
+  vkClose: "Fechar",
+  textShort: "Texto",
+  bgShort: "Fundo",
+  cancel: "Cancelar",
+  save: "Salvar",
+  listsTitle: "Listas Salvas",
+  listsSub: "Salvas na extensão e disponíveis em qualquer projeto.",
+  apply: "Aplicar",
+  update: "Atualizar",
+  del: "Excluir",
+  newListHead: "Salvar ordem atual como nova lista",
+  newListPlaceholder: "Ex.: Show Sábado, Acústico...",
+  confirmDelTitle: "Confirmar exclusão",
+  confirmDelMsg: 'Deseja realmente excluir a lista "{name}"? Essa ação não pode ser desfeita.',
+  helpTitle: "Guia Rápido — Setlist Queue",
+  gotIt: "Entendi",
+  aboutTitle: "Sobre — Setlist Queue",
+  aboutCreator: "Criador:",
+  aboutYear: "Ano de criação:",
+  aboutSupportTitle: "Apoie o Projeto",
+  aboutSupportIntro: "Se essa extensão melhora sua vida nos palcos e no estúdio, considere apoiar o desenvolvimento desse projeto:",
+  aboutSupportClick: "Clique aqui para abrir a página de apoio. É seguro e rápido!",
+  aboutKofiBtn: "Apoiar no Ko-fi",
+  aboutPix: "Ou via PIX (Brasil):",
+  aboutThanks: "Seu apoio é muito valioso para esse projeto! Obrigado!",
+  close: "Fechar",
+  useDefaultFont: "Usar fonte padrão",
+  noSavedLists: "Nenhuma lista salva ainda",
+  songsUnit: "músicas",
+  msgEnterListName: "Digite um nome para a lista.",
+  msgNoSongsToSave: "Nenhuma música carregada para salvar.",
+  msgListSaved: 'Lista "{name}" salva na extensão.',
+  msgSelectSavedList: "Selecione uma lista salva.",
+  msgSelectListUpdate: "Selecione uma lista para atualizar.",
+  msgListUpdated: 'Lista "{name}" atualizada com a ordem atual.',
+  msgSelectListDelete: "Selecione uma lista para excluir.",
+  msgListDeleted: 'Lista "{name}" excluída.',
+  selectBatchTitle: "Selecionar para editar estilo em lote",
+  editStyleTitle: "Personalizar estilo",
+  errParse: "Erro ao ler dados do Gig Performer: ",
+  errComm: "Falha na comunicação com o Gig Performer: ",
+  errUnknown: "erro desconhecido",
+  errQuery: "Erro ao consultar Gig Performer: "
+}
+};
+var HELP_ITEMS_BY_LANG = {
+en: [
+{t:"1. Selecting Songs and Song Parts",d:"• Click or tap a song to activate it.\n• Songs with 2 or more parts expand downward showing the part buttons.\n• Right-click any song to open the quick parts menu.\n• On wider windows, the list is organized into vertically filled columns."},
+{t:"2. Always on Top (Pin) and Menu (⋮)",d:"• The Pin button starts enabled (blue), keeping the window on top of others. Click to unpin or pin again anytime.\n• On narrow windows, Search, ↺ Order, Style, Help, and Language are grouped inside the ⋮ menu."},
+{t:"3. Quick Search (🔍)",d:"• Tap the magnifying glass in the top-left corner (or in the ⋮ menu) to filter songs by name.\n• Use your physical keyboard or the on-screen virtual keyboard (ideal for touchscreens)."},
+{t:"4. Saved Lists and Order (Lists / ↺ Order)",d:"• Drag by the ⋮⋮ handle to change the visual order.\n• Use Lists to save, apply, update, or delete (with confirmation) named orders available across any project. The active list name appears centered in the header.\n• Click ↺ Order to restore Gig Performer's original order."},
+{t:"5. Song List and Clock Styling",d:"• Song List: customize text color, background, font, and size (using − / + or typing directly). Default resets only the song list (it does not affect the clock), and Clear individual styles removes per-card overrides.\n• Clock: customize text color, background, font, and size, with its own independent Default button.\n• Color palette: clicking any color swatch opens 18 preset colors plus More colors... for the full system picker."},
+{t:"6. Individual and Batch Style Editing",d:"• With the Style panel open, click the settings icon on a card to customize that song.\n• To edit multiple songs at once, check the card checkboxes (or use Ctrl + Click to toggle and Shift + Click for a range).\n• With multiple songs selected, click Configure style in the selection bar or the settings icon on any selected song to apply changes — or reset to Default — on all of them at once. Use Clear selection to uncheck."},
+{t:"7. Keyboard and MIDI Pedals (Widgets)",d:"• Use ↑ and ↓ arrow keys (or PageUp / PageDown) to step through parts and songs.\n• In Global Rackspace, create buttons and set OSC/GPScript Name to:\n  SetlistQueueNext (next)\n  SetlistQueuePrev (previous)\n  SetlistQueue (open window)"}
+],
+pt: [
 {t:"1. Selecionar Músicas e Song Parts",d:"• Clique ou toque em uma música para ativá-la.\n• Músicas com 2 ou mais partes expandem o card para baixo com os botões das partes.\n• Clique com o botão direito para abrir o menu rápido de partes.\n• Em janelas mais largas, a lista é organizada em colunas preenchidas verticalmente."},
-{t:"2. Sempre no Topo (Pin) e Menu (⋮)",d:"• O botão Pin inicia ativado (azul), mantendo a janela sempre sobreposta às outras. Clique para desafixar ou fixar novamente quando quiser.\n• Em janelas estreitas, os botões Buscar, ↺ Ordem, Estilo e Ajuda ficam agrupados no menu ⋮."},
+{t:"2. Sempre no Topo (Pin) e Menu (⋮)",d:"• O botão Pin inicia ativado (azul), mantendo a janela sempre sobreposta às outras. Clique para desafixar ou fixar novamente quando quiser.\n• Em janelas estreitas, os botões Buscar, ↺ Ordem, Estilo, Ajuda e Idioma ficam agrupados no menu ⋮."},
 {t:"3. Busca Rápida (🔍)",d:"• Toque na lupa no canto superior esquerdo (ou no menu ⋮) para filtrar músicas pelo nome.\n• Use o teclado físico ou o teclado virtual na tela (ideal para touchscreen)."},
 {t:"4. Listas Salvas e Ordem (Listas / ↺ Ordem)",d:"• Arraste pela alça ⋮⋮ para mudar a ordem visual.\n• Use Listas para salvar, aplicar, atualizar ou excluir (com confirmação) ordens nomeadas, disponíveis em qualquer projeto. O nome da lista ativa aparece no centro do topo.\n• Clique em ↺ Ordem para voltar à sequência original do Gig Performer."},
 {t:"5. Estilo da Lista de Músicas e Relógio",d:"• Lista de Músicas: altera cor de texto, fundo, fonte e tamanho (Tam., usando − / + ou digitando). O botão Padrão restaura apenas a lista (não afeta o relógio) e Limpar estilos individuais remove as personalizações dos cards.\n• Relógio: altera cor de texto, fundo, fonte e tamanho (Tam.), com botão Padrão independente.\n• Paleta de cores: clicar nos campos de cor abre 18 cores predefinidas e o botão Mais cores... para o seletor completo."},
 {t:"6. Estilo Individual e Seleção Múltipla",d:"• Com o painel Estilo aberto, clique no ícone de ajustes de um card para personalizar aquela música.\n• Para editar várias músicas de uma vez, marque os checkboxes dos cards (ou use Ctrl + Clique para marcar/desmarcar e Shift + Clique para selecionar um intervalo).\n• Com várias músicas marcadas, clique em Configurar estilo na barra de seleção ou no ícone de ajustes de qualquer música marcada para aplicar as mudanças — ou restaurar o Padrão — em todas elas. Use Limpar seleção para desmarcar."},
 {t:"7. Teclado e Pedais MIDI (Widgets)",d:"• Use as setas ↑ e ↓ (ou PageUp / PageDown) para avançar ou voltar entre partes e músicas.\n• No Global Rackspace, crie botões e preencha OSC/GPScript Name com:\n  SetlistQueueNext (avançar)\n  SetlistQueuePrev (voltar)\n  SetlistQueue (abrir janela)"}
-];
+]
+};
 var gpState = {setlist:"Setlist",current:-1,currentPart:-1,songs:[]};
-var settings = {globalFont:DEF_FONT,globalSize:16,globalColor:"",globalBg:"",clockFont:"",clockColor:"",clockBg:"",clockSize:DEF_CLOCK_SIZE,alwaysOnTop:true,customOrder:{},songStyles:{},savedLists:{},activeSavedList:""};
+var settings = {lang:"en",globalFont:DEF_FONT,globalSize:16,globalColor:"",globalBg:"",clockFont:"",clockColor:"",clockBg:"",clockSize:DEF_CLOCK_SIZE,alwaysOnTop:true,customOrder:{},songStyles:{},savedLists:{},activeSavedList:""};
+function tr(key) {
+  var lang = settings.lang === "pt" ? "pt" : "en";
+  var pack = lang === "pt" ? I18N.pt : I18N.en;
+  return Object.prototype.hasOwnProperty.call(pack, key) ? Reflect.get(pack, key) : (Object.prototype.hasOwnProperty.call(I18N.en, key) ? Reflect.get(I18N.en, key) : key);
+}
+function renderHelp() {
+  var hc = el("helpContent");
+  if (!hc) return;
+  hc.innerHTML = "";
+  var items = settings.lang === "pt" ? HELP_ITEMS_BY_LANG.pt : HELP_ITEMS_BY_LANG.en;
+  items.forEach(function(item) {
+    var box = document.createElement("div");
+    box.className = "help-box";
+    var title = document.createElement("b");
+    title.textContent = item.t;
+    var desc = document.createElement("div");
+    desc.style.whiteSpace = "pre-line";
+    desc.textContent = item.d;
+    box.appendChild(title);
+    box.appendChild(desc);
+    hc.appendChild(box);
+  });
+}
+function applyLanguage() {
+  document.documentElement.lang = settings.lang === "pt" ? "pt-BR" : "en";
+  el("btnAbout").title = tr("btnAboutTitle");
+  el("btnSearch").title = tr("btnSearchTitle");
+  el("btnLists").title = tr("btnListsTitle");
+  el("lblBtnLists").textContent = tr("lists");
+  el("btnResetOrder").textContent = tr("resetOrder");
+  el("lblBtnPalette").textContent = tr("style");
+  el("lblBtnHelp").textContent = tr("help");
+  el("btnMore").title = tr("moreTitle");
+  el("btnLang").textContent = tr("langBtnText");
+  el("btnLang").title = tr("langBtnTitle");
+  el("lblMBtnSearch").textContent = tr("search");
+  el("lblMBtnResetOrder").textContent = tr("orderLabel");
+  el("lblMBtnPalette").textContent = tr("style");
+  el("lblMBtnHelp").textContent = tr("help");
+  el("lblMBtnAbout").textContent = tr("about");
+  el("lblMBtnLang").textContent = tr("langMenuText");
+  el("lblSongList").textContent = tr("songList");
+  el("lblGlobalColor").textContent = tr("textColor");
+  el("lblGlobalBg").textContent = tr("bgColor");
+  el("btn_globalColor").title = tr("chooseTextColor");
+  el("btn_globalBg").title = tr("chooseBgColor");
+  el("lblGlobalFont").textContent = tr("font");
+  el("lblGlobalSize").textContent = tr("size");
+  el("globalSizeDec").title = tr("decSize");
+  el("globalSizeInc").title = tr("incSize");
+  el("globalSize").title = tr("fontSizeTitle");
+  el("btnResetGlobalColors").textContent = tr("defaultBtn");
+  el("btnResetStyles").textContent = tr("clearStyles");
+  el("lblClock").textContent = tr("clock");
+  el("btnResetClock").textContent = tr("defaultBtn");
+  el("lblClockColor").textContent = tr("textColor");
+  el("lblClockBg").textContent = tr("bgColor");
+  el("btn_clockColor").title = tr("chooseClockTextColor");
+  el("btn_clockBg").title = tr("chooseClockBgColor");
+  el("lblClockFont").textContent = tr("font");
+  el("lblClockSize").textContent = tr("size");
+  el("clockSizeDec").title = tr("decSize");
+  el("clockSizeInc").title = tr("incSize");
+  el("clockSize").title = tr("clockSizeTitle");
+  el("btnMultiApply").textContent = tr("configureStyle");
+  el("btnMultiClear").textContent = tr("clearSelection");
+  el("btnCustomColor").textContent = tr("moreColors");
+  el("searchInput").placeholder = tr("searchPlaceholder");
+  if (el("vkClr")) el("vkClr").textContent = tr("vkClear");
+  if (el("vkSpc")) el("vkSpc").textContent = tr("vkSpace");
+  if (el("vkCls")) el("vkCls").textContent = tr("vkClose");
+  el("lblMColor").textContent = tr("textShort");
+  el("lblMBg").textContent = tr("bgShort");
+  el("btn_mColor").title = tr("chooseTextColor");
+  el("btn_mBg").title = tr("chooseBgColor");
+  el("lblMFont").textContent = tr("font");
+  el("mSizeDec").title = tr("decSize");
+  el("mSizeInc").title = tr("incSize");
+  el("mSize").placeholder = tr("defaultBtn");
+  el("mSize").title = tr("fontSizeTitle");
+  el("btnMClear").textContent = tr("defaultBtn");
+  el("btnMCancel").textContent = tr("cancel");
+  el("btnMSave").textContent = tr("save");
+  el("lblListsTitle").textContent = tr("listsTitle");
+  el("lblListsSub").textContent = tr("listsSub");
+  el("btnApplyList").textContent = tr("apply");
+  el("btnUpdateList").textContent = tr("update");
+  el("btnDeleteList").textContent = tr("del");
+  el("lblNewListHead").textContent = tr("newListHead");
+  el("newListName").placeholder = tr("newListPlaceholder");
+  el("btnSaveNewList").textContent = tr("save");
+  el("lblConfirmDelTitle").textContent = tr("confirmDelTitle");
+  el("btnCancelDelete").textContent = tr("cancel");
+  el("btnConfirmDelete").textContent = tr("del");
+  el("lblHelpTitle").textContent = tr("helpTitle");
+  el("btnOkHelp").textContent = tr("gotIt");
+  el("lblAboutTitle").textContent = tr("aboutTitle");
+  el("lblAboutCreator").textContent = tr("aboutCreator");
+  el("lblAboutYear").textContent = tr("aboutYear");
+  el("lblAboutSupportTitle").textContent = tr("aboutSupportTitle");
+  el("lblAboutSupportIntro").textContent = tr("aboutSupportIntro");
+  el("lblAboutSupportClick").textContent = tr("aboutSupportClick");
+  el("aboutKofiBtn").textContent = tr("aboutKofiBtn");
+  el("lblAboutPix").textContent = tr("aboutPix");
+  el("lblAboutThanks").textContent = tr("aboutThanks");
+  el("btnOkAbout").textContent = tr("close");
+  var mf = el("mFont");
+  if (mf && mf.options && mf.options.length && mf.options[0].value === "") mf.options[0].textContent = tr("useDefaultFont");
+  renderHelp();
+  updateMultiBar();
+  renderSavedLists();
+  applyPinState();
+  render();
+}
+function toggleLang() {
+  settings.lang = settings.lang === "pt" ? "en" : "pt";
+  saveSet();
+  applyLanguage();
+}
 var lastKey = "", syncing = false, dragging = false, editName = null, editNames = [], selectedSongs = [], lastSelectIdx = -1, dragIdx = null, lastColCount = 0;
 function el(id) { return document.getElementById(id); }
 function gt(a, b) { return !(a === b) && Math.max(a, b) === a; }
@@ -332,22 +638,7 @@ c.textContent = String(now.getHours()).padStart(2, "0") + ":" + String(now.getMi
 }
 updateClock();
 setInterval(updateClock, 1000);
-(function buildHelp() {
-var hc = el("helpContent");
-if (!hc) return;
-HELP_ITEMS.forEach(function(item) {
-var box = document.createElement("div");
-box.className = "help-box";
-var title = document.createElement("b");
-title.textContent = item.t;
-var desc = document.createElement("div");
-desc.style.whiteSpace = "pre-line";
-desc.textContent = item.d;
-box.appendChild(title);
-box.appendChild(desc);
-hc.appendChild(box);
-});
-})();
+renderHelp();
 window.addEventListener("resize", function() {
 var c = getColCount();
 if (!(c === lastColCount)) { lastColCount = c; render(); }
@@ -357,7 +648,7 @@ sel.innerHTML = "";
 if (inh) {
 var o = document.createElement("option");
 o.value = "";
-o.textContent = "Usar fonte padrão";
+o.textContent = tr("useDefaultFont");
 sel.appendChild(o);
 }
 FONTS.forEach(function(f) {
@@ -468,13 +759,13 @@ bd.appendChild(d);
 var bot = document.createElement("div");
 bot.className = "vkr";
 var bClr = document.createElement("button");
-bClr.type = "button"; bClr.className = "vkk"; bClr.textContent = "Limpar"; bClr.style.flex = "1.4";
+bClr.type = "button"; bClr.id = "vkClr"; bClr.className = "vkk"; bClr.textContent = tr("vkClear"); bClr.style.flex = "1.4";
 bClr.onclick = function() { inp.value = ""; renderSearch(); };
 var bSpc = document.createElement("button");
-bSpc.type = "button"; bSpc.className = "vkk"; bSpc.textContent = "Espaço"; bSpc.style.flex = "3.2";
+bSpc.type = "button"; bSpc.id = "vkSpc"; bSpc.className = "vkk"; bSpc.textContent = tr("vkSpace"); bSpc.style.flex = "3.2";
 bSpc.onclick = function() { inp.value += " "; renderSearch(); };
 var bCls = document.createElement("button");
-bCls.type = "button"; bCls.className = "vkk"; bCls.textContent = "Fechar"; bCls.style.flex = "1.4";
+bCls.type = "button"; bCls.id = "vkCls"; bCls.className = "vkk"; bCls.textContent = tr("vkClose"); bCls.style.flex = "1.4";
 bCls.onclick = closeSearch;
 bot.appendChild(bClr); bot.appendChild(bSpc); bot.appendChild(bCls);
 bd.appendChild(bot);
@@ -624,12 +915,12 @@ try {
 var parsed = parseStatePayload(r);
 if (parsed) { lastSyncErr = ""; applyState(parsed); }
 } catch (e) {
-lastSyncErr = "Erro ao ler dados do Gig Performer: " + (e && e.message ? e.message : String(e));
+lastSyncErr = tr("errParse") + (e && e.message ? e.message : String(e));
 render();
 }
 syncing = false;
 }, function(err) {
-lastSyncErr = "Falha na comunicação com o Gig Performer: " + (err && err.message ? err.message : String(err || "erro desconhecido"));
+lastSyncErr = tr("errComm") + (err && err.message ? err.message : String(err || tr("errUnknown")));
 syncing = false;
 render();
 });
@@ -639,7 +930,7 @@ if (parsed) { lastSyncErr = ""; applyState(parsed); }
 syncing = false;
 }
 } catch (e) {
-lastSyncErr = "Erro ao consultar Gig Performer: " + (e && e.message ? e.message : String(e));
+lastSyncErr = tr("errQuery") + (e && e.message ? e.message : String(e));
 syncing = false;
 render();
 }
@@ -677,7 +968,7 @@ var ord = getOrdered();
 if (!ord.length) {
 var emptyEl = document.createElement("div");
 emptyEl.className = "empty";
-emptyEl.textContent = lastSyncErr || "Nenhuma música encontrada no setlist atual do Gig Performer.";
+emptyEl.textContent = lastSyncErr || tr("emptySongs");
 list.appendChild(emptyEl);
 return;
 }
@@ -706,7 +997,7 @@ if (cardBg && !isCur) item.style.background = cardBg;
 if (cardBg && isCur) { item.style.background = cardBg; item.style.boxShadow = "0 0 0 2px #60a5fa"; }
 if (cardColor) { item.style.color = cardColor; item.style.borderLeftColor = cardColor; }
 var grip = document.createElement("span"); grip.className = "grip"; grip.textContent = "⋮⋮";
-var cb = document.createElement("input"); cb.type = "checkbox"; cb.className = "sselect"; cb.checked = selectedSongs.indexOf(song.n) !== -1; cb.title = "Selecionar para editar estilo em lote";
+var cb = document.createElement("input"); cb.type = "checkbox"; cb.className = "sselect"; cb.checked = selectedSongs.indexOf(song.n) !== -1; cb.title = tr("selectBatchTitle");
 cb.onclick = function(e) { e.stopPropagation(); toggleSelectSong(song.n, idx, e.shiftKey); };
 var num = document.createElement("span"); num.className = "num"; num.textContent = String(idx + 1).padStart(2, "0");
 var main = document.createElement("div"); main.className = "smain";
@@ -736,7 +1027,7 @@ row.appendChild(ch);
 main.appendChild(row);
 }
 var editGroup = selectedSongs.length > 1 && selectedSongs.indexOf(song.n) !== -1;
-var eb = document.createElement("button"); eb.type = "button"; eb.className = "sedit"; eb.innerHTML = ICON_STYLE_SVG; eb.title = editGroup ? ("Personalizar estilo (" + selectedSongs.length + " músicas selecionadas)") : "Personalizar estilo";
+var eb = document.createElement("button"); eb.type = "button"; eb.className = "sedit"; eb.innerHTML = ICON_STYLE_SVG; eb.title = editGroup ? (tr("editStyleTitle") + " (" + selectedSongs.length + " " + tr("selectedMany") + ")") : tr("editStyleTitle");
 eb.onclick = function(e) { e.stopPropagation(); if (selectedSongs.length > 1 && selectedSongs.indexOf(song.n) !== -1) openModalMulti(selectedSongs); else openModal(song.n); };
 item.appendChild(grip); item.appendChild(cb); item.appendChild(num); item.appendChild(main); item.appendChild(eb);
 item.onclick = function(e) {
@@ -946,11 +1237,12 @@ var sel = el("savedListSelect");
 if (!sel) return;
 sel.innerHTML = "";
 var saved = settings.savedLists && typeof settings.savedLists === "object" ? settings.savedLists : {};
-var names = Object.keys(saved).sort(function(a, b) { return a.localeCompare(b, "pt-BR"); });
+var loc = settings.lang === "pt" ? "pt-BR" : "en-US";
+var names = Object.keys(saved).sort(function(a, b) { return a.localeCompare(b, loc); });
 if (!names.length) {
 var emptyOpt = document.createElement("option");
 emptyOpt.value = "";
-emptyOpt.textContent = "Nenhuma lista salva ainda";
+emptyOpt.textContent = tr("noSavedLists");
 sel.appendChild(emptyOpt);
 return;
 }
@@ -959,7 +1251,7 @@ var arr = Reflect.get(saved, n);
 var cnt = Array.isArray(arr) ? arr.length : 0;
 var o = document.createElement("option");
 o.value = n;
-o.textContent = n + " (" + cnt + " músicas)";
+o.textContent = n + " (" + cnt + " " + tr("songsUnit") + ")";
 sel.appendChild(o);
 });
 var pick = preferName && Object.prototype.hasOwnProperty.call(saved, preferName) ? preferName : (settings.activeSavedList && Object.prototype.hasOwnProperty.call(saved, settings.activeSavedList) ? settings.activeSavedList : names[0]);
@@ -981,9 +1273,9 @@ el("btnCloseLists").onclick = closeLists;
 el("listsModal").onclick = function(e) { if (e.target === el("listsModal")) closeLists(); };
 el("btnSaveNewList").onclick = function() {
 var name = (el("newListName").value || "").trim();
-if (!name) { setListsMsg("Digite um nome para a lista."); el("newListName").focus(); return; }
+if (!name) { setListsMsg(tr("msgEnterListName")); el("newListName").focus(); return; }
 var ord = getOrdered().map(function(s) { return s.n; });
-if (!ord.length) { setListsMsg("Nenhuma música carregada para salvar."); return; }
+if (!ord.length) { setListsMsg(tr("msgNoSongsToSave")); return; }
 if (!settings.savedLists || typeof settings.savedLists !== "object") settings.savedLists = {};
 Reflect.set(settings.savedLists, name, ord);
 settings.activeSavedList = name;
@@ -992,11 +1284,11 @@ saveSet();
 el("newListName").value = "";
 renderSavedLists(name);
 render();
-setListsMsg('Lista "' + name + '" salva na extensão.');
+setListsMsg(tr("msgListSaved").replace("{name}", name));
 };
 el("btnApplyList").onclick = function() {
 var name = el("savedListSelect").value;
-if (!name || !settings.savedLists || !Object.prototype.hasOwnProperty.call(settings.savedLists, name)) { setListsMsg("Selecione uma lista salva."); return; }
+if (!name || !settings.savedLists || !Object.prototype.hasOwnProperty.call(settings.savedLists, name)) { setListsMsg(tr("msgSelectSavedList")); return; }
 var arr = Reflect.get(settings.savedLists, name);
 if (!Array.isArray(arr)) return;
 Reflect.set(settings.customOrder, gpState.setlist || "default", arr.slice());
@@ -1007,20 +1299,20 @@ closeLists();
 };
 el("btnUpdateList").onclick = function() {
 var name = el("savedListSelect").value;
-if (!name || !settings.savedLists || !Object.prototype.hasOwnProperty.call(settings.savedLists, name)) { setListsMsg("Selecione uma lista para atualizar."); return; }
+if (!name || !settings.savedLists || !Object.prototype.hasOwnProperty.call(settings.savedLists, name)) { setListsMsg(tr("msgSelectListUpdate")); return; }
 var ord = getOrdered().map(function(s) { return s.n; });
-if (!ord.length) { setListsMsg("Nenhuma música carregada para salvar."); return; }
+if (!ord.length) { setListsMsg(tr("msgNoSongsToSave")); return; }
 Reflect.set(settings.savedLists, name, ord);
 settings.activeSavedList = name;
 saveSet();
 renderSavedLists(name);
 render();
-setListsMsg('Lista "' + name + '" atualizada com a ordem atual.');
+setListsMsg(tr("msgListUpdated").replace("{name}", name));
 };
 var pendingDeleteList = null;
 function openConfirmDelete(name) {
 pendingDeleteList = name;
-el("confirmDeleteText").textContent = 'Deseja realmente excluir a lista "' + name + '"? Essa ação não pode ser desfeita.';
+el("confirmDeleteText").textContent = tr("confirmDelMsg").replace("{name}", name);
 el("confirmDeleteModal").classList.add("open");
 }
 function closeConfirmDelete() {
@@ -1029,7 +1321,7 @@ el("confirmDeleteModal").classList.remove("open");
 }
 el("btnDeleteList").onclick = function() {
 var name = el("savedListSelect").value;
-if (!name || !settings.savedLists || !Object.prototype.hasOwnProperty.call(settings.savedLists, name)) { setListsMsg("Selecione uma lista para excluir."); return; }
+if (!name || !settings.savedLists || !Object.prototype.hasOwnProperty.call(settings.savedLists, name)) { setListsMsg(tr("msgSelectListDelete")); return; }
 openConfirmDelete(name);
 };
 el("btnCancelDelete").onclick = closeConfirmDelete;
@@ -1043,7 +1335,7 @@ if (settings.activeSavedList === name) settings.activeSavedList = "";
 saveSet();
 renderSavedLists();
 render();
-setListsMsg('Lista "' + name + '" excluída.');
+setListsMsg(tr("msgListDeleted").replace("{name}", name));
 };
 el("btnResetStyles").onclick = function() {
 settings.songStyles = {};
@@ -1058,7 +1350,7 @@ function updateMultiBar() {
 var bar = el("multiBar"), cnt = el("multiCount");
 if (!bar || !cnt) return;
 var n = selectedSongs.length;
-cnt.textContent = n === 1 ? "1 música selecionada" : (n + " músicas selecionadas");
+cnt.textContent = n === 1 ? tr("selectedOne") : (n + " " + tr("selectedMany"));
 bar.classList.toggle("open", n > 0 && document.body.classList.contains("edit-mode"));
 }
 function clearSelection() {
@@ -1099,7 +1391,7 @@ el("mBg").value = st.bg || settings.globalBg || "#1b1d22";
 el("mFont").value = st.font || "";
 el("mSize").value = st.size || "";
 } else {
-el("modalTitle").textContent = editNames.length + " músicas selecionadas";
+el("modalTitle").textContent = editNames.length + " " + tr("selectedMany");
 el("mColor").value = settings.globalColor || "#f1f3f5";
 el("mBg").value = settings.globalBg || "#1b1d22";
 el("mFont").value = "";
@@ -1143,7 +1435,7 @@ var on = settings.alwaysOnTop !== false;
 var b = el("btnPin");
 if (b) {
 b.classList.toggle("active", on);
-b.title = on ? "Sempre no topo (ativado) — clique para desafixar" : "Sempre no topo (desativado) — clique para fixar";
+b.title = on ? tr("pinOn") : tr("pinOff");
 }
 if (window.gp_setAlwaysOnTop) window.gp_setAlwaysOnTop(on ? "1" : "0");
 }
@@ -1154,7 +1446,10 @@ saveSet();
 applyPinState();
 focusList();
 };
+el("btnLang").onclick = function(e) { e.stopPropagation(); toggleLang(); };
+el("mBtnLang").onclick = function(e) { e.stopPropagation(); closeMoreMenu(); toggleLang(); };
 function startApp() {
+if (settings.lang !== "pt" && settings.lang !== "en") settings.lang = "en";
 el("globalFont").value = settings.globalFont;
 el("globalSize").value = settings.globalSize;
 el("globalColor").value = settings.globalColor || "#f1f3f5";
@@ -1165,6 +1460,7 @@ el("clockBg").value = settings.clockBg || DEF_CLOCK_BG;
 el("clockSize").value = settings.clockSize || DEF_CLOCK_SIZE;
 syncAllColorBtns();
 applyClockStyle();
+applyLanguage();
 applyPinState();
 syncGP();
 render();
@@ -1177,13 +1473,13 @@ if (window.gp_loadSettings) {
 var res = window.gp_loadSettings();
 if (res && typeof res.then === "function") {
 res.then(function(r) {
-if (r) { try { var p = JSON.parse(r); settings = {globalFont: p.globalFont || DEF_FONT, globalSize: Number(p.globalSize) || 16, globalColor: p.globalColor || "", globalBg: p.globalBg || "", clockFont: p.clockFont || "", clockColor: p.clockColor || "", clockBg: p.clockBg || "", clockSize: Number(p.clockSize) || DEF_CLOCK_SIZE, alwaysOnTop: true, customOrder: p.customOrder || {}, songStyles: p.songStyles || {}, savedLists: p.savedLists || {}, activeSavedList: p.activeSavedList || ""}; } catch (e) {} }
+if (r) { try { var p = JSON.parse(r); settings = {lang: (p.lang === "pt" || p.lang === "en") ? p.lang : "en", globalFont: p.globalFont || DEF_FONT, globalSize: Number(p.globalSize) || 16, globalColor: p.globalColor || "", globalBg: p.globalBg || "", clockFont: p.clockFont || "", clockColor: p.clockColor || "", clockBg: p.clockBg || "", clockSize: Number(p.clockSize) || DEF_CLOCK_SIZE, alwaysOnTop: true, customOrder: p.customOrder || {}, songStyles: p.songStyles || {}, savedLists: p.savedLists || {}, activeSavedList: p.activeSavedList || ""}; } catch (e) {} }
 startApp();
 }, function() { startApp(); });
 return;
 } else if (res) {
 var p = JSON.parse(res);
-settings = {globalFont: p.globalFont || DEF_FONT, globalSize: Number(p.globalSize) || 16, globalColor: p.globalColor || "", globalBg: p.globalBg || "", clockFont: p.clockFont || "", clockColor: p.clockColor || "", clockBg: p.clockBg || "", clockSize: Number(p.clockSize) || DEF_CLOCK_SIZE, alwaysOnTop: true, customOrder: p.customOrder || {}, songStyles: p.songStyles || {}, savedLists: p.savedLists || {}, activeSavedList: p.activeSavedList || ""};
+settings = {lang: (p.lang === "pt" || p.lang === "en") ? p.lang : "en", globalFont: p.globalFont || DEF_FONT, globalSize: Number(p.globalSize) || 16, globalColor: p.globalColor || "", globalBg: p.globalBg || "", clockFont: p.clockFont || "", clockColor: p.clockColor || "", clockBg: p.clockBg || "", clockSize: Number(p.clockSize) || DEF_CLOCK_SIZE, alwaysOnTop: true, customOrder: p.customOrder || {}, songStyles: p.songStyles || {}, savedLists: p.savedLists || {}, activeSavedList: p.activeSavedList || ""};
 }
 }
 } catch (e) {}

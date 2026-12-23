@@ -31,6 +31,10 @@
 
 **Setlist Queue** displays your current Gig Performer setlist in a lightweight, customizable window designed for fast song and *Song Part* switching on stage — using mouse, keyboard, touchscreen, or MIDI pedals.
 
+<p align="center">
+  <img src="setlist_queue_print_no_background.png" alt="Setlist Queue Interface" width="680" />
+</p>
+
 ## Features
 
 - **Song & Song Part Selection:** click or tap to activate. Songs with 2 or more parts expand downward with part buttons, and right-clicking opens a quick parts menu.
@@ -112,6 +116,10 @@ Distributed under the **GPL-3.0** license. See [`LICENSE.md`](LICENSE.md) for mo
 ## Sobre o Projeto
 
 O **Setlist Queue** exibe o setlist atual do Gig Performer em uma janela leve, personalizável e pensada para facilitar a troca rápida de músicas e *Song Parts* no palco — com mouse, teclado, touchscreen ou pedais MIDI.
+
+<p align="center">
+  <img src="setlist_queue_print_no_background.png" alt="Interface do Setlist Queue" width="680" />
+</p>
 
 ## Recursos
 

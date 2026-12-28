@@ -342,7 +342,7 @@ void LibMain::OnClose()
 std::string LibMain::GetProductDescription()
 {
     return std::string("<Library><Product Name=") + qStr("SetlistQueue") +
-           " Version=" + qStr("1.5.0") +
+           " Version=" + qStr("1.6.0") +
            " BuildDate=" + qStr(__DATE__) +
            "></Product><Description>Setlist Queue com busca e widgets</Description></Library>";
 }
@@ -609,6 +609,114 @@ return choc::value::createString("0");
 ShellExecuteA(nullptr, "open", url.c_str(), nullptr, nullptr, SW_SHOWNORMAL);
 #endif
 return choc::value::createString("1");
+});
+webview->bind("gp_getMidiOutDevices", [this](const choc::value::ValueView &) -> choc::value::Value {
+if (shuttingDown)
+return choc::value::createString("[]");
+std::string out = "[";
+const int count = getMidiOutDeviceCount();
+for (int i = 0; i < count; ++i)
+{
+if (i > 0)
+out += ',';
+out += qStr(jsonEscape(getMidiOutDeviceName(i)));
+}
+out += "]";
+return choc::value::createString(out);
+});
+webview->bind("gp_sendMidiEvents", [this](const choc::value::ValueView &args) -> choc::value::Value {
+if (shuttingDown)
+return choc::value::createString("{\"ok\":0,\"err\":0}");
+const std::string payload = stringArg(args);
+int okCount = 0;
+int errCount = 0;
+const int devCount = getMidiOutDeviceCount();
+std::vector<std::string> availDevices;
+availDevices.reserve(devCount > 0 ? static_cast<std::size_t>(devCount) : 0);
+for (int i = 0; i < devCount; ++i)
+availDevices.push_back(getMidiOutDeviceName(i));
+std::size_t pos = 0;
+while (pos < payload.size())
+{
+std::size_t nl = payload.find('\n', pos);
+std::string line = (nl == std::string::npos) ? payload.substr(pos) : payload.substr(pos, nl - pos);
+pos = (nl == std::string::npos) ? payload.size() : nl + 1;
+if (!line.empty() && line.back() == '\r')
+line.pop_back();
+if (line.empty())
+continue;
+std::vector<std::string> parts;
+std::size_t p = 0;
+while (true)
+{
+std::size_t tab = line.find('\t', p);
+if (tab == std::string::npos)
+{
+parts.push_back(line.substr(p));
+break;
+}
+parts.push_back(line.substr(p, tab - p));
+p = tab + 1;
+}
+if (parts.size() < 5)
+{
+++errCount;
+continue;
+}
+const std::string &devName = parts[0];
+const std::string &typeStr = parts[1];
+int num = 0, val = 0, ch = 1;
+try
+{
+num = std::stoi(parts[2]);
+val = std::stoi(parts[3]);
+ch = std::stoi(parts[4]);
+}
+catch (...)
+{
+++errCount;
+continue;
+}
+if (devName.empty())
+{
+++errCount;
+continue;
+}
+if (num < 0) num = 0;
+if (num > 127) num = 127;
+if (val < 0) val = 0;
+if (val > 127) val = 127;
+if (ch < 1) ch = 1;
+if (ch > 16) ch = 16;
+const bool devExists = std::find(availDevices.begin(), availDevices.end(), devName) != availDevices.end();
+if (!devExists)
+{
+++errCount;
+continue;
+}
+try
+{
+const unsigned char statusByte = static_cast<unsigned char>((typeStr == "pc" ? 0xC0 : 0xB0) | ((ch - 1) & 0x0F));
+if (typeStr == "pc")
+{
+const unsigned char bytes[2] = {statusByte, static_cast<unsigned char>(num & 0x7F)};
+gigperformer::sdk::GPMidiMessage msg(bytes, 2);
+sendMidiMessageToMidiOutDevice(devName, msg);
+}
+else
+{
+const unsigned char bytes[3] = {statusByte, static_cast<unsigned char>(num & 0x7F), static_cast<unsigned char>(val & 0x7F)};
+gigperformer::sdk::GPMidiMessage msg(bytes, 3);
+sendMidiMessageToMidiOutDevice(devName, msg);
+}
+++okCount;
+}
+catch (...)
+{
+++errCount;
+}
+}
+return choc::value::createString("{\"ok\":" + std::to_string(okCount) + ",\"err\":" + std::to_string(errCount) + "}");
 });
 window = WindowPtr(new choc::ui::DesktopWindow(choc::ui::Bounds{120, 80, 460, 760}));
 window->setWindowTitle("Setlist Queue");

@@ -1,5 +1,5 @@
 #define MyAppName "Setlist Queue"
-#define MyAppVersion "1.5.0"
+#define MyAppVersion "1.6.0"
 #define MyAppPublisher "Marcelo Gesualdi (Metamúsica)"
 #define MyAppURL "https://github.com/gesumarcelo-collab/Setlist-Queue"
 #define MyAppSupportURL "https://ko-fi.com/canalmetamusica"

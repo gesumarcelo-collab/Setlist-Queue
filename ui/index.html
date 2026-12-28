@@ -113,12 +113,40 @@
   .about-link:hover{text-decoration:underline;color:#93c5fd}
   .about-support{background:#121316;border:1px solid #2c303a;border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
   .about-qr{width:168px;height:168px;object-fit:contain;background:#ffffff;border-radius:8px;padding:5px;border:1px solid #4b5563;display:block}
+  .midi-btn{background:#1e293b;color:#e2e8f0;border:1px solid #3b82f6;border-radius:6px;padding:5px 9px;font-size:12px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;max-width:118px;overflow:hidden;text-overflow:ellipsis;flex-shrink:0;transition:background .12s,border-color .12s,box-shadow .12s}
+  .midi-btn:hover{background:#2563eb;border-color:#93c5fd;color:#ffffff}
+  .midi-btn:active,.midi-btn.midi-flash{background:#10b981!important;border-color:#6ee7b7!important;color:#052e16!important;box-shadow:0 0 10px rgba(16,185,129,.7)!important}
+  .midi-hidden{display:none!important}
+  .midi-modal-card{max-width:680px;width:100%}
+  .midi-top-grid{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .midi-name-wrap{display:flex;align-items:center;gap:8px;flex:1;min-width:190px}
+  .midi-name-wrap label{font-size:13px;font-weight:600;color:#e2e8f0;white-space:nowrap}
+  .midi-vis-wrap{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#e2e8f0;cursor:pointer;white-space:nowrap}
+  .midi-vis-wrap input[type=checkbox]{width:15px;height:15px;accent-color:#3b82f6;cursor:pointer}
+  .midi-cols-head{display:grid;grid-template-columns:minmax(140px,1.8fr) minmax(112px,1fr) 64px 64px 58px 82px;gap:6px;font-size:11px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:0.4px;padding:0 6px}
+  .midi-events-list{max-height:280px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;background:#121316;border:1px solid #2c303a;border-radius:7px;padding:8px}
+  .midi-events-list::-webkit-scrollbar{width:7px}
+  .midi-events-list::-webkit-scrollbar-thumb{background:#2f333d;border-radius:4px}
+  .midi-ev-row{display:grid;grid-template-columns:minmax(140px,1.8fr) minmax(112px,1fr) 64px 64px 58px 82px;gap:6px;align-items:center;background:#1b1d22;border:1px solid #2c303a;border-radius:6px;padding:6px}
+  .midi-ev-row select,.midi-ev-row input[type=number]{width:100%;background:#111317;color:#ffffff;border:1px solid #374151;border-radius:5px;padding:5px 6px;font-size:12.5px;outline:none;user-select:text}
+  .midi-ev-row input[type=number]:disabled{opacity:0.4;cursor:not-allowed;background:#181a20}
+  .midi-ev-acts{display:flex;align-items:center;justify-content:flex-end;gap:3px}
+  .midi-icon-btn{width:24px;height:26px;padding:0;font-size:12px;font-weight:700;background:#252830;color:#e2e8f0;border:1px solid #374151;border-radius:5px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+  .midi-icon-btn:hover:not(:disabled){background:#3b82f6;border-color:#60a5fa;color:#fff}
+  .midi-icon-btn:disabled{opacity:0.35;cursor:not-allowed}
+  .midi-icon-btn.del:hover{background:#991b1b;border-color:#ef4444;color:#fff}
+  .midi-status{font-size:12px;color:#93c5fd;min-height:16px}
+  .midi-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:2px}
+  .midi-footer-group{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
   @media (max-width:620px){
     .hide-sm{display:none!important}
     .more-wrap{display:flex}
     header{gap:6px;padding:8px 10px}
     .clock{font-size:15px;padding:3px 8px}
     .title{font-size:14px}
+    .midi-cols-head{display:none}
+    .midi-ev-row{grid-template-columns:1fr 1fr;gap:6px}
+    .midi-ev-acts{grid-column:span 2;justify-content:flex-end}
   }
 </style>
 </head>
@@ -128,6 +156,8 @@
     <button type="button" class="logo-btn" id="btnAbout" title="About Setlist Queue"><img id="headerLogoImg" src="__ASSET_LOGO__" alt="SQ" onerror="this.style.display='none';this.parentNode.textContent='SQ';this.parentNode.style.color='#93c5fd';this.parentNode.style.fontWeight='800';this.parentNode.style.fontSize='11px';"></button>
     <button class="btn hide-sm" id="btnSearch" title="Search song" style="font-size:14px;padding:5px 8px">🔍</button>
     <div class="clock" id="clockDisplay">00:00</div>
+    <button type="button" class="btn midi-btn hide-sm" id="btnMidi1" title="Left-click: send MIDI · Right-click: configure">MIDI 1</button>
+    <button type="button" class="btn midi-btn hide-sm" id="btnMidi2" title="Left-click: send MIDI · Right-click: configure">MIDI 2</button>
   </div>
   <div class="title" id="setlistTitle">Setlist</div>
   <div class="h-act">
@@ -136,7 +166,7 @@
     <button class="btn hide-sm" id="btnResetOrder">↺ Order</button>
     <button class="btn hide-sm" id="btnPalette"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg> <span id="lblBtnPalette">Style</span></button>
     <button class="btn hide-sm" id="btnHelp"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> <span id="lblBtnHelp">Help</span></button>
-    <button type="button" class="btn hide-sm" id="btnLang" title="Switch language (EN / PT)" style="padding:5px 7px;font-weight:700;letter-spacing:0.4px">EN</button>
+    <button type="button" class="btn hide-sm" id="btnLang" title="Switch language (EN / PT / ES)" style="padding:5px 7px;font-weight:700;letter-spacing:0.4px">EN</button>
     <div class="more-wrap">
       <button class="btn" id="btnMore" title="More options" style="padding:5px 8px;font-size:15px;line-height:1">⋮</button>
     </div>
@@ -144,6 +174,8 @@
 </header>
 <div id="moreMenu">
   <button class="btn mopt" id="mBtnSearch">🔍 <span id="lblMBtnSearch">Search</span></button>
+  <button type="button" class="btn mopt" id="mBtnMidi1">🎹 <span id="lblMBtnMidi1">MIDI 1</span></button>
+  <button type="button" class="btn mopt" id="mBtnMidi2">📄 <span id="lblMBtnMidi2">MIDI 2</span></button>
   <button class="btn mopt" id="mBtnResetOrder">↺ <span id="lblMBtnResetOrder">Order</span></button>
   <button class="btn mopt" id="mBtnPalette"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg> <span id="lblMBtnPalette">Style</span></button>
   <button class="btn mopt" id="mBtnHelp"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> <span id="lblMBtnHelp">Help</span></button>
@@ -266,7 +298,7 @@
       <div class="about-meta">
         <div class="about-title-row">
           <span style="font-weight:800;font-size:17px;color:#fff">Setlist Queue</span>
-          <span class="about-ver">v1.5.0</span>
+          <span class="about-ver">v1.6.0</span>
         </div>
         <div><strong id="lblAboutCreator">Creator:</strong> Marcelo Gesualdi</div>
         <div><strong id="lblAboutYear">Year created:</strong> 2026</div>
@@ -284,6 +316,44 @@
     </div>
     <div class="row" style="justify-content:flex-end;margin-top:2px">
       <button class="btn active" id="btnOkAbout">Close</button>
+    </div>
+  </div>
+</div>
+<div class="backdrop" id="midiModal" style="z-index:1180">
+  <div class="card midi-modal-card">
+    <div class="row" style="border-bottom:1px solid #2c303a;padding-bottom:6px">
+      <span id="lblMidiModalTitle" style="font-weight:700;font-size:16px;color:#fff">Configure MIDI Button</span>
+      <button type="button" class="btn" id="btnCloseMidiModal">✕</button>
+    </div>
+    <div class="midi-top-grid">
+      <div class="midi-name-wrap">
+        <label id="lblMidiBtnName" for="midiBtnLabel">Button name</label>
+        <input type="text" id="midiBtnLabel" class="list-input" maxlength="24" placeholder="MIDI 1">
+      </div>
+      <label class="midi-vis-wrap">
+        <input type="checkbox" id="midiBtnVisible" checked>
+        <span id="lblMidiBtnVisible">Show on top bar</span>
+      </label>
+    </div>
+    <div class="midi-cols-head">
+      <span id="lblMidiColDev">Output Device</span>
+      <span id="lblMidiColType">Type</span>
+      <span id="lblMidiColNum">Number</span>
+      <span id="lblMidiColVal">Value</span>
+      <span id="lblMidiColCh">Ch</span>
+      <span style="text-align:right" id="lblMidiColOrder">Order</span>
+    </div>
+    <div class="midi-events-list" id="midiEventsList"></div>
+    <div class="midi-status" id="midiStatusMsg"></div>
+    <div class="midi-footer">
+      <div class="midi-footer-group">
+        <button type="button" class="btn" id="btnMidiAddEvent">+ Add MIDI Event</button>
+        <button type="button" class="btn" id="btnMidiTestNow">Test now</button>
+      </div>
+      <div class="midi-footer-group">
+        <button type="button" class="btn" id="btnMidiCancel">Cancel</button>
+        <button type="button" class="btn active" id="btnMidiSave">Save</button>
+      </div>
     </div>
   </div>
 </div>
@@ -323,7 +393,7 @@ en: {
   about: "About",
   moreTitle: "More options",
   langBtnText: "EN",
-  langBtnTitle: "Switch language to Portuguese (EN / PT)",
+  langBtnTitle: "Switch language (EN / PT / ES)",
   langMenuText: "Language: EN",
   songList: "Song List",
   textColor: "Text Color",
@@ -392,7 +462,31 @@ en: {
   errParse: "Error reading Gig Performer data: ",
   errComm: "Communication failure with Gig Performer: ",
   errUnknown: "unknown error",
-  errQuery: "Error querying Gig Performer: "
+  errQuery: "Error querying Gig Performer: ",
+  midiBtnTip: "Left-click: send MIDI · Right-click: configure",
+  midiModalTitle: "Configure MIDI Button",
+  midiBtnName: "Button name",
+  midiBtnVisible: "Show on top bar",
+  midiColDev: "Output Device",
+  midiColType: "Type",
+  midiColNum: "Number",
+  midiColVal: "Value",
+  midiColCh: "Ch",
+  midiColOrder: "Order",
+  midiTypeCC: "CC",
+  midiTypePC: "Program Change",
+  midiSelectDevice: "Select device...",
+  midiOfflineTag: "(offline)",
+  midiAddEvent: "+ Add MIDI Event",
+  midiTestNow: "Test now",
+  midiNoEvents: "No MIDI events configured yet. Click \"+ Add MIDI Event\".",
+  midiMoveUp: "Move up",
+  midiMoveDown: "Move down",
+  midiDelEvent: "Remove event",
+  midiSentOk: "{ok} MIDI event(s) sent.",
+  midiSentPartial: "{ok} sent, {err} failed (check device selection).",
+  midiNoDevices: "No MIDI Out devices reported by Gig Performer.",
+  midiNoBackend: "MIDI sending is only available inside Gig Performer."
 },
 pt: {
   btnAboutTitle: "Sobre o Setlist Queue",
@@ -409,7 +503,7 @@ pt: {
   about: "Sobre",
   moreTitle: "Mais opções",
   langBtnText: "PT",
-  langBtnTitle: "Trocar idioma para inglês (PT / EN)",
+  langBtnTitle: "Trocar idioma (PT / ES / EN)",
   langMenuText: "Idioma: PT",
   songList: "Lista de Músicas",
   textColor: "Cor Texto",
@@ -478,7 +572,31 @@ pt: {
   errParse: "Erro ao ler dados do Gig Performer: ",
   errComm: "Falha na comunicação com o Gig Performer: ",
   errUnknown: "erro desconhecido",
-  errQuery: "Erro ao consultar Gig Performer: "
+  errQuery: "Erro ao consultar Gig Performer: ",
+  midiBtnTip: "Clique esquerdo: enviar MIDI · Clique direito: configurar",
+  midiModalTitle: "Configurar Botão MIDI",
+  midiBtnName: "Nome do botão",
+  midiBtnVisible: "Mostrar na barra superior",
+  midiColDev: "Dispositivo de Saída",
+  midiColType: "Tipo",
+  midiColNum: "Número",
+  midiColVal: "Valor",
+  midiColCh: "Canal",
+  midiColOrder: "Ordem",
+  midiTypeCC: "CC",
+  midiTypePC: "Program Change",
+  midiSelectDevice: "Selecione o dispositivo...",
+  midiOfflineTag: "(offline)",
+  midiAddEvent: "+ Adicionar Evento MIDI",
+  midiTestNow: "Testar agora",
+  midiNoEvents: "Nenhum evento MIDI configurado. Clique em \"+ Adicionar Evento MIDI\".",
+  midiMoveUp: "Mover para cima",
+  midiMoveDown: "Mover para baixo",
+  midiDelEvent: "Excluir evento",
+  midiSentOk: "{ok} evento(s) MIDI enviado(s).",
+  midiSentPartial: "{ok} enviado(s), {err} falhou (verifique o dispositivo).",
+  midiNoDevices: "Nenhum dispositivo MIDI Out reportado pelo Gig Performer.",
+  midiNoBackend: "O envio de MIDI está disponível apenas dentro do Gig Performer."
 },
 es: {
   btnAboutTitle: "Acerca de Setlist Queue",
@@ -564,7 +682,31 @@ es: {
   errParse: "Error al leer los datos de Gig Performer: ",
   errComm: "Fallo de comunicación con Gig Performer: ",
   errUnknown: "error desconocido",
-  errQuery: "Error al consultar Gig Performer: "
+  errQuery: "Error al consultar Gig Performer: ",
+  midiBtnTip: "Clic izquierdo: enviar MIDI · Clic derecho: configurar",
+  midiModalTitle: "Configurar Botón MIDI",
+  midiBtnName: "Nombre del botón",
+  midiBtnVisible: "Mostrar en la barra superior",
+  midiColDev: "Dispositivo de Salida",
+  midiColType: "Tipo",
+  midiColNum: "Número",
+  midiColVal: "Valor",
+  midiColCh: "Canal",
+  midiColOrder: "Orden",
+  midiTypeCC: "CC",
+  midiTypePC: "Program Change",
+  midiSelectDevice: "Selecciona el dispositivo...",
+  midiOfflineTag: "(sin conexión)",
+  midiAddEvent: "+ Añadir Evento MIDI",
+  midiTestNow: "Probar ahora",
+  midiNoEvents: "Aún no hay eventos MIDI configurados. Haz clic en \"+ Añadir Evento MIDI\".",
+  midiMoveUp: "Subir",
+  midiMoveDown: "Bajar",
+  midiDelEvent: "Eliminar evento",
+  midiSentOk: "{ok} evento(s) MIDI enviado(s).",
+  midiSentPartial: "{ok} enviado(s), {err} falló (revisa el dispositivo).",
+  midiNoDevices: "Gig Performer no reportó dispositivos MIDI Out.",
+  midiNoBackend: "El envío MIDI solo está disponible dentro de Gig Performer."
 }
 };
 var HELP_ITEMS_BY_LANG = {
@@ -575,7 +717,8 @@ en: [
 {t:"4. Saved Lists and Order (Lists / ↺ Order)",d:"• Drag by the ⋮⋮ handle to change the visual order.\n• Use Lists to save, apply, update, or delete (with confirmation) named orders available across any project. The active list name appears centered in the header.\n• Click ↺ Order to restore Gig Performer's original order."},
 {t:"5. Song List and Clock Styling",d:"• Song List: customize text color, background, font, and size (using − / + or typing directly). Default resets only the song list (it does not affect the clock), and Clear individual styles removes per-card overrides.\n• Clock: customize text color, background, font, and size, with its own independent Default button.\n• Color palette: clicking any color swatch opens 18 preset colors plus More colors... for the full system picker."},
 {t:"6. Individual and Batch Style Editing",d:"• With the Style panel open, click the settings icon on a card to customize that song.\n• To edit multiple songs at once, check the card checkboxes (or use Ctrl + Click to toggle and Shift + Click for a range).\n• With multiple songs selected, click Configure style in the selection bar or the settings icon on any selected song to apply changes — or reset to Default — on all of them at once. Use Clear selection to uncheck."},
-{t:"7. Keyboard and MIDI Pedals (Widgets)",d:"• Use ↑ and ↓ arrow keys (or PageUp / PageDown) to step through parts and songs.\n• In Global Rackspace, create buttons and set OSC/GPScript Name to:\n  SetlistQueueNext (next)\n  SetlistQueuePrev (previous)\n  SetlistQueue (open window)"}
+{t:"7. Keyboard and MIDI Pedals (Widgets)",d:"• Use ↑ and ↓ arrow keys (or PageUp / PageDown) to step through parts and songs.\n• In Global Rackspace, create buttons and set OSC/GPScript Name to:\n  SetlistQueueNext (next)\n  SetlistQueuePrev (previous)\n  SetlistQueue (open window)"},
+{t:"8. Configurable MIDI Buttons",d:"• Two independent MIDI buttons sit next to the clock.\n• Left-click fires all configured MIDI events (CC or Program Change) in exact top-to-bottom order.\n• Right-click opens the configuration modal to rename the button, show/hide it on the top bar, add/remove/reorder events, and test immediately."}
 ],
 pt: [
 {t:"1. Selecionar Músicas e Song Parts",d:"• Clique ou toque em uma música para ativá-la.\n• Músicas com 2 ou mais partes expandem o card para baixo com os botões das partes.\n• Clique com o botão direito para abrir o menu rápido de partes.\n• Em janelas mais largas, a lista é organizada em colunas preenchidas verticalmente."},
@@ -584,7 +727,8 @@ pt: [
 {t:"4. Listas Salvas e Ordem (Listas / ↺ Ordem)",d:"• Arraste pela alça ⋮⋮ para mudar a ordem visual.\n• Use Listas para salvar, aplicar, atualizar ou excluir (com confirmação) ordens nomeadas, disponíveis em qualquer projeto. O nome da lista ativa aparece no centro do topo.\n• Clique em ↺ Ordem para voltar à sequência original do Gig Performer."},
 {t:"5. Estilo da Lista de Músicas e Relógio",d:"• Lista de Músicas: altera cor de texto, fundo, fonte e tamanho (Tam., usando − / + ou digitando). O botão Padrão restaura apenas a lista (não afeta o relógio) e Limpar estilos individuais remove as personalizações dos cards.\n• Relógio: altera cor de texto, fundo, fonte e tamanho (Tam.), com botão Padrão independente.\n• Paleta de cores: clicar nos campos de cor abre 18 cores predefinidas e o botão Mais cores... para o seletor completo."},
 {t:"6. Estilo Individual e Seleção Múltipla",d:"• Com o painel Estilo aberto, clique no ícone de ajustes de um card para personalizar aquela música.\n• Para editar várias músicas de uma vez, marque os checkboxes dos cards (ou use Ctrl + Clique para marcar/desmarcar e Shift + Clique para selecionar um intervalo).\n• Com várias músicas marcadas, clique em Configurar estilo na barra de seleção ou no ícone de ajustes de qualquer música marcada para aplicar as mudanças — ou restaurar o Padrão — em todas elas. Use Limpar seleção para desmarcar."},
-{t:"7. Teclado e Pedais MIDI (Widgets)",d:"• Use as setas ↑ e ↓ (ou PageUp / PageDown) para avançar ou voltar entre partes e músicas.\n• No Global Rackspace, crie botões e preencha OSC/GPScript Name com:\n  SetlistQueueNext (avançar)\n  SetlistQueuePrev (voltar)\n  SetlistQueue (abrir janela)"}
+{t:"7. Teclado e Pedais MIDI (Widgets)",d:"• Use as setas ↑ e ↓ (ou PageUp / PageDown) para avançar ou voltar entre partes e músicas.\n• No Global Rackspace, crie botões e preencha OSC/GPScript Name com:\n  SetlistQueueNext (avançar)\n  SetlistQueuePrev (voltar)\n  SetlistQueue (abrir janela)"},
+{t:"8. Botões MIDI Configuráveis",d:"• Dois botões MIDI independentes ficam ao lado do relógio.\n• Clique esquerdo dispara todos os eventos MIDI configurados (CC ou Program Change) na ordem exata de cima para baixo.\n• Clique direito abre o modal para renomear o botão, mostrar/ocultar na barra superior, adicionar/excluir/reordenar eventos e testar na hora."}
 ],
 es: [
 {t:"1. Seleccionar Canciones y Song Parts",d:"• Haz clic o toca una canción para activarla.\n• Las canciones con 2 o más partes se expanden hacia abajo mostrando los botones de cada parte.\n• Haz clic derecho en cualquier canción para abrir el menú rápido de partes.\n• En ventanas más anchas, la lista se organiza en columnas que se llenan verticalmente."},
@@ -593,11 +737,24 @@ es: [
 {t:"4. Listas Guardadas y Orden (Listas / ↺ Orden)",d:"• Arrastra desde el ícono ⋮⋮ para cambiar el orden visual.\n• Usa Listas para guardar, aplicar, actualizar o eliminar (con confirmación) órdenes con nombre, disponibles en cualquier proyecto. El nombre de la lista activa aparece centrado en la parte superior.\n• Haz clic en ↺ Orden para volver a la secuencia original de Gig Performer."},
 {t:"5. Estilo de la Lista y del Reloj",d:"• Lista de Canciones: cambia color de texto, fondo, fuente y tamaño (usando − / + o escribiendo directamente). Por defecto restaura solo la lista (no afecta al reloj) y Borrar estilos individuales elimina los ajustes de cada tarjeta.\n• Reloj: cambia color de texto, fondo, fuente y tamaño, con su propio botón Por defecto.\n• Paleta de colores: al hacer clic en los cuadros de color se abren 18 colores predefinidos y el botón Más colores... para el selector completo."},
 {t:"6. Estilo Individual y Selección Múltiple",d:"• Con el panel Estilo abierto, haz clic en el ícono de ajustes de una tarjeta para personalizar esa canción.\n• Para editar varias canciones a la vez, marca las casillas de las tarjetas (o usa Ctrl + Clic para marcar/desmarcar y Shift + Clic para seleccionar un rango).\n• Con varias canciones seleccionadas, haz clic en Configurar estilo en la barra de selección o en el ícono de ajustes de cualquier canción marcada para aplicar los cambios — o restaurar Por defecto — en todas a la vez. Usa Limpiar selección para desmarcar."},
-{t:"7. Teclado y Pedales MIDI (Widgets)",d:"• Usa las flechas ↑ y ↓ (o PageUp / PageDown) para avanzar o retroceder entre partes y canciones.\n• En Global Rackspace, crea botones y completa OSC/GPScript Name con:\n  SetlistQueueNext (siguiente)\n  SetlistQueuePrev (anterior)\n  SetlistQueue (abrir ventana)"}
+{t:"7. Teclado y Pedales MIDI (Widgets)",d:"• Usa las flechas ↑ y ↓ (o PageUp / PageDown) para avanzar o retroceder entre partes y canciones.\n• En Global Rackspace, crea botones y completa OSC/GPScript Name con:\n  SetlistQueueNext (siguiente)\n  SetlistQueuePrev (anterior)\n  SetlistQueue (abrir ventana)"},
+{t:"8. Botones MIDI Configurables",d:"• Dos botones MIDI independientes aparecen junto al reloj.\n• Clic izquierdo envía todos los eventos MIDI configurados (CC o Program Change) en el orden exacto de arriba hacia abajo.\n• Clic derecho abre el modal para renombrar el botón, mostrar/ocultar en la barra superior, añadir/eliminar/reordenar eventos y probar al instante."}
 ]
 };
+function defaultMidiButtons() {
+  return [
+    {label: "MIDI 1", visible: true, events: [
+      {device: "", type: "cc", num: 0, val: 0, ch: 1},
+      {device: "", type: "cc", num: 32, val: 0, ch: 1},
+      {device: "", type: "pc", num: 0, val: 0, ch: 1}
+    ]},
+    {label: "MIDI 2", visible: true, events: [
+      {device: "", type: "pc", num: 0, val: 0, ch: 1}
+    ]}
+  ];
+}
 var gpState = {setlist:"Setlist",current:-1,currentPart:-1,songs:[]};
-var settings = {lang:"en",globalFont:DEF_FONT,globalSize:16,globalColor:"",globalBg:"",clockFont:"",clockColor:"",clockBg:"",clockSize:DEF_CLOCK_SIZE,alwaysOnTop:true,customOrder:{},songStyles:{},savedLists:{},activeSavedList:""};
+var settings = {lang:"en",globalFont:DEF_FONT,globalSize:16,globalColor:"",globalBg:"",clockFont:"",clockColor:"",clockBg:"",clockSize:DEF_CLOCK_SIZE,alwaysOnTop:true,customOrder:{},songStyles:{},savedLists:{},activeSavedList:"",midiButtons:defaultMidiButtons()};
 function tr(key) {
   var lang = settings.lang === "pt" ? "pt" : (settings.lang === "es" ? "es" : "en");
   var pack = lang === "pt" ? I18N.pt : (lang === "es" ? I18N.es : I18N.en);
@@ -704,12 +861,26 @@ function applyLanguage() {
   el("lblAboutPix").textContent = tr("aboutPix");
   el("lblAboutThanks").textContent = tr("aboutThanks");
   el("btnOkAbout").textContent = tr("close");
+  el("lblMidiModalTitle").textContent = tr("midiModalTitle");
+  el("lblMidiBtnName").textContent = tr("midiBtnName");
+  el("lblMidiBtnVisible").textContent = tr("midiBtnVisible");
+  el("lblMidiColDev").textContent = tr("midiColDev");
+  el("lblMidiColType").textContent = tr("midiColType");
+  el("lblMidiColNum").textContent = tr("midiColNum");
+  el("lblMidiColVal").textContent = tr("midiColVal");
+  el("lblMidiColCh").textContent = tr("midiColCh");
+  el("lblMidiColOrder").textContent = tr("midiColOrder");
+  el("btnMidiAddEvent").textContent = tr("midiAddEvent");
+  el("btnMidiTestNow").textContent = tr("midiTestNow");
+  el("btnMidiCancel").textContent = tr("cancel");
+  el("btnMidiSave").textContent = tr("save");
   var mf = el("mFont");
   if (mf && mf.options && mf.options.length && mf.options[0].value === "") mf.options[0].textContent = tr("useDefaultFont");
   renderHelp();
   updateMultiBar();
   renderSavedLists();
   applyPinState();
+  if (typeof updateMidiButtonsUI === "function") updateMidiButtonsUI();
   render();
 }
 function toggleLang() {
@@ -1194,10 +1365,11 @@ if (pop && pop.classList.contains("open") && !pop.contains(e.target) && !(e.targ
 window.addEventListener("keydown", function(e) {
 if (e.key === "Escape") {
 if (el("colorPopover").classList.contains("open")) { closeColorPopover(); return; }
+if (el("midiModal").classList.contains("open")) { closeMidiModal(); return; }
 if (el("confirmDeleteModal").classList.contains("open")) { closeConfirmDelete(); return; }
 closeSearch(); closeHelp(); closeAbout(); closeLists(); closeMoreMenu(); el("songModal").classList.remove("open"); el("partsMenu").classList.remove("open"); return;
 }
-if (el("searchModal").classList.contains("open") || el("songModal").classList.contains("open") || el("helpModal").classList.contains("open") || el("aboutModal").classList.contains("open") || el("listsModal").classList.contains("open") || el("confirmDeleteModal").classList.contains("open")) return;
+if (el("searchModal").classList.contains("open") || el("songModal").classList.contains("open") || el("helpModal").classList.contains("open") || el("aboutModal").classList.contains("open") || el("listsModal").classList.contains("open") || el("confirmDeleteModal").classList.contains("open") || el("midiModal").classList.contains("open")) return;
 var tag = e.target && e.target.tagName ? e.target.tagName.toUpperCase() : "";
 if (tag === "SELECT" || tag === "INPUT") return;
 if (e.key === "ArrowDown" || e.key === "PageDown") { e.preventDefault(); stepSong(1); }
@@ -1543,8 +1715,343 @@ focusList();
 };
 el("btnLang").onclick = function(e) { e.stopPropagation(); toggleLang(); };
 el("mBtnLang").onclick = function(e) { e.stopPropagation(); closeMoreMenu(); toggleLang(); };
+var midiEditIdx = -1;
+var midiDraftEvents = [];
+var midiAvailableDevices = [];
+function clampInt(v, min, max, fallback) {
+  var n = parseInt(v, 10);
+  if (isNaN(n)) return fallback;
+  return Math.max(min, Math.min(max, n));
+}
+function normalizeMidiButtons(arr) {
+  var defs = defaultMidiButtons();
+  if (!Array.isArray(arr)) return defs;
+  return [0, 1].map(function(i) {
+    var src = arr[i];
+    if (!src || typeof src !== "object") return defs[i];
+    var lbl = typeof src.label === "string" && src.label.trim() ? src.label.trim().slice(0, 24) : defs[i].label;
+    var vis = src.visible !== false;
+    var evs = Array.isArray(src.events) ? src.events.map(function(ev) {
+      if (!ev || typeof ev !== "object") return null;
+      return {
+        device: typeof ev.device === "string" ? ev.device : "",
+        type: ev.type === "pc" ? "pc" : "cc",
+        num: clampInt(ev.num, 0, 127, 0),
+        val: clampInt(ev.val, 0, 127, 0),
+        ch: clampInt(ev.ch, 1, 16, 1)
+      };
+    }).filter(Boolean) : [];
+    return {label: lbl, visible: vis, events: evs};
+  });
+}
+function ensureMidiButtons() {
+  settings.midiButtons = normalizeMidiButtons(settings.midiButtons);
+  return settings.midiButtons;
+}
+function updateMidiButtonsUI() {
+  var btns = ensureMidiButtons();
+  var ids = ["btnMidi1", "btnMidi2"];
+  var mids = ["mBtnMidi1", "mBtnMidi2"];
+  var mlbls = ["lblMBtnMidi1", "lblMBtnMidi2"];
+  var tip = tr("midiBtnTip");
+  [0, 1].forEach(function(i) {
+    var cfg = btns[i];
+    var b = el(ids[i]);
+    if (b) {
+      b.textContent = cfg.label;
+      b.title = cfg.label + " — " + tip;
+      b.classList.toggle("midi-hidden", !cfg.visible);
+    }
+    var mb = el(mids[i]);
+    var ml = el(mlbls[i]);
+    if (ml) ml.textContent = cfg.label;
+    if (mb) mb.title = cfg.label + " — " + tip;
+  });
+}
+function flashMidiBtn(idx) {
+  var b = el(idx === 0 ? "btnMidi1" : "btnMidi2");
+  if (!b) return;
+  b.classList.add("midi-flash");
+  setTimeout(function() { b.classList.remove("midi-flash"); }, 220);
+}
+function serializeMidiEvents(events) {
+  return (events || []).map(function(ev) {
+    var dev = String(ev.device || "").replace(/[\t\r\n]/g, " ");
+    var t = ev.type === "pc" ? "pc" : "cc";
+    var num = clampInt(ev.num, 0, 127, 0);
+    var val = t === "pc" ? 0 : clampInt(ev.val, 0, 127, 0);
+    var ch = clampInt(ev.ch, 1, 16, 1);
+    return dev + "\t" + t + "\t" + num + "\t" + val + "\t" + ch;
+  }).join("\n");
+}
+function setMidiStatus(txt) {
+  var s = el("midiStatusMsg");
+  if (s) s.textContent = txt || "";
+}
+function sendMidiEventList(events, onDone) {
+  if (!Array.isArray(events) || !events.length) {
+    if (onDone) onDone({ok: 0, err: 0, empty: true});
+    return;
+  }
+  if (!window.gp_sendMidiEvents) {
+    if (onDone) onDone({ok: 0, err: events.length, noBackend: true});
+    return;
+  }
+  var payload = serializeMidiEvents(events);
+  try {
+    var res = window.gp_sendMidiEvents(payload);
+    if (res && typeof res.then === "function") {
+      res.then(function(r) {
+        try {
+          var parsed = typeof r === "string" ? JSON.parse(r) : r;
+          if (onDone) onDone(parsed || {ok: 0, err: 0});
+        } catch (e) {
+          if (onDone) onDone({ok: 0, err: events.length});
+        }
+      }, function() {
+        if (onDone) onDone({ok: 0, err: events.length});
+      });
+    } else {
+      var parsed = typeof res === "string" ? JSON.parse(res) : res;
+      if (onDone) onDone(parsed || {ok: 0, err: 0});
+    }
+  } catch (e) {
+    if (onDone) onDone({ok: 0, err: events.length});
+  }
+}
+function formatMidiSendStatus(res) {
+  if (!res) return "";
+  if (res.empty) return tr("midiNoEvents");
+  if (res.noBackend) return tr("midiNoBackend");
+  var ok = Number(res.ok) || 0;
+  var err = Number(res.err) || 0;
+  if (err > 0) return tr("midiSentPartial").replace("{ok}", String(ok)).replace("{err}", String(err));
+  return tr("midiSentOk").replace("{ok}", String(ok));
+}
+function fireMidiButton(idx) {
+  var btns = ensureMidiButtons();
+  var cfg = btns[idx];
+  if (!cfg) return;
+  flashMidiBtn(idx);
+  sendMidiEventList(cfg.events, null);
+}
+function loadMidiOutDevices(cb) {
+  if (!window.gp_getMidiOutDevices) {
+    midiAvailableDevices = [];
+    if (cb) cb();
+    return;
+  }
+  try {
+    var res = window.gp_getMidiOutDevices();
+    if (res && typeof res.then === "function") {
+      res.then(function(r) {
+        try {
+          var arr = typeof r === "string" ? JSON.parse(r) : r;
+          midiAvailableDevices = Array.isArray(arr) ? arr : [];
+        } catch (e) { midiAvailableDevices = []; }
+        if (cb) cb();
+      }, function() { midiAvailableDevices = []; if (cb) cb(); });
+    } else {
+      var arr = typeof res === "string" ? JSON.parse(res) : res;
+      midiAvailableDevices = Array.isArray(arr) ? arr : [];
+      if (cb) cb();
+    }
+  } catch (e) {
+    midiAvailableDevices = [];
+    if (cb) cb();
+  }
+}
+function renderMidiEvents() {
+  var container = el("midiEventsList");
+  if (!container) return;
+  container.innerHTML = "";
+  if (!midiDraftEvents.length) {
+    var em = document.createElement("div");
+    em.className = "empty";
+    em.style.padding = "16px 10px";
+    em.textContent = tr("midiNoEvents");
+    container.appendChild(em);
+    return;
+  }
+  midiDraftEvents.forEach(function(ev, i) {
+    var row = document.createElement("div");
+    row.className = "midi-ev-row";
+
+    var selDev = document.createElement("select");
+    var optNone = document.createElement("option");
+    optNone.value = "";
+    optNone.textContent = tr("midiSelectDevice");
+    selDev.appendChild(optNone);
+    midiAvailableDevices.forEach(function(d) {
+      var o = document.createElement("option");
+      o.value = d;
+      o.textContent = d;
+      selDev.appendChild(o);
+    });
+    if (ev.device && midiAvailableDevices.indexOf(ev.device) === -1) {
+      var oOff = document.createElement("option");
+      oOff.value = ev.device;
+      oOff.textContent = ev.device + " " + tr("midiOfflineTag");
+      selDev.appendChild(oOff);
+    }
+    selDev.value = ev.device || "";
+    selDev.onchange = function(e) { ev.device = e.target.value; };
+
+    var selType = document.createElement("select");
+    var oCC = document.createElement("option");
+    oCC.value = "cc"; oCC.textContent = tr("midiTypeCC");
+    var oPC = document.createElement("option");
+    oPC.value = "pc"; oPC.textContent = tr("midiTypePC");
+    selType.appendChild(oCC);
+    selType.appendChild(oPC);
+    selType.value = ev.type === "pc" ? "pc" : "cc";
+
+    var inpNum = document.createElement("input");
+    inpNum.type = "number"; inpNum.min = "0"; inpNum.max = "127"; inpNum.value = clampInt(ev.num, 0, 127, 0);
+    inpNum.title = tr("midiColNum") + " (0-127)";
+    inpNum.oninput = function(e) { ev.num = clampInt(e.target.value, 0, 127, 0); };
+    inpNum.onchange = function(e) { ev.num = clampInt(e.target.value, 0, 127, 0); e.target.value = ev.num; };
+
+    var inpVal = document.createElement("input");
+    inpVal.type = "number"; inpVal.min = "0"; inpVal.max = "127"; inpVal.value = clampInt(ev.val, 0, 127, 0);
+    inpVal.title = tr("midiColVal") + " (0-127)";
+    inpVal.disabled = selType.value === "pc";
+    inpVal.oninput = function(e) { ev.val = clampInt(e.target.value, 0, 127, 0); };
+    inpVal.onchange = function(e) { ev.val = clampInt(e.target.value, 0, 127, 0); e.target.value = ev.val; };
+
+    selType.onchange = function(e) {
+      ev.type = e.target.value === "pc" ? "pc" : "cc";
+      inpVal.disabled = ev.type === "pc";
+    };
+
+    var inpCh = document.createElement("input");
+    inpCh.type = "number"; inpCh.min = "1"; inpCh.max = "16"; inpCh.value = clampInt(ev.ch, 1, 16, 1);
+    inpCh.title = tr("midiColCh") + " (1-16)";
+    inpCh.oninput = function(e) { ev.ch = clampInt(e.target.value, 1, 16, 1); };
+    inpCh.onchange = function(e) { ev.ch = clampInt(e.target.value, 1, 16, 1); e.target.value = ev.ch; };
+
+    var acts = document.createElement("div");
+    acts.className = "midi-ev-acts";
+
+    var bUp = document.createElement("button");
+    bUp.type = "button"; bUp.className = "midi-icon-btn"; bUp.textContent = "↑"; bUp.title = tr("midiMoveUp");
+    bUp.disabled = i === 0;
+    bUp.onclick = function() {
+      if (i <= 0) return;
+      var tmp = midiDraftEvents[i - 1];
+      midiDraftEvents[i - 1] = midiDraftEvents[i];
+      midiDraftEvents[i] = tmp;
+      renderMidiEvents();
+    };
+
+    var bDn = document.createElement("button");
+    bDn.type = "button"; bDn.className = "midi-icon-btn"; bDn.textContent = "↓"; bDn.title = tr("midiMoveDown");
+    bDn.disabled = i === midiDraftEvents.length - 1;
+    bDn.onclick = function() {
+      if (i >= midiDraftEvents.length - 1) return;
+      var tmp = midiDraftEvents[i + 1];
+      midiDraftEvents[i + 1] = midiDraftEvents[i];
+      midiDraftEvents[i] = tmp;
+      renderMidiEvents();
+    };
+
+    var bDel = document.createElement("button");
+    bDel.type = "button"; bDel.className = "midi-icon-btn del"; bDel.textContent = "×"; bDel.title = tr("midiDelEvent");
+    bDel.onclick = function() {
+      midiDraftEvents.splice(i, 1);
+      renderMidiEvents();
+    };
+
+    acts.appendChild(bUp);
+    acts.appendChild(bDn);
+    acts.appendChild(bDel);
+
+    row.appendChild(selDev);
+    row.appendChild(selType);
+    row.appendChild(inpNum);
+    row.appendChild(inpVal);
+    row.appendChild(inpCh);
+    row.appendChild(acts);
+    container.appendChild(row);
+  });
+}
+function openMidiModal(idx) {
+  el("partsMenu").classList.remove("open");
+  closeMoreMenu();
+  var btns = ensureMidiButtons();
+  var cfg = btns[idx];
+  if (!cfg) return;
+  midiEditIdx = idx;
+  el("lblMidiModalTitle").textContent = tr("midiModalTitle") + " — " + cfg.label;
+  el("midiBtnLabel").value = cfg.label;
+  el("midiBtnLabel").placeholder = "MIDI " + (idx + 1);
+  el("midiBtnVisible").checked = cfg.visible !== false;
+  midiDraftEvents = cfg.events.map(function(ev) { return {device: ev.device, type: ev.type, num: ev.num, val: ev.val, ch: ev.ch}; });
+  setMidiStatus("");
+  loadMidiOutDevices(function() {
+    if (!midiAvailableDevices.length && window.gp_getMidiOutDevices) setMidiStatus(tr("midiNoDevices"));
+    renderMidiEvents();
+  });
+  renderMidiEvents();
+  el("midiModal").classList.add("open");
+}
+function closeMidiModal() {
+  midiEditIdx = -1;
+  el("midiModal").classList.remove("open");
+  focusList();
+}
+el("btnCloseMidiModal").onclick = closeMidiModal;
+el("btnMidiCancel").onclick = closeMidiModal;
+el("midiModal").onclick = function(e) { if (e.target === el("midiModal")) closeMidiModal(); };
+el("btnMidiAddEvent").onclick = function() {
+  var lastDev = midiDraftEvents.length ? midiDraftEvents[midiDraftEvents.length - 1].device : (midiAvailableDevices[0] || "");
+  midiDraftEvents.push({device: lastDev, type: "cc", num: 0, val: 0, ch: 1});
+  renderMidiEvents();
+};
+el("btnMidiTestNow").onclick = function() {
+  if (midiEditIdx !== -1) flashMidiBtn(midiEditIdx);
+  sendMidiEventList(midiDraftEvents, function(res) {
+    setMidiStatus(formatMidiSendStatus(res));
+  });
+};
+el("btnMidiSave").onclick = function() {
+  if (midiEditIdx === -1) return;
+  var btns = ensureMidiButtons();
+  var newLabel = (el("midiBtnLabel").value || "").trim().slice(0, 24) || ("MIDI " + (midiEditIdx + 1));
+  var newVis = !!el("midiBtnVisible").checked;
+  btns[midiEditIdx] = {
+    label: newLabel,
+    visible: newVis,
+    events: midiDraftEvents.map(function(ev) {
+      var t = ev.type === "pc" ? "pc" : "cc";
+      return {
+        device: String(ev.device || ""),
+        type: t,
+        num: clampInt(ev.num, 0, 127, 0),
+        val: t === "pc" ? 0 : clampInt(ev.val, 0, 127, 0),
+        ch: clampInt(ev.ch, 1, 16, 1)
+      };
+    })
+  };
+  saveSet();
+  updateMidiButtonsUI();
+  closeMidiModal();
+};
+[0, 1].forEach(function(idx) {
+  var b = el(idx === 0 ? "btnMidi1" : "btnMidi2");
+  if (b) {
+    b.onclick = function(e) { e.stopPropagation(); fireMidiButton(idx); focusList(); };
+    b.oncontextmenu = function(e) { e.preventDefault(); e.stopPropagation(); openMidiModal(idx); };
+  }
+  var mb = el(idx === 0 ? "mBtnMidi1" : "mBtnMidi2");
+  if (mb) {
+    mb.onclick = function(e) { e.stopPropagation(); closeMoreMenu(); fireMidiButton(idx); focusList(); };
+    mb.oncontextmenu = function(e) { e.preventDefault(); e.stopPropagation(); openMidiModal(idx); };
+  }
+});
 function startApp() {
 if (settings.lang !== "pt" && settings.lang !== "en" && settings.lang !== "es") settings.lang = "en";
+ensureMidiButtons();
 el("globalFont").value = settings.globalFont;
 el("globalSize").value = settings.globalSize;
 el("globalColor").value = settings.globalColor || "#f1f3f5";
@@ -1557,6 +2064,7 @@ syncAllColorBtns();
 applyClockStyle();
 applyLanguage();
 applyPinState();
+updateMidiButtonsUI();
 syncGP();
 render();
 focusList();
@@ -1568,13 +2076,13 @@ if (window.gp_loadSettings) {
 var res = window.gp_loadSettings();
 if (res && typeof res.then === "function") {
 res.then(function(r) {
-if (r) { try { var p = JSON.parse(r); settings = {lang: (p.lang === "pt" || p.lang === "en" || p.lang === "es") ? p.lang : "en", globalFont: p.globalFont || DEF_FONT, globalSize: Number(p.globalSize) || 16, globalColor: p.globalColor || "", globalBg: p.globalBg || "", clockFont: p.clockFont || "", clockColor: p.clockColor || "", clockBg: p.clockBg || "", clockSize: Number(p.clockSize) || DEF_CLOCK_SIZE, alwaysOnTop: true, customOrder: p.customOrder || {}, songStyles: p.songStyles || {}, savedLists: p.savedLists || {}, activeSavedList: p.activeSavedList || ""}; } catch (e) {} }
+if (r) { try { var p = JSON.parse(r); settings = {lang: (p.lang === "pt" || p.lang === "en" || p.lang === "es") ? p.lang : "en", globalFont: p.globalFont || DEF_FONT, globalSize: Number(p.globalSize) || 16, globalColor: p.globalColor || "", globalBg: p.globalBg || "", clockFont: p.clockFont || "", clockColor: p.clockColor || "", clockBg: p.clockBg || "", clockSize: Number(p.clockSize) || DEF_CLOCK_SIZE, alwaysOnTop: true, customOrder: p.customOrder || {}, songStyles: p.songStyles || {}, savedLists: p.savedLists || {}, activeSavedList: p.activeSavedList || "", midiButtons: normalizeMidiButtons(p.midiButtons)}; } catch (e) {} }
 startApp();
 }, function() { startApp(); });
 return;
 } else if (res) {
 var p = JSON.parse(res);
-settings = {lang: (p.lang === "pt" || p.lang === "en" || p.lang === "es") ? p.lang : "en", globalFont: p.globalFont || DEF_FONT, globalSize: Number(p.globalSize) || 16, globalColor: p.globalColor || "", globalBg: p.globalBg || "", clockFont: p.clockFont || "", clockColor: p.clockColor || "", clockBg: p.clockBg || "", clockSize: Number(p.clockSize) || DEF_CLOCK_SIZE, alwaysOnTop: true, customOrder: p.customOrder || {}, songStyles: p.songStyles || {}, savedLists: p.savedLists || {}, activeSavedList: p.activeSavedList || ""};
+settings = {lang: (p.lang === "pt" || p.lang === "en" || p.lang === "es") ? p.lang : "en", globalFont: p.globalFont || DEF_FONT, globalSize: Number(p.globalSize) || 16, globalColor: p.globalColor || "", globalBg: p.globalBg || "", clockFont: p.clockFont || "", clockColor: p.clockColor || "", clockBg: p.clockBg || "", clockSize: Number(p.clockSize) || DEF_CLOCK_SIZE, alwaysOnTop: true, customOrder: p.customOrder || {}, songStyles: p.songStyles || {}, savedLists: p.savedLists || {}, activeSavedList: p.activeSavedList || "", midiButtons: normalizeMidiButtons(p.midiButtons)};
 }
 }
 } catch (e) {}

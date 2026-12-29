@@ -488,7 +488,8 @@ en: {
   midiSentOk: "{ok} MIDI event(s) sent.",
   midiSentPartial: "{ok} sent, {err} failed (check device selection).",
   midiNoDevices: "No MIDI Out devices reported by Gig Performer.",
-  midiNoBackend: "MIDI sending is only available inside Gig Performer."
+  midiNoBackend: "MIDI sending is only available inside Gig Performer.",
+  clockResetPos: "Reset clock position"
 },
 pt: {
   btnAboutTitle: "Sobre o Setlist Queue",
@@ -598,7 +599,8 @@ pt: {
   midiSentOk: "{ok} evento(s) MIDI enviado(s).",
   midiSentPartial: "{ok} enviado(s), {err} falhou (verifique o dispositivo).",
   midiNoDevices: "Nenhum dispositivo MIDI Out reportado pelo Gig Performer.",
-  midiNoBackend: "O envio de MIDI está disponível apenas dentro do Gig Performer."
+  midiNoBackend: "O envio de MIDI está disponível apenas dentro do Gig Performer.",
+  clockResetPos: "Voltar à posição padrão"
 },
 es: {
   btnAboutTitle: "Acerca de Setlist Queue",
@@ -708,7 +710,8 @@ es: {
   midiSentOk: "{ok} evento(s) MIDI enviado(s).",
   midiSentPartial: "{ok} enviado(s), {err} falló (revisa el dispositivo).",
   midiNoDevices: "Gig Performer no reportó dispositivos MIDI Out.",
-  midiNoBackend: "El envío MIDI solo está disponible dentro de Gig Performer."
+  midiNoBackend: "El envío MIDI solo está disponible dentro de Gig Performer.",
+  clockResetPos: "Volver a la posición por defecto"
 }
 };
 var HELP_ITEMS_BY_LANG = {
@@ -2236,6 +2239,39 @@ el("btnMidiSave").onclick = function() {
   }
   c.addEventListener("pointerup", endAction);
   c.addEventListener("pointercancel", endAction);
+  c.addEventListener("contextmenu", function(e) {
+    e.preventDefault();
+    e.stopPropagation();
+    closeMoreMenu();
+    var m = el("partsMenu");
+    if (!m) return;
+    m.innerHTML = "";
+    var h = document.createElement("div");
+    h.className = "phead";
+    h.textContent = tr("clock");
+    m.appendChild(h);
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "popt";
+    b.textContent = "↺ " + tr("clockResetPos");
+    b.onclick = function(ev) {
+      ev.stopPropagation();
+      m.classList.remove("open");
+      settings.clockPos = null;
+      settings.clockW = 0;
+      settings.clockH = 0;
+      settings.clockSize = DEF_CLOCK_SIZE;
+      var csInp = el("clockSize");
+      if (csInp) csInp.value = DEF_CLOCK_SIZE;
+      saveSet();
+      applyClockStyle();
+      focusList();
+    };
+    m.appendChild(b);
+    m.classList.add("open");
+    m.style.left = Math.max(8, Math.min(e.clientX, window.innerWidth - 210)) + "px";
+    m.style.top = Math.max(8, Math.min(e.clientY, window.innerHeight - 120)) + "px";
+  });
   window.addEventListener("resize", clampClockToViewport);
 })();
 function startApp() {

@@ -10,7 +10,9 @@
   .h-left{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
   .title{font-size:16px;font-weight:700;color:#ffffff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:uppercase}
   .h-act{display:flex;align-items:center;gap:6px;flex-shrink:0}
-  .clock{font-size:18px;font-weight:800;color:#ffffff;background:#7f1d1d;border:1px solid #b91c1c;border-radius:6px;padding:3px 10px;font-variant-numeric:tabular-nums;letter-spacing:0.6px;line-height:1.15}
+  .clock{font-size:18px;font-weight:800;color:#ffffff;background:#7f1d1d;border:1px solid #b91c1c;border-radius:6px;padding:3px 10px;font-variant-numeric:tabular-nums;letter-spacing:0.6px;line-height:1.15;display:inline-flex;align-items:center;justify-content:center;cursor:grab;touch-action:none;flex-shrink:0}
+  .clock.clock-floating{position:fixed;z-index:980;box-sizing:border-box;padding:2px 6px}
+  .clock.clock-dragging{cursor:grabbing}
   button.btn{background:#252830;color:#f1f3f5;border:1px solid #2c303a;border-radius:6px;padding:5px 9px;font-size:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:4px}
   button.btn:hover{background:#2f333d}
   button.btn.active{background:#3b82f6;border-color:#3b82f6;color:#fff}
@@ -306,7 +308,7 @@
       <div class="about-meta">
         <div class="about-title-row">
           <span style="font-weight:800;font-size:17px;color:#fff">Setlist Queue</span>
-          <span class="about-ver">v1.6.1</span>
+          <span class="about-ver">v1.6.2</span>
         </div>
         <div><strong id="lblAboutCreator">Creator:</strong> Marcelo Gesualdi</div>
         <div><strong id="lblAboutYear">Year created:</strong> 2026</div>
@@ -754,7 +756,7 @@ function defaultMidiButtons() {
   ];
 }
 var gpState = {setlist:"Setlist",current:-1,currentPart:-1,songs:[]};
-var settings = {lang:"en",globalFont:DEF_FONT,globalSize:16,globalColor:"",globalBg:"",clockFont:"",clockColor:"",clockBg:"",clockSize:DEF_CLOCK_SIZE,alwaysOnTop:true,customOrder:{},songStyles:{},savedLists:{},activeSavedList:"",midiButtons:defaultMidiButtons()};
+var settings = {lang:"en",globalFont:DEF_FONT,globalSize:16,globalColor:"",globalBg:"",clockFont:"",clockColor:"",clockBg:"",clockSize:DEF_CLOCK_SIZE,clockPos:null,clockW:0,clockH:0,alwaysOnTop:true,customOrder:{},songStyles:{},savedLists:{},activeSavedList:"",midiButtons:defaultMidiButtons()};
 function tr(key) {
   var lang = settings.lang === "pt" ? "pt" : (settings.lang === "es" ? "es" : "en");
   var pack = lang === "pt" ? I18N.pt : (lang === "es" ? I18N.es : I18N.en);
@@ -1389,6 +1391,20 @@ settings.globalBg = !(e.target.value === "#1b1d22") ? e.target.value : "";
 syncColorBtn("globalBg");
 saveSet(); render();
 };
+function clampClockToViewport() {
+var c = el("clockDisplay");
+if (!c || !settings.clockPos) return;
+var vw = window.innerWidth || 460;
+var vh = window.innerHeight || 760;
+var r = c.getBoundingClientRect();
+var w = r.width || Number(settings.clockW) || 76;
+var h = r.height || Number(settings.clockH) || 30;
+var x = Math.max(0, Math.min(Number(settings.clockPos.x) || 0, Math.max(0, vw - w)));
+var y = Math.max(0, Math.min(Number(settings.clockPos.y) || 0, Math.max(0, vh - h)));
+settings.clockPos = {x: Math.round(x), y: Math.round(y)};
+c.style.left = settings.clockPos.x + "px";
+c.style.top = settings.clockPos.y + "px";
+}
 function applyClockStyle() {
 var c = el("clockDisplay");
 if (!c) return;
@@ -1397,6 +1413,20 @@ c.style.background = settings.clockBg || DEF_CLOCK_BG;
 c.style.borderColor = settings.clockBg ? "rgba(255,255,255,0.22)" : "#b91c1c";
 c.style.fontFamily = settings.clockFont || DEF_FONT;
 c.style.fontSize = (Number(settings.clockSize) || DEF_CLOCK_SIZE) + "px";
+if (settings.clockPos && typeof settings.clockPos.x === "number" && typeof settings.clockPos.y === "number") {
+c.classList.add("clock-floating");
+if (Number(settings.clockW) > 0) c.style.width = Math.round(Number(settings.clockW)) + "px";
+else c.style.width = "";
+if (Number(settings.clockH) > 0) c.style.height = Math.round(Number(settings.clockH)) + "px";
+else c.style.height = "";
+clampClockToViewport();
+} else {
+c.classList.remove("clock-floating");
+c.style.left = "";
+c.style.top = "";
+c.style.width = "";
+c.style.height = "";
+}
 }
 el("clockFont").onchange = function(e) {
 settings.clockFont = !(e.target.value === DEF_FONT) ? e.target.value : "";
@@ -1417,14 +1447,18 @@ el("mBg").oninput = function() { syncColorBtn("mBg"); };
 el("clockSize").oninput = function(e) {
 var raw = Number(e.target.value);
 if (!raw) return;
-var v = Math.max(8, Math.min(72, raw));
+var v = Math.max(8, Math.min(120, raw));
 settings.clockSize = v;
+settings.clockW = 0;
+settings.clockH = 0;
 saveSet(); applyClockStyle();
 };
 el("clockSize").onchange = function(e) {
-var v = Math.max(8, Math.min(72, Number(e.target.value) || DEF_CLOCK_SIZE));
+var v = Math.max(8, Math.min(120, Number(e.target.value) || DEF_CLOCK_SIZE));
 e.target.value = v;
 settings.clockSize = v;
+settings.clockW = 0;
+settings.clockH = 0;
 saveSet(); applyClockStyle();
 };
 el("btnResetGlobalColors").onclick = function() {
@@ -1447,6 +1481,9 @@ settings.clockFont = "";
 settings.clockColor = "";
 settings.clockBg = "";
 settings.clockSize = DEF_CLOCK_SIZE;
+settings.clockPos = null;
+settings.clockW = 0;
+settings.clockH = 0;
 el("clockFont").value = DEF_FONT;
 el("clockColor").value = DEF_CLOCK_COLOR;
 el("clockBg").value = DEF_CLOCK_BG;
@@ -2085,6 +2122,122 @@ el("btnMidiSave").onclick = function() {
     mb.oncontextmenu = function(e) { e.preventDefault(); e.stopPropagation(); openMidiModal(idx); };
   }
 });
+(function setupClockDragResize() {
+  var c = el("clockDisplay");
+  if (!c) return;
+  var EDGE = 7;
+  var action = null;
+  function getEdgeDir(e) {
+    var r = c.getBoundingClientRect();
+    var lx = e.clientX - r.left;
+    var ly = e.clientY - r.top;
+    var onL = lx >= 0 && lx <= EDGE;
+    var onR = lx >= r.width - EDGE && lx <= r.width;
+    var onT = ly >= 0 && ly <= EDGE;
+    var onB = ly >= r.height - EDGE && ly <= r.height;
+    var dir = "";
+    if (onT) dir += "n";
+    else if (onB) dir += "s";
+    if (onL) dir += "w";
+    else if (onR) dir += "e";
+    return dir;
+  }
+  function cursorForDir(dir) {
+    if (dir === "nw" || dir === "se") return "nwse-resize";
+    if (dir === "ne" || dir === "sw") return "nesw-resize";
+    if (dir === "e" || dir === "w") return "ew-resize";
+    if (dir === "n" || dir === "s") return "ns-resize";
+    return "grab";
+  }
+  c.addEventListener("pointermove", function(e) {
+    if (action) return;
+    c.style.cursor = cursorForDir(getEdgeDir(e));
+  });
+  c.addEventListener("pointerdown", function(e) {
+    if (e.button !== 0 && e.pointerType === "mouse") return;
+    var r = c.getBoundingClientRect();
+    var dir = getEdgeDir(e);
+    action = {
+      mode: dir ? "resize" : "move",
+      dir: dir,
+      startX: e.clientX,
+      startY: e.clientY,
+      origLeft: r.left,
+      origTop: r.top,
+      origW: r.width,
+      origH: r.height,
+      moved: false
+    };
+    try { c.setPointerCapture(e.pointerId); } catch (_) {}
+    if (!dir) c.classList.add("clock-dragging");
+    e.preventDefault();
+    e.stopPropagation();
+  });
+  function promoteClockFloating(left, top, w, h) {
+    c.classList.add("clock-floating");
+    settings.clockPos = {x: Math.round(left), y: Math.round(top)};
+    c.style.left = settings.clockPos.x + "px";
+    c.style.top = settings.clockPos.y + "px";
+    if (w > 0 && h > 0) {
+      settings.clockW = Math.round(w);
+      settings.clockH = Math.round(h);
+      c.style.width = settings.clockW + "px";
+      c.style.height = settings.clockH + "px";
+    }
+  }
+  c.addEventListener("pointermove", function(e) {
+    if (!action) return;
+    var dx = e.clientX - action.startX;
+    var dy = e.clientY - action.startY;
+    if (!action.moved && Math.abs(dx) < 3 && Math.abs(dy) < 3) return;
+    action.moved = true;
+    var vw = window.innerWidth || 460;
+    var vh = window.innerHeight || 760;
+    if (action.mode === "move") {
+      var x = Math.max(0, Math.min(action.origLeft + dx, Math.max(0, vw - action.origW)));
+      var y = Math.max(0, Math.min(action.origTop + dy, Math.max(0, vh - action.origH)));
+      promoteClockFloating(x, y, settings.clockW || action.origW, settings.clockH || action.origH);
+    } else {
+      var minW = 56, minH = 26;
+      var newL = action.origLeft;
+      var newT = action.origTop;
+      var newW = action.origW;
+      var newH = action.origH;
+      if (action.dir.indexOf("e") !== -1) newW = Math.max(minW, Math.min(action.origW + dx, vw - action.origLeft));
+      if (action.dir.indexOf("s") !== -1) newH = Math.max(minH, Math.min(action.origH + dy, vh - action.origTop));
+      if (action.dir.indexOf("w") !== -1) {
+        var right = action.origLeft + action.origW;
+        newW = Math.max(minW, Math.min(action.origW - dx, right));
+        newL = right - newW;
+      }
+      if (action.dir.indexOf("n") !== -1) {
+        var bottom = action.origTop + action.origH;
+        newH = Math.max(minH, Math.min(action.origH - dy, bottom));
+        newT = bottom - newH;
+      }
+      promoteClockFloating(newL, newT, newW, newH);
+      var scaled = Math.max(10, Math.min(120, Math.round(Math.min(newH * 0.62, newW * 0.25))));
+      settings.clockSize = scaled;
+      c.style.fontSize = scaled + "px";
+      var csInp = el("clockSize");
+      if (csInp) csInp.value = scaled;
+    }
+  });
+  function endAction(e) {
+    if (!action) return;
+    var didMove = action.moved;
+    action = null;
+    c.classList.remove("clock-dragging");
+    try { c.releasePointerCapture(e.pointerId); } catch (_) {}
+    if (didMove) {
+      clampClockToViewport();
+      saveSet();
+    }
+  }
+  c.addEventListener("pointerup", endAction);
+  c.addEventListener("pointercancel", endAction);
+  window.addEventListener("resize", clampClockToViewport);
+})();
 function startApp() {
 if (settings.lang !== "pt" && settings.lang !== "en" && settings.lang !== "es") settings.lang = "en";
 ensureMidiButtons();
@@ -2112,13 +2265,13 @@ if (window.gp_loadSettings) {
 var res = window.gp_loadSettings();
 if (res && typeof res.then === "function") {
 res.then(function(r) {
-if (r) { try { var p = JSON.parse(r); settings = {lang: (p.lang === "pt" || p.lang === "en" || p.lang === "es") ? p.lang : "en", globalFont: p.globalFont || DEF_FONT, globalSize: Number(p.globalSize) || 16, globalColor: p.globalColor || "", globalBg: p.globalBg || "", clockFont: p.clockFont || "", clockColor: p.clockColor || "", clockBg: p.clockBg || "", clockSize: Number(p.clockSize) || DEF_CLOCK_SIZE, alwaysOnTop: true, customOrder: p.customOrder || {}, songStyles: p.songStyles || {}, savedLists: p.savedLists || {}, activeSavedList: p.activeSavedList || "", midiButtons: normalizeMidiButtons(p.midiButtons)}; } catch (e) {} }
+if (r) { try { var p = JSON.parse(r); settings = {lang: (p.lang === "pt" || p.lang === "en" || p.lang === "es") ? p.lang : "en", globalFont: p.globalFont || DEF_FONT, globalSize: Number(p.globalSize) || 16, globalColor: p.globalColor || "", globalBg: p.globalBg || "", clockFont: p.clockFont || "", clockColor: p.clockColor || "", clockBg: p.clockBg || "", clockSize: Number(p.clockSize) || DEF_CLOCK_SIZE, clockPos: (p.clockPos && typeof p.clockPos.x === "number" && typeof p.clockPos.y === "number") ? {x: p.clockPos.x, y: p.clockPos.y} : null, clockW: Number(p.clockW) || 0, clockH: Number(p.clockH) || 0, alwaysOnTop: true, customOrder: p.customOrder || {}, songStyles: p.songStyles || {}, savedLists: p.savedLists || {}, activeSavedList: p.activeSavedList || "", midiButtons: normalizeMidiButtons(p.midiButtons)}; } catch (e) {} }
 startApp();
 }, function() { startApp(); });
 return;
 } else if (res) {
 var p = JSON.parse(res);
-settings = {lang: (p.lang === "pt" || p.lang === "en" || p.lang === "es") ? p.lang : "en", globalFont: p.globalFont || DEF_FONT, globalSize: Number(p.globalSize) || 16, globalColor: p.globalColor || "", globalBg: p.globalBg || "", clockFont: p.clockFont || "", clockColor: p.clockColor || "", clockBg: p.clockBg || "", clockSize: Number(p.clockSize) || DEF_CLOCK_SIZE, alwaysOnTop: true, customOrder: p.customOrder || {}, songStyles: p.songStyles || {}, savedLists: p.savedLists || {}, activeSavedList: p.activeSavedList || "", midiButtons: normalizeMidiButtons(p.midiButtons)};
+settings = {lang: (p.lang === "pt" || p.lang === "en" || p.lang === "es") ? p.lang : "en", globalFont: p.globalFont || DEF_FONT, globalSize: Number(p.globalSize) || 16, globalColor: p.globalColor || "", globalBg: p.globalBg || "", clockFont: p.clockFont || "", clockColor: p.clockColor || "", clockBg: p.clockBg || "", clockSize: Number(p.clockSize) || DEF_CLOCK_SIZE, clockPos: (p.clockPos && typeof p.clockPos.x === "number" && typeof p.clockPos.y === "number") ? {x: p.clockPos.x, y: p.clockPos.y} : null, clockW: Number(p.clockW) || 0, clockH: Number(p.clockH) || 0, alwaysOnTop: true, customOrder: p.customOrder || {}, songStyles: p.songStyles || {}, savedLists: p.savedLists || {}, activeSavedList: p.activeSavedList || "", midiButtons: normalizeMidiButtons(p.midiButtons)};
 }
 }
 } catch (e) {}

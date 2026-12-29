@@ -342,7 +342,7 @@ void LibMain::OnClose()
 std::string LibMain::GetProductDescription()
 {
     return std::string("<Library><Product Name=") + qStr("SetlistQueue") +
-           " Version=" + qStr("1.6.1") +
+           " Version=" + qStr("1.6.2") +
            " BuildDate=" + qStr(__DATE__) +
            "></Product><Description>Setlist Queue com busca e widgets</Description></Library>";
 }

@@ -700,13 +700,13 @@ const unsigned char statusByte = static_cast<unsigned char>((typeStr == "pc" ? 0
 if (typeStr == "pc")
 {
 const unsigned char bytes[2] = {statusByte, static_cast<unsigned char>(num & 0x7F)};
-gigperformer::sdk::GPMidiMessage msg(bytes, 2);
+gigperformer::sdk::GPMidiMessage msg(reinterpret_cast<const char *>(bytes), 2);
 sendMidiMessageToMidiOutDevice(devName, msg);
 }
 else
 {
 const unsigned char bytes[3] = {statusByte, static_cast<unsigned char>(num & 0x7F), static_cast<unsigned char>(val & 0x7F)};
-gigperformer::sdk::GPMidiMessage msg(bytes, 3);
+gigperformer::sdk::GPMidiMessage msg(reinterpret_cast<const char *>(bytes), 3);
 sendMidiMessageToMidiOutDevice(devName, msg);
 }
 ++okCount;

@@ -113,23 +113,28 @@
   .about-link:hover{text-decoration:underline;color:#93c5fd}
   .about-support{background:#121316;border:1px solid #2c303a;border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
   .about-qr{width:168px;height:168px;object-fit:contain;background:#ffffff;border-radius:8px;padding:5px;border:1px solid #4b5563;display:block}
-  .midi-btn{background:#1e293b;color:#e2e8f0;border:1px solid #3b82f6;border-radius:6px;padding:5px 9px;font-size:12px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;max-width:118px;overflow:hidden;text-overflow:ellipsis;flex-shrink:0;transition:background .12s,border-color .12s,box-shadow .12s}
+  .midi-quick-group{display:inline-flex;align-items:center;gap:6px;background:rgba(15,23,42,.55);border:1px solid #2c3545;border-radius:8px;padding:2px 4px 2px 8px;flex-shrink:0}
+  .midi-quick-lbl{font-size:8.5px;font-weight:800;line-height:1.05;letter-spacing:0.75px;color:#94a3b8;text-transform:uppercase;text-align:right;user-select:none;padding-right:5px;border-right:1px solid #334155}
+  .midi-btn{background:#1e293b;color:#f1f5f9;border:1px solid #3b82f6;border-radius:6px;padding:4px 11px;font-size:13.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;max-width:140px;overflow:hidden;text-overflow:ellipsis;flex-shrink:0;line-height:1.2;transition:background .12s,border-color .12s,box-shadow .12s}
   .midi-btn:hover{background:#2563eb;border-color:#93c5fd;color:#ffffff}
   .midi-btn:active,.midi-btn.midi-flash{background:#10b981!important;border-color:#6ee7b7!important;color:#052e16!important;box-shadow:0 0 10px rgba(16,185,129,.7)!important}
   .midi-hidden{display:none!important}
-  .midi-modal-card{max-width:680px;width:100%}
+  .midi-modal-card{max-width:720px;width:100%}
   .midi-top-grid{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
   .midi-name-wrap{display:flex;align-items:center;gap:8px;flex:1;min-width:190px}
   .midi-name-wrap label{font-size:13px;font-weight:600;color:#e2e8f0;white-space:nowrap}
   .midi-vis-wrap{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#e2e8f0;cursor:pointer;white-space:nowrap}
   .midi-vis-wrap input[type=checkbox]{width:15px;height:15px;accent-color:#3b82f6;cursor:pointer}
-  .midi-cols-head{display:grid;grid-template-columns:minmax(140px,1.8fr) minmax(112px,1fr) 64px 64px 58px 82px;gap:6px;font-size:11px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:0.4px;padding:0 6px}
-  .midi-events-list{max-height:280px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;background:#121316;border:1px solid #2c303a;border-radius:7px;padding:8px}
+  .midi-events-list{max-height:320px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;background:#121316;border:1px solid #2c303a;border-radius:7px;padding:8px}
   .midi-events-list::-webkit-scrollbar{width:7px}
   .midi-events-list::-webkit-scrollbar-thumb{background:#2f333d;border-radius:4px}
-  .midi-ev-row{display:grid;grid-template-columns:minmax(140px,1.8fr) minmax(112px,1fr) 64px 64px 58px 82px;gap:6px;align-items:center;background:#1b1d22;border:1px solid #2c303a;border-radius:6px;padding:6px}
+  .midi-ev-row{display:grid;grid-template-columns:24px minmax(145px,1.7fr) minmax(126px,1.15fr) 68px 68px 62px 78px;gap:8px;align-items:center;background:#1b1d22;border:1px solid #2c303a;border-radius:6px;padding:7px 9px}
+  .midi-ev-idx{font-size:11.5px;font-weight:700;color:#94a3b8;font-variant-numeric:tabular-nums;text-align:center;user-select:none}
+  .midi-field{display:flex;flex-direction:column;gap:2px;min-width:0}
+  .midi-field-lbl{font-size:11px;font-weight:600;color:#cbd5e1;line-height:1.15;white-space:nowrap}
+  .midi-field-hint{font-size:9.5px;color:#94a3b8;line-height:1.1;min-height:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .midi-field-empty{visibility:hidden;pointer-events:none}
   .midi-ev-row select,.midi-ev-row input[type=number]{width:100%;background:#111317;color:#ffffff;border:1px solid #374151;border-radius:5px;padding:5px 6px;font-size:12.5px;outline:none;user-select:text}
-  .midi-ev-row input[type=number]:disabled{opacity:0.4;cursor:not-allowed;background:#181a20}
   .midi-ev-acts{display:flex;align-items:center;justify-content:flex-end;gap:3px}
   .midi-icon-btn{width:24px;height:26px;padding:0;font-size:12px;font-weight:700;background:#252830;color:#e2e8f0;border:1px solid #374151;border-radius:5px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
   .midi-icon-btn:hover:not(:disabled){background:#3b82f6;border-color:#60a5fa;color:#fff}
@@ -144,8 +149,8 @@
     header{gap:6px;padding:8px 10px}
     .clock{font-size:15px;padding:3px 8px}
     .title{font-size:14px}
-    .midi-cols-head{display:none}
     .midi-ev-row{grid-template-columns:1fr 1fr;gap:6px}
+    .midi-ev-idx{display:none}
     .midi-ev-acts{grid-column:span 2;justify-content:flex-end}
   }
 </style>
@@ -156,8 +161,11 @@
     <button type="button" class="logo-btn" id="btnAbout" title="About Setlist Queue"><img id="headerLogoImg" src="__ASSET_LOGO__" alt="SQ" onerror="this.style.display='none';this.parentNode.textContent='SQ';this.parentNode.style.color='#93c5fd';this.parentNode.style.fontWeight='800';this.parentNode.style.fontSize='11px';"></button>
     <button class="btn hide-sm" id="btnSearch" title="Search song" style="font-size:14px;padding:5px 8px">🔍</button>
     <div class="clock" id="clockDisplay">00:00</div>
-    <button type="button" class="btn midi-btn hide-sm" id="btnMidi1" title="Left-click: send MIDI · Right-click: configure">MIDI 1</button>
-    <button type="button" class="btn midi-btn hide-sm" id="btnMidi2" title="Left-click: send MIDI · Right-click: configure">MIDI 2</button>
+    <div class="midi-quick-group hide-sm" id="midiQuickGroup">
+      <span class="midi-quick-lbl">QUICK<br>ACCESS</span>
+      <button type="button" class="btn midi-btn" id="btnMidi1" title="Left-click: send MIDI · Right-click: configure">MIDI 1</button>
+      <button type="button" class="btn midi-btn" id="btnMidi2" title="Left-click: send MIDI · Right-click: configure">MIDI 2</button>
+    </div>
   </div>
   <div class="title" id="setlistTitle">Setlist</div>
   <div class="h-act">
@@ -298,7 +306,7 @@
       <div class="about-meta">
         <div class="about-title-row">
           <span style="font-weight:800;font-size:17px;color:#fff">Setlist Queue</span>
-          <span class="about-ver">v1.6.0</span>
+          <span class="about-ver">v1.6.1</span>
         </div>
         <div><strong id="lblAboutCreator">Creator:</strong> Marcelo Gesualdi</div>
         <div><strong id="lblAboutYear">Year created:</strong> 2026</div>
@@ -334,14 +342,6 @@
         <input type="checkbox" id="midiBtnVisible" checked>
         <span id="lblMidiBtnVisible">Show on top bar</span>
       </label>
-    </div>
-    <div class="midi-cols-head">
-      <span id="lblMidiColDev">Output Device</span>
-      <span id="lblMidiColType">Type</span>
-      <span id="lblMidiColNum">Number</span>
-      <span id="lblMidiColVal">Value</span>
-      <span id="lblMidiColCh">Ch</span>
-      <span style="text-align:right" id="lblMidiColOrder">Order</span>
     </div>
     <div class="midi-events-list" id="midiEventsList"></div>
     <div class="midi-status" id="midiStatusMsg"></div>
@@ -864,12 +864,6 @@ function applyLanguage() {
   el("lblMidiModalTitle").textContent = tr("midiModalTitle");
   el("lblMidiBtnName").textContent = tr("midiBtnName");
   el("lblMidiBtnVisible").textContent = tr("midiBtnVisible");
-  el("lblMidiColDev").textContent = tr("midiColDev");
-  el("lblMidiColType").textContent = tr("midiColType");
-  el("lblMidiColNum").textContent = tr("midiColNum");
-  el("lblMidiColVal").textContent = tr("midiColVal");
-  el("lblMidiColCh").textContent = tr("midiColCh");
-  el("lblMidiColOrder").textContent = tr("midiColOrder");
   el("btnMidiAddEvent").textContent = tr("midiAddEvent");
   el("btnMidiTestNow").textContent = tr("midiTestNow");
   el("btnMidiCancel").textContent = tr("cancel");
@@ -881,6 +875,7 @@ function applyLanguage() {
   renderSavedLists();
   applyPinState();
   if (typeof updateMidiButtonsUI === "function") updateMidiButtonsUI();
+  if (typeof renderMidiEvents === "function" && el("midiModal") && el("midiModal").classList.contains("open")) renderMidiEvents();
   render();
 }
 function toggleLang() {
@@ -1754,8 +1749,10 @@ function updateMidiButtonsUI() {
   var mids = ["mBtnMidi1", "mBtnMidi2"];
   var mlbls = ["lblMBtnMidi1", "lblMBtnMidi2"];
   var tip = tr("midiBtnTip");
+  var anyVisible = false;
   [0, 1].forEach(function(i) {
     var cfg = btns[i];
+    if (cfg.visible) anyVisible = true;
     var b = el(ids[i]);
     if (b) {
       b.textContent = cfg.label;
@@ -1767,6 +1764,8 @@ function updateMidiButtonsUI() {
     if (ml) ml.textContent = cfg.label;
     if (mb) mb.title = cfg.label + " — " + tip;
   });
+  var grp = el("midiQuickGroup");
+  if (grp) grp.classList.toggle("midi-hidden", !anyVisible);
 }
 function flashMidiBtn(idx) {
   var b = el(idx === 0 ? "btnMidi1" : "btnMidi2");
@@ -1861,6 +1860,25 @@ function loadMidiOutDevices(cb) {
     if (cb) cb();
   }
 }
+function midiCcHint(num) {
+  if (num === 0) return "Bank Select";
+  if (num === 32) return "Bank Select (fine)";
+  return "";
+}
+function makeMidiField(lblText, ctrl, hintText, isEmpty) {
+  var wrap = document.createElement("div");
+  wrap.className = "midi-field" + (isEmpty ? " midi-field-empty" : "");
+  var lbl = document.createElement("div");
+  lbl.className = "midi-field-lbl";
+  lbl.textContent = lblText;
+  wrap.appendChild(lbl);
+  if (ctrl) wrap.appendChild(ctrl);
+  var hint = document.createElement("div");
+  hint.className = "midi-field-hint";
+  hint.textContent = hintText || "";
+  wrap.appendChild(hint);
+  return {wrap: wrap, lbl: lbl, hint: hint};
+}
 function renderMidiEvents() {
   var container = el("midiEventsList");
   if (!container) return;
@@ -1874,8 +1892,13 @@ function renderMidiEvents() {
     return;
   }
   midiDraftEvents.forEach(function(ev, i) {
+    var isPC = ev.type === "pc";
     var row = document.createElement("div");
     row.className = "midi-ev-row";
+
+    var idxEl = document.createElement("div");
+    idxEl.className = "midi-ev-idx";
+    idxEl.textContent = String(i + 1).padStart(2, "0");
 
     var selDev = document.createElement("select");
     var optNone = document.createElement("option");
@@ -1904,24 +1927,32 @@ function renderMidiEvents() {
     oPC.value = "pc"; oPC.textContent = tr("midiTypePC");
     selType.appendChild(oCC);
     selType.appendChild(oPC);
-    selType.value = ev.type === "pc" ? "pc" : "cc";
+    selType.value = isPC ? "pc" : "cc";
 
     var inpNum = document.createElement("input");
     inpNum.type = "number"; inpNum.min = "0"; inpNum.max = "127"; inpNum.value = clampInt(ev.num, 0, 127, 0);
-    inpNum.title = tr("midiColNum") + " (0-127)";
-    inpNum.oninput = function(e) { ev.num = clampInt(e.target.value, 0, 127, 0); };
-    inpNum.onchange = function(e) { ev.num = clampInt(e.target.value, 0, 127, 0); e.target.value = ev.num; };
+    inpNum.title = (isPC ? "Program #" : "CC #") + " (0-127)";
+    var fNum = makeMidiField(isPC ? "Program #" : "CC #", inpNum, isPC ? "" : midiCcHint(clampInt(ev.num, 0, 127, 0)), false);
+    inpNum.oninput = function(e) {
+      ev.num = clampInt(e.target.value, 0, 127, 0);
+      if (!isPC) fNum.hint.textContent = midiCcHint(ev.num);
+    };
+    inpNum.onchange = function(e) {
+      ev.num = clampInt(e.target.value, 0, 127, 0);
+      e.target.value = ev.num;
+      if (!isPC) fNum.hint.textContent = midiCcHint(ev.num);
+    };
 
     var inpVal = document.createElement("input");
     inpVal.type = "number"; inpVal.min = "0"; inpVal.max = "127"; inpVal.value = clampInt(ev.val, 0, 127, 0);
-    inpVal.title = tr("midiColVal") + " (0-127)";
-    inpVal.disabled = selType.value === "pc";
+    inpVal.title = "CC Value (0-127)";
     inpVal.oninput = function(e) { ev.val = clampInt(e.target.value, 0, 127, 0); };
     inpVal.onchange = function(e) { ev.val = clampInt(e.target.value, 0, 127, 0); e.target.value = ev.val; };
+    var fVal = makeMidiField("CC Value", inpVal, "", isPC);
 
     selType.onchange = function(e) {
       ev.type = e.target.value === "pc" ? "pc" : "cc";
-      inpVal.disabled = ev.type === "pc";
+      renderMidiEvents();
     };
 
     var inpCh = document.createElement("input");
@@ -1929,6 +1960,10 @@ function renderMidiEvents() {
     inpCh.title = tr("midiColCh") + " (1-16)";
     inpCh.oninput = function(e) { ev.ch = clampInt(e.target.value, 1, 16, 1); };
     inpCh.onchange = function(e) { ev.ch = clampInt(e.target.value, 1, 16, 1); e.target.value = ev.ch; };
+
+    var fDev = makeMidiField(tr("midiColDev"), selDev, "", false);
+    var fType = makeMidiField(tr("midiColType"), selType, "", false);
+    var fCh = makeMidiField(tr("midiColCh"), inpCh, "", false);
 
     var acts = document.createElement("div");
     acts.className = "midi-ev-acts";
@@ -1966,11 +2001,12 @@ function renderMidiEvents() {
     acts.appendChild(bDn);
     acts.appendChild(bDel);
 
-    row.appendChild(selDev);
-    row.appendChild(selType);
-    row.appendChild(inpNum);
-    row.appendChild(inpVal);
-    row.appendChild(inpCh);
+    row.appendChild(idxEl);
+    row.appendChild(fDev.wrap);
+    row.appendChild(fType.wrap);
+    row.appendChild(fNum.wrap);
+    row.appendChild(fVal.wrap);
+    row.appendChild(fCh.wrap);
     row.appendChild(acts);
     container.appendChild(row);
   });

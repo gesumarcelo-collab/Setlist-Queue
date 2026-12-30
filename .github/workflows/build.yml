@@ -121,11 +121,18 @@ jobs:
       - name: Compilar DLL
         run: cmake --build build --config Release --parallel
 
-      - name: Publicar Artifact (DLL)
+      - name: Publicar Artifact (DLL .zip)
+        shell: pwsh
+        run: |
+          $cmakeTxt = Get-Content "CMakeLists.txt" -Raw
+          if ($cmakeTxt -match 'set\(PROJECT_VERSION\s+"([^"]+)"\)') { $ver = $Matches[1] } else { $ver = "latest" }
+          Compress-Archive -Path "build/out/SetlistQueue.dll" -DestinationPath "build/out/SetlistQueue-v$ver-Windows-x64.zip" -Force
+
+      - name: Upload Artifact (DLL .zip)
         uses: actions/upload-artifact@v4
         with:
-          name: SetlistQueue-Windows-x64
-          path: build/out/SetlistQueue.dll
+          name: SetlistQueue-Windows-x64-ZIP
+          path: build/out/SetlistQueue-v*-Windows-x64.zip
           if-no-files-found: error
 
       - name: Gerar Instalador Windows (Inno Setup)
@@ -137,9 +144,16 @@ jobs:
           }
           & $iscc "installer\SetlistQueue.iss"
 
-      - name: Publicar Artifact (Instalador .exe)
+      - name: Compactar Instalador (.zip)
+        shell: pwsh
+        run: |
+          $cmakeTxt = Get-Content "CMakeLists.txt" -Raw
+          if ($cmakeTxt -match 'set\(PROJECT_VERSION\s+"([^"]+)"\)') { $ver = $Matches[1] } else { $ver = "latest" }
+          Compress-Archive -Path "build/out/SetlistQueue-Setup-*.exe" -DestinationPath "build/out/SetlistQueue-Setup-v$ver.zip" -Force
+
+      - name: Upload Artifact (Instalador .zip)
         uses: actions/upload-artifact@v4
         with:
-          name: SetlistQueue-Installer-Windows-x64
-          path: build/out/SetlistQueue-Setup-*.exe
+          name: SetlistQueue-Installer-Windows-x64-ZIP
+          path: build/out/SetlistQueue-Setup-v*.zip
           if-no-files-found: error
